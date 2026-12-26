@@ -599,7 +599,7 @@ function BlockScores({ blocks }: { blocks: Array<{ model: string; block: number;
   const vals = rows.map((row) => row.logpd_sum);
   const lo = Math.min(...vals);
   const hi = Math.max(...vals);
-  const width = (value: number) => `${((value - lo) / (hi - lo || 1)) * 100}%`;
+  const width = (value: number) => `${Math.max(2, ((value - lo) / (hi - lo || 1)) * 100)}%`;
   return (
     <div style={{ marginTop: 22 }}>
       <p>Each pair is one hidden 10 km block. A longer bar means that model predicted that hidden block better.</p>
@@ -629,8 +629,8 @@ function Sure({ data }: { data: SiteData }) {
   const api = sceneApi();
   const main = data.crash?.results?.find((r) => r.label === "pedestrian_500m");
   const scores = data.demand_model ? Object.entries(data.demand_model.scores) : [];
-  const worst = Math.min(...scores.map(([, row]) => row.logpd_sum), -1);
-  const best = Math.max(...scores.map(([, row]) => row.logpd_sum), 0);
+  const worst = scores.length ? Math.min(...scores.map(([, row]) => row.logpd_sum)) : -1;
+  const best = scores.length ? Math.max(...scores.map(([, row]) => row.logpd_sum)) : 0;
   return (
     <div>
       <header style={{ display: "flex", justifyContent: "space-between", padding: "18px clamp(18px, 3.6vw, 52px)", background: "#16201B" }}>
@@ -650,7 +650,7 @@ function Sure({ data }: { data: SiteData }) {
               <div key={name} style={{ display: "grid", gridTemplateColumns: "minmax(110px, 180px) 1fr 70px", gap: 8, alignItems: "center", marginBottom: 8 }}>
                 <span>{({ M0: "Average only", M1: "People nearby", M2: "People and activity", M3: "Nearest place across", M4: "Crossing demand" } as Record<string, string>)[name] || name}</span>
                 <div style={{ background: "#E6EAE6", height: 18 }}>
-                  <div style={{ width: `${((row.logpd_sum - worst) / (best - worst || 1)) * 100}%`, height: "100%", background: name === "M4" ? "#FFD02E" : "#1F5C3F" }} />
+                  <div style={{ width: `${Math.max(2, ((row.logpd_sum - worst) / (best - worst || 1)) * 100)}%`, height: "100%", background: name === "M4" ? "#FFD02E" : "#1F5C3F" }} />
                 </div>
                 <span>{row.logpd_sum.toFixed(0)}</span>
               </div>
