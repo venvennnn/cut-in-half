@@ -314,12 +314,12 @@ function Decide({ data }: { data: SiteData }) {
           <Nav current="decide" />
         </header>
         <div style={{ padding: "26px clamp(18px, 3.6vw, 52px) 44px", display: "flex", flexWrap: "wrap", alignItems: "end", gap: "10px 48px" }}>
-          <h1 aria-live="polite" style={{ margin: 0, flex: "999 1 640px", fontWeight: 800 }}>
-            <span style={{ display: "block", color: "#FFD02E", fontSize: "clamp(92px, 18vw, 272px)", lineHeight: 0.8 }}>{api.num(total)}</span>
-            <span style={{ display: "block", marginTop: 26, fontSize: "clamp(28px, 3.3vw, 48px)", lineHeight: 1.02 }}>people would get a short way to high school.</span>
+          <h1 aria-live="polite" style={{ margin: 0, flex: "999 1 640px", fontWeight: 800, letterSpacing: "-.035em" }}>
+            <span style={{ display: "block", color: "#FFD02E", fontSize: "clamp(92px, 18vw, 272px)", lineHeight: 0.8, letterSpacing: "-.03em", fontVariantNumeric: "tabular-nums" }}>{api.num(total)}</span>
+            <span style={{ display: "block", marginTop: 26, fontSize: "clamp(28px, 3.3vw, 48px)", lineHeight: 1.02, letterSpacing: "-.035em" }}>people would get a short way to high school.</span>
           </h1>
           <div style={{ flex: "1 1 330px" }}>
-            <label htmlFor="k" style={{ fontWeight: 800, fontSize: 30 }}>{k === 1 ? "1 new crossing" : `${k} new crossings`}</label>
+            <label htmlFor="k" style={{ fontWeight: 800, fontSize: 30, letterSpacing: "-.03em" }}>{k === 1 ? "1 new crossing" : `${k} new crossings`}</label>
             <input id="k" type="range" min={0} max={data.slider_max} step={1} value={k} onChange={(e) => setK(+e.target.value)} />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17 }}>
               <span>Build none</span>
@@ -358,7 +358,7 @@ function Decide({ data }: { data: SiteData }) {
       </div>
       {found.length === 0 && k > 0 && row && (
         <section style={{ padding: "88px clamp(18px, 3.6vw, 52px) 30px" }}>
-          <h2 style={{ margin: "0 0 40px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9 }}>Same number of crossings.<br />Far more people.</h2>
+          <h2 style={{ margin: "0 0 40px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>Same number of crossings.<br />Far more people.</h2>
           {[
             ["Our plan", total, "#FFD02E"],
             ["One at each of the biggest cut-off villages", row.biggest_village_people, "#B4C3B8"],
@@ -367,14 +367,14 @@ function Decide({ data }: { data: SiteData }) {
             <div key={String(r[0])} style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 92, padding: "12px 24px", background: "#E6EAE6", marginBottom: 14 }}>
               <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(Number(r[1]) / data.headline_people) * 100}%`, background: String(r[2]) }} />
               <span style={{ position: "relative", fontWeight: 600, fontSize: 22 }}>{r[0]}</span>
-              <span style={{ position: "relative", fontWeight: 800, fontSize: 50 }}>{api.num(Number(r[1]))}</span>
+              <span style={{ position: "relative", fontWeight: 800, fontSize: 50, letterSpacing: "-.035em" }}>{api.num(Number(r[1]))}</span>
             </div>
           ))}
           <p>People with a short way across, out of the {api.num(data.headline_people)} living in the {data.headline_villages} villages. Short means at most {data.short_m} m longer than walking straight there.</p>
         </section>
       )}
       <section style={{ padding: "70px clamp(18px, 3.6vw, 52px) 84px" }}>
-        <h2 style={{ margin: "0 0 12px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9 }}>Where they go.</h2>
+        <h2 style={{ margin: "0 0 12px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>Where they go.</h2>
         <p style={{ maxWidth: 680 }}>Found a safe crossing already there? Say so, and the plan moves on to other villages. {data.km_note}</p>
         {found.length > 0 && (
           <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 20px", background: "#FFD02E", fontWeight: 600 }}>
@@ -386,7 +386,7 @@ function Decide({ data }: { data: SiteData }) {
         <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
           {sites.map((s: { km: number; m: number[] }) => (
             <li key={s.km} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, minHeight: 104, borderTop: "4px solid #16201B" }}>
-              <strong style={{ flex: "0 0 88px", fontWeight: 800, fontSize: 36 }}>{s.km.toFixed(1)}</strong>
+              <strong style={{ flex: "0 0 88px", fontWeight: 800, fontSize: 36, letterSpacing: "-.05em" }}>{s.km.toFixed(1)}</strong>
               <span style={{ flex: "1 1 180px", minWidth: 0 }}><strong>{api.num(api.sum(s.m))} people</strong><br />{list(s.m)}</span>
               <button onClick={() => setFound([...found, { km: s.km, m: s.m }])} style={{ minHeight: 46, padding: "0 16px", font: "inherit", fontWeight: 600, background: "#FFFFFF", border: "2.5px solid #16201B" }}>Already there</button>
               <a href="#check" style={{ minHeight: 46, display: "flex", alignItems: "center" }}>Check</a>
@@ -395,7 +395,7 @@ function Decide({ data }: { data: SiteData }) {
         </ol>
       </section>
       <section style={{ padding: "64px clamp(18px, 3.6vw, 52px)", background: "#1F5C3F", color: "#FFFFFF" }}>
-        <h2 style={{ margin: "0 0 30px", fontWeight: 800, fontSize: "clamp(38px, 4.6vw, 66px)" }}>What this can’t tell you.</h2>
+        <h2 style={{ margin: "0 0 30px", fontWeight: 800, fontSize: "clamp(38px, 4.6vw, 66px)", lineHeight: 0.92, letterSpacing: "-.035em" }}>What this can’t tell you.</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: "26px 40px", fontSize: 20 }}>
           <p>How many people walk to high school. We only know how many live there.</p>
           <p>What to build. An engineer picks an underpass, a bridge or a protected crossing after a visit.</p>
@@ -467,7 +467,7 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
       <main style={{ padding: "24px 20px 40px", maxWidth: 520 }}>
         {step === "ask" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
-            <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45, lineHeight: 0.9 }}>Is there a safe way across here?</h1>
+            <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45, lineHeight: 0.9, letterSpacing: "-.035em" }}>Is there a safe way across here?</h1>
             <button onClick={() => setStep("kind")} style={btn("#16201B", "#fff")}>Yes</button>
             <button onClick={() => finish("no")} style={btn("#fff", "#16201B")}>No, nothing</button>
             <button onClick={() => finish("unsure")} style={btn("#fff", "#16201B")}>Can’t tell</button>
@@ -476,7 +476,7 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
         )}
         {step === "kind" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45 }}>What is it?</h1>
+            <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45, letterSpacing: "-.035em" }}>What is it?</h1>
             {[["Underpass", "safe"], ["Footbridge", "safe"], ["Crossing with signals", "safe"], ["Just a gap in the median", "gap"]].map(([label, value]) => (
               <button key={label} onClick={() => finish(value)} style={btn("#fff", "#16201B")}>{label}</button>
             ))}
@@ -485,7 +485,7 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
         )}
         {step === "done" && (
           <div>
-            <h1 style={{ fontWeight: 800, fontSize: 45, lineHeight: 0.9 }}>{title}</h1>
+            <h1 style={{ fontWeight: 800, fontSize: 45, lineHeight: 0.9, letterSpacing: "-.035em" }}>{title}</h1>
             <p>{body}</p>
             <p>Saved in this browser only. Nothing is sent anywhere.</p>
             <button onClick={download} style={btn("#16201B", "#fff")}>Download answers as CSV</button>
@@ -498,8 +498,8 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
   );
 }
 
-function btn(bg: string, color: string): { minHeight: number; padding: string; textAlign: "left"; font: string; fontWeight: number; fontSize: number; color: string; background: string; border: number; cursor: string } {
-  return { minHeight: 66, padding: "0 20px", textAlign: "left", font: "inherit", fontWeight: 800, fontSize: 22, color, background: bg, border: 0, cursor: "pointer" };
+function btn(bg: string, color: string): { minHeight: number; padding: string; textAlign: "left"; font: string; fontWeight: number; fontSize: number; letterSpacing: string; color: string; background: string; border: number; cursor: string } {
+  return { minHeight: 66, padding: "0 20px", textAlign: "left", font: "inherit", fontWeight: 800, fontSize: 22, letterSpacing: "-.02em", color, background: bg, border: 0, cursor: "pointer" };
 }
 
 function DemandBand({ values }: { values: number[] }) {
@@ -523,7 +523,7 @@ function Sure({ data }: { data: SiteData }) {
         <Nav current="sure" />
       </header>
       <main style={{ padding: "48px clamp(18px, 3.6vw, 52px)", maxWidth: 900 }}>
-        <h1 style={{ fontWeight: 800, fontSize: "clamp(46px, 7vw, 84px)", lineHeight: 0.9 }}>How sure are we?</h1>
+        <h1 style={{ fontWeight: 800, fontSize: "clamp(46px, 7vw, 84px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>How sure are we?</h1>
         <p>{data.label_not_checked}. No satellite error rate is available until a person returns the review file.</p>
         <h2>Crash test</h2>
         {!data.crash && <p>The crash test is not finished. No claim is made from our own crash data.</p>}

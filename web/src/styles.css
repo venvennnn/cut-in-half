@@ -1,11 +1,5 @@
-@font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/fonts/BricolageGrotesque.ttf") format("truetype");
-  font-weight: 400 800;
-  font-display: swap;
-}
 * { box-sizing: border-box; }
-body { margin: 0; background: #fff; color: #16201B; font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-size: 19px; line-height: 1.4; }
+body { margin: 0; background: #fff; color: #16201B; font-family: "Bricolage Grotesque Variable", "Trebuchet MS", sans-serif; font-size: 19px; line-height: 1.4; font-synthesis: none; }
 a { color: #16201B; }
 a:hover { color: #1F5C3F; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid #E4572E; outline-offset: 3px; }
