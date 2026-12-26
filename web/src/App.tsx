@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { loadScene, sceneApi } from "./scene.js";
+import { reviewCsv } from "./reviewCsv";
 
 type SiteData = {
   label_not_checked: string;
@@ -448,9 +449,7 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
 
   const download = () => {
     const rows = Object.values(JSON.parse(localStorage.getItem(STORE) || "{}")) as Array<{ village: string; answer: string }>;
-    const header = "name,crossing_seen,notes";
-    const body = rows.map((r) => `${r.village},${r.answer === "no" ? "no" : r.answer === "unsure" ? "unclear" : "yes"},${r.answer}`).join("\n");
-    const blob = new Blob([header + "\n" + body], { type: "text/csv" });
+    const blob = new Blob([reviewCsv(rows)], { type: "text/csv" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "reviewed.csv";
