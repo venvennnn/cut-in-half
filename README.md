@@ -1,8 +1,10 @@
 # Cut in Half
 
+Live site: https://racing-aspen-io6dago.tmp.now
+
 When a highway splits a village, people walk across it to reach a high school. This project finds where that affects the most people, and which few crossings would reconnect them.
 
-Live demo, video and deck: not yet published.
+Video and deck: not yet published.
 
 Theme 2 of the Road Safety Hackathon 2027: protecting pedestrians and two-wheeler riders. The user is the highway engineer choosing the next few crossings, and the district road safety committee checking that list.
 
