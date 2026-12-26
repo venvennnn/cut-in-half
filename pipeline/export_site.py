@@ -76,6 +76,8 @@ def main() -> None:
     crash = json.loads((OUTPUTS / "crash_test.json").read_text()) if (OUTPUTS / "crash_test.json").exists() else None
     crossings = json.loads((OUTPUTS / "crossings_summary.json").read_text()) if (OUTPUTS / "crossings_summary.json").exists() else None
     stress = pd.read_csv(OUTPUTS / "stress.csv") if (OUTPUTS / "stress.csv").exists() else None
+    demand = pd.read_csv(OUTPUTS / "demand_nh16_reference.csv") if (OUTPUTS / "demand_nh16_reference.csv").exists() else None
+    demand_model = json.loads((OUTPUTS / "demand_model.json").read_text()) if (OUTPUTS / "demand_model.json").exists() else None
 
     hs = pairs[
         (pairs.kind == "high school")
@@ -194,6 +196,28 @@ def main() -> None:
         "crash": crash,
         "crossings": crossings,
         "stress": None if stress is None else stress.where(stress.notna(), None).to_dict(orient="records"),
+        "demand": None
+        if demand is None
+        else {
+            "label": "what if",
+            "note": "What if people go about 0.5 km, 1 km or 2 km. Estimated from where people live and where places are. Not a count.",
+            "km": [round(float(v), 3) for v in demand["km"]],
+            "L0p5": [round(float(v), 3) for v in demand["crossing_L0p5"]],
+            "L1": [round(float(v), 3) for v in demand["crossing_L1"]],
+            "L2": [round(float(v), 3) for v in demand["crossing_L2"]],
+        },
+        "demand_model": None
+        if demand_model is None
+        else {
+            "decision": demand_model["decision"]["sentence"],
+            "passed": demand_model["decision"]["passed"],
+            "m4_minus_m2": demand_model["main"]["m4_minus_m2"],
+            "scores": demand_model["main"]["scores"],
+            "effect_m4": demand_model["effect_m4"],
+            "contrast": demand_model["contrast_no_pedestrian"]["m4_minus_m2"],
+            "circular_shift_p": demand_model["circular_shift"]["p"],
+            "m5_skipped": demand_model.get("m5_skipped", False),
+        },
         "first_count": summary["first_count_expected"],
         "odisha": {
             "length_km": summary["odisha"]["length_km"],

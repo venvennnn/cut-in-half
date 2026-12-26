@@ -1,0 +1,4 @@
+source,slots,slots_covered,share_covered,image_dates,licence,note
+Mapillary map features,48,not checked,not checked,not checked,photos CC BY-SA,Needs a free token in .env. No token was present, so coverage was not checked. Crossing mark: marking--discrete--crosswalk-zebra. Crossing sign names include information--pedestrians-crossing.
+Maxar Open Data Cyclone Fani May 2019,48,0,0,not in the current catalog,CC BY-NC 4.0 on the current Maxar open-data program,The public STAC catalog at maxar-opendata.s3.amazonaws.com no longer lists Cyclone Fani. No Fani image was downloaded.
+OpenAerialMap,48,0,0,none found,CC BY 4.0 by default,The OpenAerialMap API returned 0 images for the reference-stretch box. No image was downloaded.

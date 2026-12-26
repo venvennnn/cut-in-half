@@ -1,0 +1,10 @@
+{
+  "slots": 48,
+  "threshold": 0.2,
+  "stopped": true,
+  "reading": "tried, not enough free images",
+  "mapillary": "not checked: no token in .env",
+  "maxar_cyclone_fani": "collection not in the current public catalog; covered slots 0",
+  "openaerialmap": "0 images in the reference-stretch box",
+  "google_bing_esri": "not downloaded"
+}

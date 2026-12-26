@@ -29,6 +29,17 @@ type SiteData = {
   crossings: null | { mapped_points: number; confirmed: number; bend_factor: number };
   stress: null | Array<{ test: string; share_runs_same_top10: number; steady: boolean }>;
   odisha: { headline_villages: number; headline_people: number; length_km: number; with_high_school_3km: number; settlements_within_1km: number };
+  demand: null | { label: string; note: string; km: number[]; L0p5: number[]; L1: number[]; L2: number[] };
+  demand_model: null | {
+    decision: string;
+    passed: boolean;
+    m4_minus_m2: { mean_diff: number; p05: number; p95: number };
+    scores: Record<string, { logpd_sum: number; top20_crash_share: number }>;
+    effect_m4: { mean?: number; p05?: number; p95?: number };
+    contrast: { mean_diff: number; p05: number; p95: number };
+    circular_shift_p: number | null;
+    m5_skipped: boolean;
+  };
 };
 
 type Page = "see" | "decide" | "check" | "sure" | "sheet" | "map";
@@ -264,6 +275,8 @@ function See({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: n
 function Decide({ data }: { data: SiteData }) {
   const api = sceneApi();
   const [k, setK] = useState(Math.min(10, data.slider_max));
+  const [showDemand, setShowDemand] = useState(false);
+  const [demandL, setDemandL] = useState<"L0p5" | "L1" | "L2">("L1");
   const [found, setFound] = useState<Array<{ km: number; m: number[] }>>([]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -320,6 +333,26 @@ function Decide({ data }: { data: SiteData }) {
           <canvas ref={canvas} role="img" aria-label={`The highway drawn straight, with ${sites.length} new crossings.`} style={{ display: "block", width: "100%", height: "100%" }} />
         </div>
       </div>
+      {data.demand && (
+        <section style={{ padding: "22px clamp(18px, 3.6vw, 52px)", background: "#F4F1E6" }}>
+          <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 800 }}>
+            <input type="checkbox" checked={showDemand} onChange={(e) => setShowDemand(e.target.checked)} />
+            Show where people need to cross
+          </label>
+          {showDemand && (
+            <>
+              <p>{data.demand.note}</p>
+              <div style={{ display: "flex", gap: 12, marginBottom: 12 }}>
+                {([["L0p5", "What if 0.5 km"], ["L1", "What if 1 km"], ["L2", "What if 2 km"]] as const).map(([key, label]) => (
+                  <button key={key} onClick={() => setDemandL(key)} style={{ minHeight: 40, padding: "0 14px", font: "inherit", fontWeight: 700, background: demandL === key ? "#FFD02E" : "#FFFFFF", border: "1px solid #16201B" }}>{label}</button>
+                ))}
+              </div>
+              <DemandBand values={data.demand[demandL]} />
+              <p>Estimated from where people live and where places are. Not a count.</p>
+            </>
+          )}
+        </section>
+      )}
       <div style={{ padding: "18px clamp(18px, 3.6vw, 52px)", background: "#FFD02E", fontWeight: 600 }}>
         All {data.length_km} km, pulled straight. Still cut off: {left}. {data.km_note}
       </div>
@@ -367,7 +400,7 @@ function Decide({ data }: { data: SiteData }) {
           <p>How many people walk to high school. We only know how many live there.</p>
           <p>What to build. An engineer picks an underpass, a bridge or a protected crossing after a visit.</p>
           <p>Whether a safe crossing already exists. None is confirmed, so the plan assumes none.</p>
-          <p>How many crashes it would prevent.</p>
+          <p>What happens after a crossing is built. That needs a visit.</p>
         </div>
       </section>
       <Footer data={data} />
@@ -469,6 +502,17 @@ function btn(bg: string, color: string): { minHeight: number; padding: string; t
   return { minHeight: 66, padding: "0 20px", textAlign: "left", font: "inherit", fontWeight: 800, fontSize: 22, color, background: bg, border: 0, cursor: "pointer" };
 }
 
+function DemandBand({ values }: { values: number[] }) {
+  const peak = Math.max(...values, 1);
+  return (
+    <div aria-label="Crossing demand along the road" style={{ display: "flex", alignItems: "end", gap: 1, height: 90, background: "#1F5C3F", padding: "8px 4px" }}>
+      {values.filter((_, i) => i % 4 === 0).map((v, i) => (
+        <div key={i} style={{ flex: 1, height: `${Math.max(2, (v / peak) * 100)}%`, background: "#FFD02E" }} />
+      ))}
+    </div>
+  );
+}
+
 function Sure({ data }: { data: SiteData }) {
   const api = sceneApi();
   const main = data.crash?.results?.find((r) => r.label === "pedestrian_500m");
@@ -490,6 +534,32 @@ function Sure({ data }: { data: SiteData }) {
             {main.circular_shift.p != null && ` Circular-shift p ${main.circular_shift.p.toFixed(3)}.`}
             {" "}This is one highway outside Odisha. It does not show that a crossing prevents crashes.
           </p>
+        )}
+        <h2>Crossing demand on hidden parts of NH-2</h2>
+        {!data.demand_model && <p>The demand model is not finished.</p>}
+        {data.demand_model && (
+          <>
+            <p>{data.demand_model.decision}</p>
+            <p>
+              On hidden 10 km blocks, demand minus population and activity scored {data.demand_model.m4_minus_m2.mean_diff.toFixed(2)},
+              with a 90% range from {data.demand_model.m4_minus_m2.p05.toFixed(2)} to {data.demand_model.m4_minus_m2.p95.toFixed(2)}.
+            </p>
+            <ul>
+              {Object.entries(data.demand_model.scores).map(([name, row]) => (
+                <li key={name}>{({ M0: "Average only", M1: "People nearby", M2: "People and activity", M3: "Nearest place across", M4: "Crossing demand" } as Record<string, string>)[name] || name}: hidden score {row.logpd_sum.toFixed(1)}. Share of hidden crashes in the top 20% of road length: {Math.round(row.top20_crash_share * 100)}%.</li>
+              ))}
+            </ul>
+            {data.demand_model.effect_m4.mean != null && (
+              <p>On the whole road, the demand effect was {data.demand_model.effect_m4.mean.toFixed(2)} ({data.demand_model.effect_m4.p05?.toFixed(2)} to {data.demand_model.effect_m4.p95?.toFixed(2)}). That fit is not the hidden-block test.</p>
+            )}
+            <p>
+              Contrast test, crashes with no pedestrian: demand minus population and activity scored {data.demand_model.contrast.mean_diff.toFixed(2)},
+              range {data.demand_model.contrast.p05.toFixed(2)} to {data.demand_model.contrast.p95.toFixed(2)}.
+            </p>
+            {data.demand_model.circular_shift_p != null && <p>Circular-shift p {data.demand_model.circular_shift_p.toFixed(3)}.</p>}
+            {data.demand_model.m5_skipped && <p>The smooth pattern along the road was too slow to fit, so that model is not reported.</p>}
+            <p>This comparison uses NH-2. It is not a crash prediction for NH-16.</p>
+          </>
         )}
         <h2>Stress tests</h2>
         {!data.stress && <p>Stress tests are not finished.</p>}
