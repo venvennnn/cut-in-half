@@ -226,7 +226,7 @@ def sites_table(villages, chosen, line, origin_m):
                 "villages": "; ".join(villages[i]["name"] for i in served),
                 "people": int(sum(villages[i]["population"] for i in served)),
                 "n_villages": len(served),
-                "confidence": "not checked against satellite images",
+                "confidence": "not visited",
             }
         )
     from pipeline.geo import unproject_xy
