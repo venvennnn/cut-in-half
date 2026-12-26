@@ -11,7 +11,7 @@ from shapely.geometry import Point
 from pipeline.across import load_line
 from pipeline.geo import slice_line, unproject_xy
 from pipeline.paths import OUTPUTS, ROOT
-from pipeline.planner import coverage, even_rule, biggest_rule, load_headline_villages, plan_dp
+from pipeline.planner import coverage, even_rule, biggest_rule, load_headline_villages, load_underpasses, plan_dp, split_served
 from pipeline.road_model import foresight_line
 
 WEB_DATA = ROOT / "web" / "public" / "data"
@@ -70,6 +70,10 @@ def main() -> None:
     pairs = pd.read_csv(OUTPUTS / "across_nh16_reference_pairs.csv")
     facilities = gpd.read_file(ROOT / "data" / "processed" / "facilities.gpkg")
     villages = load_headline_villages(pairs, facilities, line)
+    underpasses = load_underpasses()
+    served, remaining = split_served(villages, underpasses)
+    served_names = {v["name"] for v in served}
+    plan_villages = remaining if underpasses else villages
     summary = json.loads((OUTPUTS / "across_summary.json").read_text())
     planner = json.loads((OUTPUTS / "planner_summary.json").read_text())
     compare = pd.read_csv(OUTPUTS / "planner_compare.csv")
@@ -79,7 +83,9 @@ def main() -> None:
     demand = pd.read_csv(OUTPUTS / "demand_nh16_reference.csv") if (OUTPUTS / "demand_nh16_reference.csv").exists() else None
     demand_model = json.loads((OUTPUTS / "demand_model.json").read_text()) if (OUTPUTS / "demand_model.json").exists() else None
     demand_blocks = pd.read_csv(OUTPUTS / "demand_model_blocks.csv") if (OUTPUTS / "demand_model_blocks.csv").exists() else None
+    sites_k6 = pd.read_csv(OUTPUTS / "planner_sites_k6.csv") if (OUTPUTS / "planner_sites_k6.csv").exists() else None
     sites_k10 = pd.read_csv(OUTPUTS / "planner_sites_k10.csv") if (OUTPUTS / "planner_sites_k10.csv").exists() else None
+    sites_plan = sites_k6 if sites_k6 is not None else sites_k10
 
     hs = pairs[
         (pairs.kind == "high school")
@@ -112,6 +118,7 @@ def main() -> None:
                 "uncertain": False,
                 "lon": round(unproject_xy(v["home_x"], v["home_y"])[0], 6),
                 "lat": round(unproject_xy(v["home_x"], v["home_y"])[1], 6),
+                "already_served": v["name"] in served_names,
             }
         )
 
@@ -166,14 +173,31 @@ def main() -> None:
     k_max = int(compare.k.max())
     plans = {}
     for k in range(0, k_max + 1):
-        people, sites = plan_dp(villages, k)
+        people, sites = plan_dp(plan_villages, k)
         plans[str(k)] = {"people": people, "sites_m": sites}
 
     ref = summary["reference"]["high_school_3km"]
     chandeswar = next((c for c in cut if c["name"] == "Chandeswar"), cut[0] if cut else None)
+    opening = next((c for c in cut if c["name"] == "Jankia"), cut[0] if cut else None)
+    still_need_people = int(sum(v["population"] for v in plan_villages))
     payload = {
-        "label_not_checked": "Not yet checked against satellite images",
-        "assume_no_safe_crossing": True,
+        "label_not_checked": "Checked on satellite and Street View photos from 2022 to 2026. Not yet checked on the ground.",
+        "assume_no_safe_crossing": False,
+        "opening_village": "Jankia",
+        "slider_default": 6,
+        "still_need_villages": len(plan_villages),
+        "still_need_people": still_need_people,
+        "already_served_villages": len(served),
+        "already_served_people": int(sum(v["population"] for v in served)),
+        "underpasses": underpasses,
+        "open_site_notes": [
+            {"km": 90.4, "villages": "Gourachandrapur, Nuagaon", "note": "The highway is being rebuilt. A bridge-like opening is under construction at the planned spot in the satellite image. It may become an underpass."},
+            {"km": 70.7, "villages": "Baradihi, Patajoshipursasan", "note": "Tracks reach a bridge-like structure about 250 m away. It could be an underpass or only a drain."},
+            {"km": 107.5, "villages": "Jankia", "note": "The highway stands on a high concrete wall next to the school. No opening was seen at the planned spot."},
+            {"km": 44.0, "villages": "Gorapali, Singadapalli", "note": "No crossing was seen at the planned spot. Not seen is not proof that none exists nearby."},
+            {"km": 50.4, "villages": "Akhupokhara, Patharakata", "note": "No crossing was seen at the planned spot. Not seen is not proof that none exists nearby."},
+            {"km": 54.6, "villages": "Nuagada, Rautrapalli, Khadikapalli", "note": "No crossing was seen at the planned spot. Not seen is not proof that none exists nearby."},
+        ],
         "km_note": "Km is counted along our map line, not from the highway km stones.",
         "length_km": round(line.length / 1000, 1),
         "origin_km_along_odisha_line": round(origin_m / 1000, 3),
@@ -186,7 +210,7 @@ def main() -> None:
         "including_uncertain_villages": int(ref["nearest_across"]),
         "including_uncertain_people": int(ref["people_across"]),
         "slider_max": k_max,
-        "k_reaches_everyone": next(int(r.k) for r in compare.itertuples() if r.our_people >= int(ref["people_across_excl_uncertain"])),
+        "k_reaches_everyone": next(int(r.k) for r in compare.itertuples() if r.our_people >= still_need_people),
         "short_m": 500,
         "line": line_xy,
         "cut": cut,
@@ -195,6 +219,7 @@ def main() -> None:
         "compare": compare.drop(columns=[], errors="ignore").to_dict(orient="records"),
         "plans": plans,
         "chandeswar": chandeswar,
+        "opening": opening,
         "crash": crash,
         "crossings": crossings,
         "stress": None if stress is None else stress.where(stress.notna(), None).to_dict(orient="records"),
@@ -231,7 +256,7 @@ def main() -> None:
             ],
         },
         "sites": None
-        if sites_k10 is None
+        if sites_plan is None
         else [
             {
                 "km": float(rec.km_along_stretch),
@@ -240,7 +265,7 @@ def main() -> None:
                 "villages": str(rec.villages),
                 "people": int(rec.people),
             }
-            for rec in sites_k10.itertuples()
+            for rec in sites_plan.itertuples()
         ],
         "first_count": summary["first_count_expected"],
         "odisha": {

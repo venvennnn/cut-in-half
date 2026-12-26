@@ -108,6 +108,14 @@ If the test is passed, NH-16 demand uses the `L` learned on NH-2 and says it was
 
 Never show predicted crashes, deaths or a risk score for NH-16.
 
+## Underpasses seen on Street View
+
+`review/underpasses_seen.csv` lists four underpasses seen on Street View. `looked_at_by` and `confirmed_by_person` stay separate. This project does not fill `confirmed_by_person`.
+
+A village is already served when an underpass lies inside its working stretch, allowing 60 m because the stretches are stored to 0.1 km. Served villages leave the plan. `plan_dp` and the PuLP check then run on the remaining villages, for every k. The biggest-village rule and even spacing, averaged over 400 starting points, use those same remaining villages.
+
+The earlier planner files stay in `outputs/` with the suffix `_before_check`.
+
 ## Part C and Part D
 
 Part C estimates whether a safe crossing may already exist, and which visit could change the plan most. Answers are filled in by a person. This file does not fill them. With no returned answers, the site leaves out "Check this place first".

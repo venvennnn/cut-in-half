@@ -1,6 +1,37 @@
 {
   "headline_villages": 22,
   "headline_people": 19437,
+  "already_served_villages": 9,
+  "already_served_people": 9120,
+  "already_served_names": [
+    "Chandeswar",
+    "Champagarh",
+    "Kandha Ambajhara",
+    "Dhuanla",
+    "Kotari",
+    "Sanakusumi",
+    "Upendrapur",
+    "Bhabanipur",
+    "Nachhipur"
+  ],
+  "still_need_villages": 13,
+  "still_need_people": 10317,
+  "still_need_names": [
+    "Baradihi",
+    "Nuagada",
+    "Jankia",
+    "Gorapali",
+    "Singadapalli",
+    "Gourachandrapur",
+    "Rautrapalli",
+    "Bagheiput",
+    "Nuagaon",
+    "Khadikapalli",
+    "Akhupokhara",
+    "Patajoshipursasan",
+    "Patharakata"
+  ],
+  "underpass_round_m": 60.0,
   "any_stretch_gaps": false,
   "solver": "dp_matched_to_pulp",
   "pulp_status": {
@@ -17,25 +48,74 @@
     "10": "Optimal",
     "11": "Optimal",
     "12": "Optimal",
-    "13": "Optimal",
-    "14": "Optimal",
-    "15": "Optimal",
-    "16": "Optimal",
-    "17": "Optimal",
-    "18": "Optimal",
-    "19": "Optimal",
-    "20": "Optimal"
+    "13": "Optimal"
   },
   "dp_pulp_all_match": true,
-  "k10": {
-    "our_people": 18959,
-    "biggest_village_people": 14703,
-    "even_spacing_people": 2287,
+  "k3": {
+    "our_people": 6784,
+    "biggest_village_people": 5085,
+    "even_spacing_people": 362,
     "even_spacing_low": 0,
-    "even_spacing_high": 8721,
-    "even_spacing_starts": 400
+    "even_spacing_high": 3983,
+    "even_spacing_starts": 400,
+    "sites_km": [
+      44.0,
+      54.6,
+      70.7
+    ]
   },
-  "assume_no_safe_crossing_today": true,
+  "k6": {
+    "our_people": 9839,
+    "biggest_village_people": 7865,
+    "even_spacing_people": 725,
+    "even_spacing_low": 0,
+    "even_spacing_high": 3983,
+    "even_spacing_starts": 400,
+    "sites_km": [
+      44.0,
+      50.4,
+      54.6,
+      70.7,
+      90.4,
+      107.5
+    ]
+  },
+  "k7": {
+    "our_people": 10317,
+    "biggest_village_people": 8888,
+    "even_spacing_people": 847,
+    "even_spacing_low": 0,
+    "even_spacing_high": 4842,
+    "even_spacing_starts": 400,
+    "sites_km": [
+      44.0,
+      50.4,
+      54.6,
+      70.7,
+      90.4,
+      106.3,
+      107.5
+    ]
+  },
+  "k10": {
+    "our_people": 10317,
+    "biggest_village_people": 9803,
+    "even_spacing_people": 1214,
+    "even_spacing_low": 0,
+    "even_spacing_high": 4650,
+    "even_spacing_starts": 400,
+    "sites_km": [
+      44.0,
+      50.4,
+      54.6,
+      70.7,
+      90.4,
+      106.3,
+      107.5
+    ]
+  },
+  "k_reaches_everyone_left": 7,
+  "assume_no_safe_crossing_today": false,
   "short_means_m": 500.0,
   "black_spots": "dropped: listed spots have names and old km marks, not coordinates on our line"
 }

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+from pathlib import Path
 
 import geopandas as gpd
 import pandas as pd
@@ -16,6 +17,8 @@ from pipeline.road_model import foresight_line
 
 SHORT_M = 500.0
 STEP_M = 100.0
+UNDERPASS_ROUND_M = 60.0
+UNDERPASSES = Path(__file__).resolve().parent.parent / "review" / "underpasses_seen.csv"
 
 
 def village_stretch(home: Point, school: Point, line, step: float = STEP_M, short: float = SHORT_M):
@@ -134,6 +137,43 @@ def even_slide(villages: list[dict], line_length: float, k: int, starts: int = 4
     }
 
 
+def load_underpasses(path: Path = UNDERPASSES) -> list[dict]:
+    if not path.exists():
+        return []
+    rows = pd.read_csv(path)
+    underpasses = []
+    for rec in rows.itertuples():
+        confirmed = "" if pd.isna(rec.confirmed_by_person) else str(rec.confirmed_by_person).strip()
+        underpasses.append(
+            {
+                "place": rec.place,
+                "km_along_stretch": float(rec.km_along_stretch),
+                "m": float(rec.km_along_stretch) * 1000.0,
+                "lat": float(rec.lat),
+                "lon": float(rec.lon),
+                "what_is_there": rec.what_is_there,
+                "photo_date": rec.photo_date,
+                "street_view_link": rec.street_view_link,
+                "villages_served": rec.villages_served,
+                "people": int(rec.people),
+                "looked_at_by": rec.looked_at_by,
+                "confirmed_by_person": confirmed,
+            }
+        )
+    return underpasses
+
+
+def village_served(village: dict, underpasses: list[dict], round_m: float = UNDERPASS_ROUND_M) -> bool:
+    """True when an underpass lies inside the working stretch, allowing 60 m for 0.1 km rounding."""
+    return any(village["lo"] - round_m <= item["m"] <= village["hi"] + round_m for item in underpasses)
+
+
+def split_served(villages: list[dict], underpasses: list[dict]) -> tuple[list[dict], list[dict]]:
+    served = [v for v in villages if village_served(v, underpasses)]
+    left = [v for v in villages if not village_served(v, underpasses)]
+    return served, left
+
+
 def load_headline_villages(pairs: pd.DataFrame, facilities: gpd.GeoDataFrame, line) -> list[dict]:
     hs = pairs[
         (pairs["kind"] == "high school")
@@ -209,24 +249,27 @@ def main() -> None:
     origin = min(a, b)
     line = slice_line(nh16, min(a, b), max(a, b))
     villages = load_headline_villages(pairs, facilities, line)
-    any_gaps = any(v["gaps"] for v in villages)
-    candidates = sorted({round(s / STEP_M) * STEP_M for v in villages for s in v["samples"]})
+    underpasses = load_underpasses()
+    served, remaining = split_served(villages, underpasses)
+    plan_villages = remaining if underpasses else villages
+    any_gaps = any(v["gaps"] for v in plan_villages)
+    candidates = sorted({round(s / STEP_M) * STEP_M for v in plan_villages for s in v["samples"]})
     if not candidates:
         candidates = [i * STEP_M for i in range(int(line.length / STEP_M) + 1)]
 
     compare_rows = []
     pulp_status = {}
     plans = {}
-    k_max = min(20, max(1, len(villages)))
+    k_max = min(20, max(1, len(plan_villages)))
     for k in range(0, k_max + 1):
-        dp_people, dp_sites = plan_dp(villages, k)
-        pu_people, pu_sites, status = plan_pulp(villages, candidates, k)
+        dp_people, dp_sites = plan_dp(plan_villages, k)
+        pu_people, pu_sites, status = plan_pulp(plan_villages, candidates, k)
         pulp_status[k] = status
         use_sites = pu_sites if any_gaps else dp_sites
         use_people = pu_people if any_gaps else dp_people
-        big = biggest_rule(villages, k)
-        big_people, _ = coverage(villages, big)
-        even = even_slide(villages, line.length, k)
+        big = biggest_rule(plan_villages, k)
+        big_people, _ = coverage(plan_villages, big)
+        even = even_slide(plan_villages, line.length, k)
         compare_rows.append(
             {
                 "k": k,
@@ -247,11 +290,13 @@ def main() -> None:
 
     cmp = pd.DataFrame(compare_rows)
     cmp.drop(columns=["our_sites_m"]).to_csv(OUTPUTS / "planner_compare.csv", index=False)
+    chosen6 = plans.get(6, plans[max(plans)])
+    pd.DataFrame(sites_table(plan_villages, chosen6, line, origin)).to_csv(OUTPUTS / "planner_sites_k6.csv", index=False)
     chosen10 = plans.get(10, plans[max(plans)])
-    sites = sites_table(villages, chosen10, line, origin)
+    sites = sites_table(plan_villages, chosen10, line, origin)
     pd.DataFrame(sites).to_csv(OUTPUTS / "planner_sites_k10.csv", index=False)
     chosen20 = plans.get(20, chosen10)
-    pd.DataFrame(sites_table(villages, chosen20, line, origin)).to_csv(
+    pd.DataFrame(sites_table(plan_villages, chosen20, line, origin)).to_csv(
         OUTPUTS / "planner_sites_k20.csv", index=False
     )
     pd.DataFrame(
@@ -265,27 +310,48 @@ def main() -> None:
                 "stretch_lo_km": round(v["lo"] / 1000, 3),
                 "stretch_hi_km": round(v["hi"] / 1000, 3),
                 "gaps": v["gaps"],
+                "already_served": village_served(v, underpasses),
             }
             for v in villages
         ]
     ).to_csv(OUTPUTS / "planner_village_stretches.csv", index=False)
 
+    def k_row(k):
+        hit = cmp.loc[cmp.k == k]
+        if hit.empty:
+            return None
+        row = hit.iloc[0]
+        return {
+            "our_people": int(row.our_people),
+            "biggest_village_people": int(row.biggest_village_people),
+            "even_spacing_people": int(row.even_spacing_people),
+            "even_spacing_low": int(row.even_spacing_low),
+            "even_spacing_high": int(row.even_spacing_high),
+            "even_spacing_starts": 400,
+            "sites_km": [round(s / 1000, 1) for s in plans[k]],
+        }
+
+    left_people = int(sum(v["population"] for v in plan_villages))
     summary = {
         "headline_villages": len(villages),
         "headline_people": int(sum(v["population"] for v in villages)),
+        "already_served_villages": len(served),
+        "already_served_people": int(sum(v["population"] for v in served)),
+        "already_served_names": [v["name"] for v in served],
+        "still_need_villages": len(plan_villages),
+        "still_need_people": left_people,
+        "still_need_names": [v["name"] for v in plan_villages],
+        "underpass_round_m": UNDERPASS_ROUND_M,
         "any_stretch_gaps": any_gaps,
         "solver": "pulp" if any_gaps else "dp_matched_to_pulp",
         "pulp_status": pulp_status,
         "dp_pulp_all_match": bool(cmp["dp_pulp_match"].all()),
-        "k10": {
-            "our_people": int(cmp.loc[cmp.k == 10, "our_people"].iloc[0]) if (cmp.k == 10).any() else None,
-            "biggest_village_people": int(cmp.loc[cmp.k == 10, "biggest_village_people"].iloc[0]) if (cmp.k == 10).any() else None,
-            "even_spacing_people": int(cmp.loc[cmp.k == 10, "even_spacing_people"].iloc[0]) if (cmp.k == 10).any() else None,
-            "even_spacing_low": int(cmp.loc[cmp.k == 10, "even_spacing_low"].iloc[0]) if (cmp.k == 10).any() else None,
-            "even_spacing_high": int(cmp.loc[cmp.k == 10, "even_spacing_high"].iloc[0]) if (cmp.k == 10).any() else None,
-            "even_spacing_starts": 400,
-        },
-        "assume_no_safe_crossing_today": True,
+        "k3": k_row(3),
+        "k6": k_row(6),
+        "k7": k_row(7),
+        "k10": k_row(10),
+        "k_reaches_everyone_left": next((int(r.k) for r in cmp.itertuples() if r.our_people >= left_people), None),
+        "assume_no_safe_crossing_today": False if underpasses else True,
         "short_means_m": SHORT_M,
         "black_spots": "dropped: listed spots have names and old km marks, not coordinates on our line",
     }

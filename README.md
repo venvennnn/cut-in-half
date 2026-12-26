@@ -1,10 +1,10 @@
 # Cut in Half
 
-Live site: https://racing-aspen-io6dago.tmp.now
+Live site: https://agile-silver-r17r1u0.tmp.now
 
-![See page, Chandeswar](docs/see.jpg)
+![See page, Jankia](docs/see.jpg)
 
-On 107.6 km of NH-16, 22 villages have their nearest high school across the highway, and 10 crossings give 18,959 of those 19,437 people a short way across.
+On 107.6 km of NH-16, 22 villages have their nearest high school across the highway. Street View shows underpasses that already give 9 of those villages a short way across. Six new crossings give 9,839 of the remaining 10,317 people a short way across.
 
 When a highway splits a village, people walk across it to reach a high school. This project finds where that affects the most people, and which few crossings would reconnect them.
 
@@ -59,11 +59,15 @@ On the NH-16 reference stretch, our line is 107.6 km between the ForeSight endpo
 - For 22 of those 118, the nearest high school is across the highway and neither the village nor the school is within 50 m of the line: 19,437 people.
 - The earlier PMGSY-only count on this stretch was 31 of 118, or 28 after leaving out three side-uncertain villages. On our OpenStreetMap line, PMGSY alone still gives 31 and 28. Adding OpenStreetMap places changes the combined headline because Balugaon High School is nearer, and on the same side, for several villages. See `outputs/first_count_comparison.json`.
 
-Chandeswar: 3,278 people, nearest high school Pari Orada High School, 895 m away. On the same side, the nearest high school is 6,261 m away.
+Jankia: 1,266 people, nearest high school Bhagabatdev Govt high school Jankia, 293 m away. On the same side, the nearest high school is 3,577 m away.
 
-With 10 new crossings, and assuming no safe crossing exists today, 18,959 of the 19,437 people get a short way to high school. One crossing at each of the biggest cut-off villages reaches 14,703. Even spacing, averaged over 400 starting points, reaches 2,287 people, from 0 to 8,721. Eleven crossings reach all 19,437. Km on the site is counted along our map line, not from the highway km stones.
+Before the Street View check, the plan assumed no safe crossing. Ten new crossings then gave 18,959 of the 19,437 people a short way to high school. Those earlier results are in `outputs/planner_summary_before_check.json`.
 
-On all of NH-16 in Odisha, the line is 475.0 km. 607 settlements within 1 km, 554,027 people. 138 of 571 villages with a high school within 3 km have that nearest high school across the road, after leaving out side-uncertain cases: 98,835 people.
+Street View shows four underpasses, listed in `review/underpasses_seen.csv`. A village is already served when an underpass lies inside its working stretch, allowing 60 m because the stretches are stored to 0.1 km. That covers 9 villages and 9,120 people. The other 13 villages, 10,317 people, still need a crossing. `confirmed_by_person` is left blank for a person to fill after opening each Street View link.
+
+With 6 new crossings, 9,839 of those 10,317 people get a short way to high school. The sites are km 44.0, 50.4, 54.6, 70.7, 90.4 and 107.5. One crossing at each of the biggest remaining villages reaches 7,865. Even spacing, averaged over 400 starting points, reaches 725 people, from 0 to 3,983. Seven crossings reach all 10,317. Three crossings reach 6,784. Km on the site is counted along our map line, not from the highway km stones.
+
+On all of NH-16 in Odisha, the line is 475.0 km. 607 settlements within 1 km, 554,027 people. 138 of 571 villages with a high school within 3 km have that nearest high school across the road, after leaving out side-uncertain cases: 98,835 people. Those 138 villages have not been checked for underpasses.
 
 Mapped points on the reference stretch: 250, all “mapped, not checked”. Of these, 238 are at-grade junctions, recorded as possible median gaps and not treated as safe. 5 are mapped crossings and 7 are under or over. Generous walks, using only those 12 points, find no usable mapped point within 5 km for 11 of the 22 headline villages. Strict walks have no confirmed point.
 
@@ -99,10 +103,10 @@ Free images were checked before any image model. Mapillary was not checked becau
 
 ## Where it fails
 
-- No satellite review has been returned. The site says “Not yet checked against satellite images”.
+- The four underpasses were seen on Street View and have not been confirmed by a person on the ground. The site says “Checked on satellite and Street View photos from 2022 to 2026. Not yet checked on the ground.”
 - The second planner view, which spreads people across several schools, is not built yet. The headline still uses the nearest high school.
 - Mapillary coverage still needs a token.
-- Crossings are mostly unmapped. The plan assumes no safe crossing today.
+- Crossings are mostly unmapped. After the Street View check, 13 villages still have no safe way across found yet.
 - Most planned sites are not steady. A site is called steady only if it stays in the top 10 in at least 80% of runs. After removing 20% of high schools, 2 of the 10 sites meet that rule. After moving villages 100 m, 2 of the 10 meet it. The top 10 stayed exactly the same in 3% of the school runs and 2% of the village-move runs. See `outputs/stress_sites.csv`.
 - Keeping our 10 sites fixed is a different check. After leaving out one in five high schools, those sites still reach a middle share of 84% of the people the best 10 would reach for that changed data, with a 10% to 90% range from 64% to 97%. After moving villages 100 m, the middle share is 86%, from 68% to 98%. If short means 300 m, the fixed sites reach 44%. If the high-school limit is 5 km, they reach 95%. If villages whose side is uncertain are included, they reach 94%.
 - We know who lives there, not who walks.

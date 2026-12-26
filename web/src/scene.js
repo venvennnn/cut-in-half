@@ -134,15 +134,17 @@ function scene(cv,V,q){
 }
 /* the whole stretch, pulled straight */
 const KX=(km,W)=>W*.025+km/LENGTH*W*.95,KY=(o,H)=>H*.5-Math.sign(o)*(H*.115+Math.abs(o)/1000*H*.32);
-function strip(cv,W,H,S,skip){
+function strip(cv,W,H,S,skip,served){
+ served=served||[];
  const f=.8,hw=24,R=[[-60,H/2],[W/2,H/2],[W+60,H/2]],ok=S.flatMap(s=>s.m),cars=traffic(R,hw,.62,9,120);
  const clump=(g,c,x,y,mode,r)=>{const n=Math.max(3,Math.min(17,Math.round(Math.sqrt(c)/3.6))),rad=7+3.6*Math.sqrt(n);
-  if(mode){g.beginPath();g.arc(x,y,rad+5,0,7);if(mode==='won'){g.fillStyle='#FFD02E';g.fill();}else{g.fillStyle='rgba(18,20,22,.62)';g.fill();g.setLineDash([5,4]);g.lineWidth=2.5;g.strokeStyle='#FFFFFF';g.stroke();g.setLineDash([]);}}
-  for(let j=0;j<n;j++){const a=j*2.4,d=4.1*Math.sqrt(j)*1.15;house(g,x+Math.cos(a)*d,y+Math.sin(a)*d*.9,7.5,5.5,(j%3-1)*.4,mode==='won'?['#E4572E','#C73E2B','#2F6FB5'][j%3]:mode?['#8D9499','#B4BABD'][j%2]:'rgba(206,222,196,.62)');}};
+  if(mode==='won'||mode==='lost'){g.beginPath();g.arc(x,y,rad+5,0,7);if(mode==='won'){g.fillStyle='#FFD02E';g.fill();}else{g.fillStyle='rgba(18,20,22,.62)';g.fill();g.setLineDash([5,4]);g.lineWidth=2.5;g.strokeStyle='#FFFFFF';g.stroke();g.setLineDash([]);}}
+  if(mode==='served'){g.beginPath();g.arc(x,y,rad+5,0,7);g.fillStyle='rgba(180,195,184,.9)';g.fill();}
+  for(let j=0;j<n;j++){const a=j*2.4,d=4.1*Math.sqrt(j)*1.15;house(g,x+Math.cos(a)*d,y+Math.sin(a)*d*.9,7.5,5.5,(j%3-1)*.4,mode==='won'?['#E4572E','#C73E2B','#2F6FB5'][j%3]:mode==='served'?['#7E9A88','#A9BBAF']:mode?['#8D9499','#B4BABD'][j%2]:'rgba(206,222,196,.62)');}};
  const still=g=>{const r=rng(4);fields(g,W,H,r,.62);for(let n=0;n<260;n++){const x=r()*W,y=r()*H;if(Math.abs(y-H/2)>hw+16)tree(g,x,y,3+r()*4,r);}
   OTHER.forEach(o=>clump(g,o[2],KX(o[0],W),KY(o[1],H),0,r));road(g,R,hw,.62);
   S.forEach(s=>{const x=KX(s.km,W);g.lineCap='round';s.m.forEach(i=>{g.beginPath();g.moveTo(x,H/2+(CUT[i][3]>0?-hw-4:hw+4));g.lineTo(KX(CUT[i][2],W),KY(CUT[i][3],H));g.lineWidth=4;g.strokeStyle='#FFD02E';g.stroke();});});
-  CUT.forEach((c,i)=>{if(!skip.includes(i))clump(g,c[1],KX(c[2],W),KY(c[3],H),ok.includes(i)?'won':'lost',r);});};
+  CUT.forEach((c,i)=>{if(served.includes(i))clump(g,c[1],KX(c[2],W),KY(c[3],H),'served',r);else if(!skip.includes(i))clump(g,c[1],KX(c[2],W),KY(c[3],H),ok.includes(i)?'won':'lost',r);});};
  const frame=(g,t)=>{cars(g,t);S.forEach(s=>{const x=KX(s.km,W);g.fillStyle='#16201B';g.fillRect(x-11,H/2-hw-7,22,hw*2+14);g.fillStyle='#FFD02E';for(let u=-hw-3;u<hw+3;u+=8.6)g.fillRect(x-8,H/2+u,16,5);});};
  return run(cv,W,H,still,frame);
 }
