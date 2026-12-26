@@ -1,0 +1,77 @@
+{
+  "L_km": [
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0,
+    5.0
+  ],
+  "kinds": [
+    "high school",
+    "college",
+    "health",
+    "market",
+    "bus stop"
+  ],
+  "worldpop": "ind_ppp_2020_constrained.tif",
+  "nh16_odisha": {
+    "homes": 47050,
+    "people": 5303681.904884815,
+    "places": 2439,
+    "share_checks": 189588,
+    "max_share_error": 6.661338147750939e-16,
+    "shares_add_to_one": true,
+    "length_m": 474998.6579228574,
+    "bins": 4750,
+    "note": "Relative demand. Not a count of people or trips. Today's crossings are not used.",
+    "swap": {
+      "ok": true,
+      "north_crossing": 100.0,
+      "north_same_side": 0.0,
+      "south_crossing": 0.0,
+      "south_same_side": 100.0,
+      "note": "Made-up check. One place stays put. Moving the home across the road swaps crossing demand and same-side activity."
+    }
+  },
+  "nh16_reference": {
+    "homes": 6665,
+    "people": 687944.845053196,
+    "places": 307,
+    "share_checks": 22799,
+    "max_share_error": 4.440892098500626e-16,
+    "shares_add_to_one": true,
+    "length_m": 107565.46519103977,
+    "bins": 1076,
+    "note": "Relative demand. Not a count of people or trips. Today's crossings are not used.",
+    "swap": {
+      "ok": true,
+      "north_crossing": 100.0,
+      "north_same_side": 0.0,
+      "south_crossing": 0.0,
+      "south_same_side": 100.0,
+      "note": "Made-up check. One place stays put. Moving the home across the road swaps crossing demand and same-side activity."
+    }
+  },
+  "nh2": {
+    "homes": 14728,
+    "people": 3172073.9481446743,
+    "places": 698,
+    "share_checks": 62803,
+    "max_share_error": 4.440892098500626e-16,
+    "shares_add_to_one": true,
+    "length_m": 119224.05553310065,
+    "bins": 1193,
+    "note": "Relative demand. Not a count of people or trips. Today's crossings are not used.",
+    "swap": {
+      "ok": true,
+      "north_crossing": 100.0,
+      "north_same_side": 0.0,
+      "south_crossing": 0.0,
+      "south_same_side": 100.0,
+      "note": "Made-up check. One place stays put. Moving the home across the road swaps crossing demand and same-side activity."
+    }
+  }
+}

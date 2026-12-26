@@ -6,7 +6,9 @@
 4. How it works: centre line, side, across by odd crossings, planner.
 5. NH-16 results: reference stretch and all of Odisha.
 6. Crash test: not supported. Say we could not show a link.
+6b. Hidden-block comparison: crossing demand did not predict crashes better than population and activity alone.
 7. Which crossings: k sites, compared with biggest-village and even spacing.
 8. Live demo: See, Decide, Check.
 9. Where it fails: unmapped crossings, no satellite check yet, crash test not supported, NH-2 line 3.656 km short.
 10. Who uses it and what comes next: highway engineer and district road safety committee. Another highway needs a road line and a crossing check.
+11. Check this place first: not shown yet. The review file is waiting for a person's answers.

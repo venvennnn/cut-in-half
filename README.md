@@ -75,9 +75,27 @@ The km 490 to 500 bunch has 106 of the 250 pedestrian crashes, and those segment
 
 This is one highway outside Odisha. It does not show that a crossing prevents crashes. The project stands as an access planner.
 
+## What we modelled
+
+Crossing demand shares WorldPop homes among nearby high schools, colleges, health places, markets and bus stops. Closer places get more of the share. The result is relative: one 100 m can have twice the demand of another. It is not a count of people or trips. See `outputs/demand_nh16.csv` and `outputs/demand_nh2.csv`.
+
+The crash model hid each 10 km of NH-2 and asked whether crossing demand predicted the hidden pedestrian crashes better than population and same-side activity. The rule was fixed first. Demand beat the simpler model on the hidden blocks, but the 90% range included zero. Result: crossing demand did not predict crashes better than population and activity alone. The average-only model had the best hidden score. The smooth pattern along the road was too slow to fit. This work was done after the earlier crash test, which was also not supported. See `outputs/demand_model.json`.
+
+The next review file is `review/sites_to_check.csv`. A person still has to answer it. No visit ranking is shown until those answers come back.
+
+Free images were checked before any image model. Mapillary was not checked because no token was in `.env`. Cyclone Fani images are not in the current Maxar catalog. OpenAerialMap returned no images on this stretch. Tried, not enough free images.
+
+| What we claim | Evidence | What would prove us wrong |
+|---|---|---|
+| Some 100 m stretches have higher crossing demand than others | `outputs/demand_nh16_reference.csv` | Shares that do not add to 1, or a side swap that does not swap demand |
+| Crossing demand did not beat population and activity on hidden NH-2 blocks | `outputs/demand_model.json` | A repeat of the fixed hidden-block test with the 90% range above zero, and the same direction without km 490 to 500 |
+| We do not yet know which visit is worth most | `review/sites_to_check.csv` has blank answers | Returned answers that change the plan |
+
 ## Where it fails
 
 - No satellite review has been returned. The site says “Not yet checked against satellite images”.
+- The second planner view, which spreads people across several schools, is not built yet. The headline still uses the nearest high school.
+- Mapillary coverage still needs a token.
 - Crossings are mostly unmapped. The plan assumes no safe crossing today.
 - Most planned sites are not steady. A site is called steady only if it stays in the top 10 in at least 80% of runs. After removing 20% of high schools, 2 of the 10 sites meet that rule. After moving settlement points by 100 m, 2 of the 10 meet it. See `outputs/stress_sites.csv`.
 - We know who lives there, not who walks.
