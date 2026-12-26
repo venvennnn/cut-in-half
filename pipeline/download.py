@@ -1,7 +1,7 @@
 """Download OSM extracts and WorldPop, and record Overpass attempts.
 
 Overpass (fetch_roads.py) is tried first. If tiles fail, the Geofabrik/OSM.fr
-state extracts named in CURSOR_PROMPT.md are used instead.
+state extracts from download.openstreetmap.fr are used instead.
 """
 from __future__ import annotations
 

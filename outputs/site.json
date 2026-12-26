@@ -2,7 +2,7 @@
   "label_not_checked": "Not yet checked against satellite images",
   "assume_no_safe_crossing": true,
   "km_note": "Km is counted along our map line, not from the highway km stones.",
-  "length_km": 107.565,
+  "length_km": 107.6,
   "origin_km_along_odisha_line": 57.421,
   "settlements_within_1km": 138,
   "people_within_1km": 137184,
@@ -6651,7 +6651,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 0,
-      "even_spacing_people": 0
+      "even_spacing_people": 0,
+      "even_spacing_low": 0,
+      "even_spacing_high": 0,
+      "even_spacing_starts": 400
     },
     {
       "k": 1,
@@ -6661,7 +6664,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 3278,
-      "even_spacing_people": 1685
+      "even_spacing_people": 226,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 2,
@@ -6671,7 +6677,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 5412,
-      "even_spacing_people": 0
+      "even_spacing_people": 460,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 3,
@@ -6681,7 +6690,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 7097,
-      "even_spacing_people": 1685
+      "even_spacing_people": 690,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 4,
@@ -6691,7 +6703,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 8536,
-      "even_spacing_people": 890
+      "even_spacing_people": 916,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 5,
@@ -6701,7 +6716,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 9802,
-      "even_spacing_people": 2122
+      "even_spacing_people": 1140,
+      "even_spacing_low": 0,
+      "even_spacing_high": 5603,
+      "even_spacing_starts": 400
     },
     {
       "k": 6,
@@ -6711,7 +6729,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 10905,
-      "even_spacing_people": 0
+      "even_spacing_people": 1369,
+      "even_spacing_low": 0,
+      "even_spacing_high": 5037,
+      "even_spacing_starts": 400
     },
     {
       "k": 7,
@@ -6721,7 +6742,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 11959,
-      "even_spacing_people": 2101
+      "even_spacing_people": 1608,
+      "even_spacing_low": 0,
+      "even_spacing_high": 6713,
+      "even_spacing_starts": 400
     },
     {
       "k": 8,
@@ -6731,7 +6755,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 13806,
-      "even_spacing_people": 1439
+      "even_spacing_people": 1825,
+      "even_spacing_low": 0,
+      "even_spacing_high": 7354,
+      "even_spacing_starts": 400
     },
     {
       "k": 9,
@@ -6741,7 +6768,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 13806,
-      "even_spacing_people": 2764
+      "even_spacing_people": 2047,
+      "even_spacing_low": 0,
+      "even_spacing_high": 5229,
+      "even_spacing_starts": 400
     },
     {
       "k": 10,
@@ -6751,7 +6781,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 14703,
-      "even_spacing_people": 0
+      "even_spacing_people": 2287,
+      "even_spacing_low": 0,
+      "even_spacing_high": 8721,
+      "even_spacing_starts": 400
     },
     {
       "k": 11,
@@ -6761,7 +6794,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 15542,
-      "even_spacing_people": 3017
+      "even_spacing_people": 2504,
+      "even_spacing_low": 0,
+      "even_spacing_high": 7645,
+      "even_spacing_starts": 400
     },
     {
       "k": 12,
@@ -6771,7 +6807,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 16380,
-      "even_spacing_people": 1277
+      "even_spacing_people": 2731,
+      "even_spacing_low": 189,
+      "even_spacing_high": 6338,
+      "even_spacing_starts": 400
     },
     {
       "k": 13,
@@ -6781,7 +6820,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 17403,
-      "even_spacing_people": 5860
+      "even_spacing_people": 2958,
+      "even_spacing_low": 264,
+      "even_spacing_high": 7699,
+      "even_spacing_starts": 400
     },
     {
       "k": 14,
@@ -6791,7 +6833,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 17881,
-      "even_spacing_people": 1404
+      "even_spacing_people": 3199,
+      "even_spacing_low": 416,
+      "even_spacing_high": 7665,
+      "even_spacing_starts": 400
     },
     {
       "k": 15,
@@ -6801,7 +6846,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18318,
-      "even_spacing_people": 3344
+      "even_spacing_people": 3414,
+      "even_spacing_low": 301,
+      "even_spacing_high": 9598,
+      "even_spacing_starts": 400
     },
     {
       "k": 16,
@@ -6811,7 +6859,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18318,
-      "even_spacing_people": 3374
+      "even_spacing_people": 3640,
+      "even_spacing_low": 793,
+      "even_spacing_high": 8706,
+      "even_spacing_starts": 400
     },
     {
       "k": 17,
@@ -6821,7 +6872,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18734,
-      "even_spacing_people": 3561
+      "even_spacing_people": 3874,
+      "even_spacing_low": 701,
+      "even_spacing_high": 6698,
+      "even_spacing_starts": 400
     },
     {
       "k": 18,
@@ -6831,7 +6885,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18998,
-      "even_spacing_people": 4900
+      "even_spacing_people": 4096,
+      "even_spacing_low": 742,
+      "even_spacing_high": 9212,
+      "even_spacing_starts": 400
     },
     {
       "k": 19,
@@ -6841,7 +6898,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18998,
-      "even_spacing_people": 5736
+      "even_spacing_people": 4320,
+      "even_spacing_low": 240,
+      "even_spacing_high": 11320,
+      "even_spacing_starts": 400
     },
     {
       "k": 20,
@@ -6851,7 +6911,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 19248,
-      "even_spacing_people": 315
+      "even_spacing_people": 4555,
+      "even_spacing_low": 693,
+      "even_spacing_high": 9505,
+      "even_spacing_starts": 400
     }
   ],
   "plans": {
@@ -7390,112 +7453,160 @@
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.03,
       "steady": false,
-      "note": "200 runs, seed 20261226"
+      "note": "200 runs, seed 20261226",
+      "reach_share_median": 0.8390963128291424,
+      "reach_share_p10": 0.6383966516112156,
+      "reach_share_p90": 0.9715216504478877
     },
     {
       "test": "remove_20pct_possible_crossings",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan assumes no safe crossing today. 250 mapped points were not used to choose sites."
+      "note": "Headline plan assumes no safe crossing today. 250 mapped points were not used to choose sites.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "short_300m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": null
+      "note": null,
+      "reach_share_median": 0.43740673188525947,
+      "reach_share_p10": 0.43740673188525947,
+      "reach_share_p90": 0.43740673188525947
     },
     {
       "test": "short_500m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": null
+      "note": null,
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "short_800m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": null
+      "note": null,
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "limit_2000m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": null
+      "note": null,
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "limit_3000m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": null
+      "note": null,
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "limit_5000m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": null
+      "note": null,
+      "reach_share_median": 0.9488222495506574,
+      "reach_share_p10": 0.9488222495506574,
+      "reach_share_p90": 0.9488222495506574
     },
     {
       "test": "with_side_uncertain",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": "villages 25"
+      "note": "villages 25",
+      "reach_share_median": 0.9352308602999211,
+      "reach_share_p10": 0.9352308602999211,
+      "reach_share_p90": 0.9352308602999211
     },
     {
       "test": "move_settlements_100m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.02,
       "steady": false,
-      "note": "200 runs"
+      "note": "200 runs",
+      "reach_share_median": 0.8603336908881307,
+      "reach_share_p10": 0.6779342230296584,
+      "reach_share_p90": 0.9769502610897199
     },
     {
       "test": "bend_1.1",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.2",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.3",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.4",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.5",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.6",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     }
   ],
   "demand": {
@@ -11881,8 +11992,382 @@
       "m4_beats_m2": true
     },
     "circular_shift_p": 0.27615062761506276,
-    "m5_skipped": true
+    "m5_skipped": true,
+    "blocks": [
+      {
+        "model": "M0",
+        "block": 0,
+        "logpd_sum": -20.473617372381
+      },
+      {
+        "model": "M0",
+        "block": 1,
+        "logpd_sum": -18.14668360548346
+      },
+      {
+        "model": "M0",
+        "block": 2,
+        "logpd_sum": -27.25278498168187
+      },
+      {
+        "model": "M0",
+        "block": 3,
+        "logpd_sum": -34.28380686922949
+      },
+      {
+        "model": "M0",
+        "block": 4,
+        "logpd_sum": -12.067229980095261
+      },
+      {
+        "model": "M0",
+        "block": 5,
+        "logpd_sum": -16.982433658058298
+      },
+      {
+        "model": "M0",
+        "block": 6,
+        "logpd_sum": -15.91796952111007
+      },
+      {
+        "model": "M0",
+        "block": 7,
+        "logpd_sum": -15.91796952111004
+      },
+      {
+        "model": "M0",
+        "block": 8,
+        "logpd_sum": -43.18907586159051
+      },
+      {
+        "model": "M0",
+        "block": 9,
+        "logpd_sum": -100.4176789756273
+      },
+      {
+        "model": "M0",
+        "block": 10,
+        "logpd_sum": -34.83684468987211
+      },
+      {
+        "model": "M0",
+        "block": 11,
+        "logpd_sum": -16.989837642274495
+      },
+      {
+        "model": "M1",
+        "block": 0,
+        "logpd_sum": -20.315612678036917
+      },
+      {
+        "model": "M1",
+        "block": 1,
+        "logpd_sum": -18.501344815528896
+      },
+      {
+        "model": "M1",
+        "block": 2,
+        "logpd_sum": -27.850210345744514
+      },
+      {
+        "model": "M1",
+        "block": 3,
+        "logpd_sum": -35.12250701246871
+      },
+      {
+        "model": "M1",
+        "block": 4,
+        "logpd_sum": -12.528753731395057
+      },
+      {
+        "model": "M1",
+        "block": 5,
+        "logpd_sum": -16.849536493184015
+      },
+      {
+        "model": "M1",
+        "block": 6,
+        "logpd_sum": -16.474855495738215
+      },
+      {
+        "model": "M1",
+        "block": 7,
+        "logpd_sum": -15.998656243179232
+      },
+      {
+        "model": "M1",
+        "block": 8,
+        "logpd_sum": -43.122427730764684
+      },
+      {
+        "model": "M1",
+        "block": 9,
+        "logpd_sum": -99.48523591384505
+      },
+      {
+        "model": "M1",
+        "block": 10,
+        "logpd_sum": -34.73560106788078
+      },
+      {
+        "model": "M1",
+        "block": 11,
+        "logpd_sum": -22.504450356011127
+      },
+      {
+        "model": "M2",
+        "block": 0,
+        "logpd_sum": -21.24918778501351
+      },
+      {
+        "model": "M2",
+        "block": 1,
+        "logpd_sum": -19.15562273957399
+      },
+      {
+        "model": "M2",
+        "block": 2,
+        "logpd_sum": -29.67852489574989
+      },
+      {
+        "model": "M2",
+        "block": 3,
+        "logpd_sum": -35.53534489362876
+      },
+      {
+        "model": "M2",
+        "block": 4,
+        "logpd_sum": -13.27872654479074
+      },
+      {
+        "model": "M2",
+        "block": 5,
+        "logpd_sum": -17.784335203123998
+      },
+      {
+        "model": "M2",
+        "block": 6,
+        "logpd_sum": -16.628214449624657
+      },
+      {
+        "model": "M2",
+        "block": 7,
+        "logpd_sum": -16.899064699213216
+      },
+      {
+        "model": "M2",
+        "block": 8,
+        "logpd_sum": -43.287860568792276
+      },
+      {
+        "model": "M2",
+        "block": 9,
+        "logpd_sum": -99.31682305225257
+      },
+      {
+        "model": "M2",
+        "block": 10,
+        "logpd_sum": -34.834649423298785
+      },
+      {
+        "model": "M2",
+        "block": 11,
+        "logpd_sum": -23.848010186346894
+      },
+      {
+        "model": "M3",
+        "block": 0,
+        "logpd_sum": -21.340425484073073
+      },
+      {
+        "model": "M3",
+        "block": 1,
+        "logpd_sum": -18.708218160994736
+      },
+      {
+        "model": "M3",
+        "block": 2,
+        "logpd_sum": -29.909108779533234
+      },
+      {
+        "model": "M3",
+        "block": 3,
+        "logpd_sum": -35.314658082742156
+      },
+      {
+        "model": "M3",
+        "block": 4,
+        "logpd_sum": -13.352639463636777
+      },
+      {
+        "model": "M3",
+        "block": 5,
+        "logpd_sum": -17.828811735581915
+      },
+      {
+        "model": "M3",
+        "block": 6,
+        "logpd_sum": -16.6789111350135
+      },
+      {
+        "model": "M3",
+        "block": 7,
+        "logpd_sum": -16.88087436878108
+      },
+      {
+        "model": "M3",
+        "block": 8,
+        "logpd_sum": -47.14221003104746
+      },
+      {
+        "model": "M3",
+        "block": 9,
+        "logpd_sum": -102.84650352154908
+      },
+      {
+        "model": "M3",
+        "block": 10,
+        "logpd_sum": -34.65727758054021
+      },
+      {
+        "model": "M3",
+        "block": 11,
+        "logpd_sum": -27.23986919722594
+      },
+      {
+        "model": "M4",
+        "block": 0,
+        "logpd_sum": -20.321383255215547
+      },
+      {
+        "model": "M4",
+        "block": 1,
+        "logpd_sum": -19.09435412232599
+      },
+      {
+        "model": "M4",
+        "block": 2,
+        "logpd_sum": -29.19162447962474
+      },
+      {
+        "model": "M4",
+        "block": 3,
+        "logpd_sum": -36.27842755880641
+      },
+      {
+        "model": "M4",
+        "block": 4,
+        "logpd_sum": -13.69275889187638
+      },
+      {
+        "model": "M4",
+        "block": 5,
+        "logpd_sum": -16.903899139429654
+      },
+      {
+        "model": "M4",
+        "block": 6,
+        "logpd_sum": -16.47167521942026
+      },
+      {
+        "model": "M4",
+        "block": 7,
+        "logpd_sum": -17.226010416158328
+      },
+      {
+        "model": "M4",
+        "block": 8,
+        "logpd_sum": -42.45350304404897
+      },
+      {
+        "model": "M4",
+        "block": 9,
+        "logpd_sum": -100.34788187416602
+      },
+      {
+        "model": "M4",
+        "block": 10,
+        "logpd_sum": -34.42478326041533
+      },
+      {
+        "model": "M4",
+        "block": 11,
+        "logpd_sum": -23.074064137815654
+      }
+    ]
   },
+  "sites": [
+    {
+      "km": 44.0,
+      "lon": 85.136713,
+      "lat": 19.634054,
+      "villages": "Gorapali; Singadapalli",
+      "people": 1942
+    },
+    {
+      "km": 50.4,
+      "lon": 85.173449,
+      "lat": 19.680102,
+      "villages": "Akhupokhara; Patharakata",
+      "people": 514
+    },
+    {
+      "km": 54.6,
+      "lon": 85.182191,
+      "lat": 19.71656,
+      "villages": "Nuagada; Rautrapalli; Khadikapalli",
+      "people": 2708
+    },
+    {
+      "km": 62.7,
+      "lon": 85.211618,
+      "lat": 19.779263,
+      "villages": "Dhuanla; Kotari",
+      "people": 1847
+    },
+    {
+      "km": 70.7,
+      "lon": 85.270689,
+      "lat": 19.821662,
+      "villages": "Baradihi; Patajoshipursasan",
+      "people": 2134
+    },
+    {
+      "km": 74.3,
+      "lon": 85.293153,
+      "lat": 19.842873,
+      "villages": "Kandha Ambajhara; Bhabanipur",
+      "people": 1243
+    },
+    {
+      "km": 84.9,
+      "lon": 85.369398,
+      "lat": 19.904401,
+      "villages": "Chandeswar; Sanakusumi; Nachhipur",
+      "people": 4175
+    },
+    {
+      "km": 90.4,
+      "lon": 85.394935,
+      "lat": 19.943179,
+      "villages": "Gourachandrapur; Nuagaon",
+      "people": 1275
+    },
+    {
+      "km": 95.4,
+      "lon": 85.434218,
+      "lat": 19.965665,
+      "villages": "Champagarh; Upendrapur",
+      "people": 1855
+    },
+    {
+      "km": 107.5,
+      "lon": 85.521126,
+      "lat": 20.035247,
+      "villages": "Jankia",
+      "people": 1266
+    }
+  ],
   "first_count": {
     "settlements": 140,
     "people": 137563,
@@ -11895,7 +12380,7 @@
     "any_of_five_people": 63857
   },
   "odisha": {
-    "length_km": 474.999,
+    "length_km": 475.0,
     "settlements_within_1km": 607,
     "people_within_1km": 554027,
     "headline_villages": 138,

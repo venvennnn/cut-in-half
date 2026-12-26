@@ -1,6 +1,6 @@
 # Website design for Cut in Half (version 2)
 
-This is the approved look. Section 11 of CURSOR_PROMPT.md says how to build it, and all the rules in that file apply.
+This is the approved look. Rebuild these pages as the website, and keep the rules in this file.
 
 - `Main.dc.html` is See, `Decide.dc.html` is Decide, `Check.dc.html` is Check.
 - `scene.js` holds the shared data, the planner and all the drawing. It is plain JavaScript with no libraries: move it into `web/` and reuse it nearly as is.

@@ -30,7 +30,10 @@
   "k10": {
     "our_people": 18959,
     "biggest_village_people": 14703,
-    "even_spacing_people": 0
+    "even_spacing_people": 2287,
+    "even_spacing_low": 0,
+    "even_spacing_high": 8721,
+    "even_spacing_starts": 400
   },
   "assume_no_safe_crossing_today": true,
   "short_means_m": 500.0,

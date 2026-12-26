@@ -1,8 +1,14 @@
 # Cut in Half
 
+Live site: https://racing-aspen-io6dago.tmp.now
+
+![See page, Chandeswar](docs/see.jpg)
+
+On 107.6 km of NH-16, 22 villages have their nearest high school across the highway, and 10 crossings give 18,959 of those 19,437 people a short way across.
+
 When a highway splits a village, people walk across it to reach a high school. This project finds where that affects the most people, and which few crossings would reconnect them.
 
-Live demo, video and deck: not yet published.
+Video and deck: not yet published.
 
 Theme 2 of the Road Safety Hackathon 2027: protecting pedestrians and two-wheeler riders. The user is the highway engineer choosing the next few crossings, and the district road safety committee checking that list.
 
@@ -46,7 +52,7 @@ See `SOURCES.md` and `METHOD.md`.
 
 ## Results
 
-On the NH-16 reference stretch, our line is 107.565 km between the ForeSight endpoints.
+On the NH-16 reference stretch, our line is 107.6 km between the ForeSight endpoints.
 
 - 138 settlements within 1 km, 137,184 people.
 - 118 of those villages have a high school within 3 km.
@@ -55,17 +61,17 @@ On the NH-16 reference stretch, our line is 107.565 km between the ForeSight end
 
 Chandeswar: 3,278 people, nearest high school Pari Orada High School, 895 m away. On the same side, the nearest high school is 6,261 m away.
 
-With 10 new crossings, and assuming no safe crossing exists today, 18,959 of the 19,437 people get a short way to high school. One crossing at each of the biggest cut-off villages reaches 14,703. Even spacing reaches 0. Eleven crossings reach all 19,437. Km on the site is counted along our map line, not from the highway km stones.
+With 10 new crossings, and assuming no safe crossing exists today, 18,959 of the 19,437 people get a short way to high school. One crossing at each of the biggest cut-off villages reaches 14,703. Even spacing, averaged over 400 starting points, reaches 2,287 people, from 0 to 8,721. Eleven crossings reach all 19,437. Km on the site is counted along our map line, not from the highway km stones.
 
-On all of NH-16 in Odisha, the line is 474.999 km. 607 settlements within 1 km, 554,027 people. 138 of 571 villages with a high school within 3 km have that nearest high school across the road, after leaving out side-uncertain cases: 98,835 people.
+On all of NH-16 in Odisha, the line is 475.0 km. 607 settlements within 1 km, 554,027 people. 138 of 571 villages with a high school within 3 km have that nearest high school across the road, after leaving out side-uncertain cases: 98,835 people.
 
 Mapped points on the reference stretch: 250, all “mapped, not checked”. Of these, 238 are at-grade junctions, recorded as possible median gaps and not treated as safe. 5 are mapped crossings and 7 are under or over. Generous walks, using only those 12 points, find no usable mapped point within 5 km for 11 of the 22 headline villages. Strict walks have no confirmed point.
 
 ## Crash test
 
-The method was written in `METHOD.md` and committed before the test was run.
+The method was written in `METHOD.md` and committed before the test was run, in commit [b11e518](https://github.com/venvennnn/cut-in-half/commit/b11e518). That commit is on `cursor/cut-in-half-pipeline-4544`. `main` was squashed, so the commit is not on `main`.
 
-NH-2 line length is 119.224 km, 3.656 km short of the published 122.88 km. Gobindpur and Nirsa town points fall inside the published flyover ranges. Beliyad and Banskopa settlement points sit 1.292 km and 2.337 km from the scaled toll-plaza chainage. Those points are not the plazas. No surveyed km stones were found. The map does not say whether the line follows the Panagarh bypass or the town road.
+NH-2 line length is 119.2 km, 3.7 km short of the published 122.88 km. Gobindpur and Nirsa town points fall inside the published flyover ranges. Beliyad and Banskopa settlement points sit 1.3 km and 2.3 km from the scaled toll-plaza chainage. Those points are not the plazas. No surveyed km stones were found. The map does not say whether the line follows the Panagarh bypass or the town road.
 
 After duplicates, 1,848 NH-2 crashes, 250 pedestrian and 592 two-wheeler.
 
@@ -97,7 +103,8 @@ Free images were checked before any image model. Mapillary was not checked becau
 - The second planner view, which spreads people across several schools, is not built yet. The headline still uses the nearest high school.
 - Mapillary coverage still needs a token.
 - Crossings are mostly unmapped. The plan assumes no safe crossing today.
-- Most planned sites are not steady. A site is called steady only if it stays in the top 10 in at least 80% of runs. After removing 20% of high schools, 2 of the 10 sites meet that rule. After moving settlement points by 100 m, 2 of the 10 meet it. See `outputs/stress_sites.csv`.
+- Most planned sites are not steady. A site is called steady only if it stays in the top 10 in at least 80% of runs. After removing 20% of high schools, 2 of the 10 sites meet that rule. After moving villages 100 m, 2 of the 10 meet it. The top 10 stayed exactly the same in 3% of the school runs and 2% of the village-move runs. See `outputs/stress_sites.csv`.
+- Keeping our 10 sites fixed is a different check. After leaving out one in five high schools, those sites still reach a middle share of 84% of the people the best 10 would reach for that changed data, with a 10% to 90% range from 64% to 97%. After moving villages 100 m, the middle share is 86%, from 68% to 98%. If short means 300 m, the fixed sites reach 44%. If the high-school limit is 5 km, they reach 95%. If villages whose side is uncertain are included, they reach 94%.
 - We know who lives there, not who walks.
 - Black spots were dropped: the lists have names and old km marks, not coordinates on our line.
 
@@ -111,8 +118,8 @@ SafeCross lists places near fast roads with no mapped crossing. ShortcutMap look
 
 ## Team
 
-Hackathon entry built from the project brief.
+The brief did not include the team names.
 
 ## Credits
 
-Road geometry © OpenStreetMap contributors. Settlements and places: PMGSY open data. Crash file: Khanum, Garg and Faheem. Population control: WorldPop. AI tool: Cursor / Grok, used to write code from the brief.
+Road geometry © OpenStreetMap contributors. Settlements and places: PMGSY open data. Crash file: Khanum, Garg and Faheem. Population control: WorldPop. AI tools used: Cursor, and Grok, to write code from the brief.
