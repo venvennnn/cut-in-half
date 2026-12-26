@@ -1,9 +1,9 @@
 PYTHON ?= python3
 export PYTHONPATH := $(CURDIR)
 
-.PHONY: all download clean-places roads across crossings planner stress crash site test
+.PHONY: all download clean-places roads across crossings planner stress crash demand demand-model site test
 
-all: download clean-places roads across crossings planner stress crash site
+all: download clean-places roads across crossings planner stress crash demand demand-model site
 
 download:
 	$(PYTHON) -m pipeline.download
@@ -30,6 +30,15 @@ crash:
 	$(PYTHON) -m crashtest.chainage
 	$(PYTHON) -m crashtest.exposure
 	$(PYTHON) -m crashtest.test
+
+demand:
+	$(PYTHON) -m pipeline.demand
+
+demand-model:
+	$(PYTHON) -m crashtest.demand_model
+
+review-slots:
+	$(PYTHON) -m pipeline.review_slots
 
 site:
 	$(PYTHON) -m pipeline.export_site

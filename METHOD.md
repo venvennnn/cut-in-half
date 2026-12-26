@@ -63,3 +63,55 @@ People here means residents, not observed walking trips.
 - Not supported: interval includes 1, or the direction flips. Then the text will say we could not show a link, and will give the range of effects the data can rule out.
 
 Either way this is an association on one highway outside Odisha. It does not show that a crossing prevents crashes. The method will not be changed after the result is seen.
+
+# Crossing-demand model
+
+This section was written after the crash test above had already been run. That earlier test is recorded in `outputs/crash_test.json`: not supported. The work below is **done after seeing an earlier result**. It does not change the earlier method or that reading.
+
+The new question is narrower: does crossing demand predict pedestrian crashes on hidden stretches of NH-2 better than population and same-side activity alone?
+
+## Part A. Demand
+
+Homes are WorldPop 2020 constrained 100 m cells within 5 km of the road, grouped to 250 m. WorldPop and the settlement file are not added together.
+
+Places are the five cleaned types: high school, college, health, market, bus stop. For each home and type, people are shared among places within 5 km. The chance of a place is `exp(-distance / L)`, scaled to add to 1. One `L` is used for all types. The grid is 0.3, 0.5, 0.75, 1, 1.5, 2, 3 and 5 km. The main run gives the five types equal weight. Each type alone is a side result.
+
+If the straight line from home to place crosses the centre line an odd number of times, that share is crossing demand. If there is more than one crossing, the share is split equally among the crossing points, so the share is counted once. If the line does not cross an odd number of times, the share is same-side activity at the nearest point of the road.
+
+Demand is added in 100 m steps and smoothed with a Gaussian spread of 250 m. The result is relative: one 100 m can have twice the demand of another. It is not a count of people or trips. Today's crossings are not used.
+
+## Part B. Crash model
+
+Reuse the existing NH-2 line and the existing crash placement. Pedestrian, two-wheeler and contrast definitions stay as above. Segments stay 500 m. Today's crossings are not used.
+
+Models, each a Bayesian negative binomial:
+
+- M0: average only
+- M1: people within 250, 500 and 1,000 m
+- M2: M1, plus same-side activity, junctions, and town or rural
+- M3: M2, plus the simple share of people whose nearest place is across
+- M4: M2, plus crossing demand
+- M5: M4, plus a Matern 3/2 Gaussian process along the road
+
+Counts and demand are logged, then standardised with training data only. Priors: Normal(0, 0.5) for effects, Normal(0, 1.5) for the log-scale average. The Gaussian-process length prior puts most of its weight between 1 and 15 km. `L` has a log-normal prior centred on 1 km and is estimated on the Part A grid. One extra M2 run leaves junctions out.
+
+Validation: hide each 10 km block, fit on the rest, and score held-out log predictive density. Also report the share of hidden crashes in the top 20% of road length. Compare M4 with M2 block by block, with a 90% interval from resampling blocks. Repeat without km 490 to 500, with rural segments only, and with 1 km segments.
+
+Decision, fixed before this fit:
+
+- Demand adds something: M4 beats M2 on hidden blocks, the 90% interval is above zero, and the direction holds without km 490 to 500.
+- Not shown: anything else. The text will say crossing demand did not predict crashes better than population and activity alone.
+
+Also report the demand effect from M4 and M5, a circular-shift p-value, the same models on crashes with no pedestrian, and two-wheelers as exploratory. Sampler health must show R-hat below 1.01, effective sample size above 400, and no divergences. If that fails, the model is fixed or not reported. A posterior predictive check must look at the zeros and the few high segments.
+
+If the test is passed, NH-16 demand uses the `L` learned on NH-2 and says it was learned on another highway. If it is not passed, NH-16 demand is drawn for `L` = 0.5, 1 and 2 km, labelled "what if", with no link to crashes. A second planner view may spread people across several schools. The headline stays with the nearest school.
+
+Never show predicted crashes, deaths or a risk score for NH-16.
+
+## Part C and Part D
+
+Part C estimates whether a safe crossing may already exist, and which visit could change the plan most. Answers are filled in by a person. This file does not fill them. With no returned answers, the site leaves out "Check this place first".
+
+Part D checks free image coverage before any model. If fewer than 20% of slots are covered, it stops and is reported as tried, not enough free images. A computer never marks a crossing as confirmed.
+
+If PyMC cannot be installed or is too slow, M0 to M4 will be fit with statsmodels, intervals will come from resampling blocks, M5 will be skipped, and that change will be stated.
