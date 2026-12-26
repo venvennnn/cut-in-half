@@ -1,6 +1,6 @@
 # Cut in Half
 
-Live site: https://racing-aspen-io6dago.tmp.now
+Live site: https://agile-silver-r17r1u0.tmp.now
 
 ![See page, Jankia](docs/see.jpg)
 

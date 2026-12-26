@@ -136,7 +136,7 @@ function Footer({ data }: { data: SiteData }) {
   return (
     <footer style={{ padding: "34px clamp(18px, 3.6vw, 52px) 42px", background: "#16201B", color: "#E9EFEA", fontSize: 17 }}>
       <p style={{ margin: 0, maxWidth: 980 }}>
-        The road, village and school positions are real. The fields, houses and traffic are drawn. {data.label_not_checked}. {data.credits} {data.km_note}
+        The road, village and school positions are real. The fields, houses and traffic are drawn. {data.label_not_checked} {data.credits} {data.km_note}
       </p>
       <p style={{ margin: "12px 0 0" }}>
         <a href="#sheet" style={{ color: "#FFD02E" }}>Printable sheet</a>
@@ -430,7 +430,7 @@ function Decide({ data }: { data: SiteData }) {
           <p style={{ fontWeight: 600, background: "#E6EAE6", padding: "12px 16px" }}>Already has an underpass: {served.map((i) => api.CUT[i][0]).join(", ")}.</p>
         )}
         {checked.length > 0 && (
-          <p style={{ fontWeight: 600 }}>Checked safe: {checked.map((i) => api.CUT[i][0]).join(", ")}. Those villages leave the plan.</p>
+          <p style={{ fontWeight: 600 }}>Checked safe: {checked.map((i) => api.CUT[i][0]).join(", ")}. {checked.length === 1 ? "That village leaves the plan." : "Those villages leave the plan."}</p>
         )}
         {found.length > 0 && (
           <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 20px", background: "#FFD02E", fontWeight: 600 }}>
@@ -694,7 +694,7 @@ function Sure({ data }: { data: SiteData }) {
         <h1 style={{ fontWeight: 800, fontSize: "clamp(46px, 7vw, 84px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>How sure are we?</h1>
         <p>We know that {data.headline_villages} villages, home to {api.num(data.headline_people)} people, have their nearest high school across this highway. We know who lives there, not who walks.</p>
         <p>We tested the plan by changing the data, and we hid parts of NH-2 to see whether crossing demand predicted crashes better than population and activity.</p>
-        <p>We could not show that crossing demand predicts crashes better. The earlier crash test was not supported, and no satellite check has come back.</p>
+        <p>We could not show that crossing demand predicts crashes better. The earlier crash test was not supported. Street View shows four underpasses, and a person has not yet checked them on the ground.</p>
         {data.demand_model && (
           <>
             <h2 style={{ letterSpacing: "-.035em" }}>Hidden-block scores</h2>
@@ -731,7 +731,7 @@ function Sure({ data }: { data: SiteData }) {
         )}
         <details>
           <summary style={{ fontWeight: 800, cursor: "pointer" }}>Details</summary>
-          <p>{data.label_not_checked}. No satellite error rate is available until a person returns the review file.</p>
+          <p>{data.label_not_checked} No satellite error rate is available until a person returns the review file.</p>
           <h2>Crash test</h2>
           {!data.crash && <p>The crash test is not finished. No claim is made from our own crash data.</p>}
           {data.crash && main && (
@@ -833,7 +833,7 @@ function Sheet({ data, sel }: { data: SiteData; sel: number }) {
       {site && <p>Planned crossing: {site.lat.toFixed(5)}, {site.lon.toFixed(5)}. It serves {site.villages.replaceAll("; ", ", ")}, {api.num(site.people)} people.</p>}
       <div ref={ref} className="mapbox" style={{ height: 220, margin: "12px 0" }} />
       <p>{data.km_note}</p>
-      <p>Not known: whether a safe crossing already exists. {data.label_not_checked}.</p>
+      <p>Not known: whether a safe crossing already exists. {data.label_not_checked}</p>
       <p>What to build is for the engineer after a visit. See IRC:103.</p>
       <ul style={{ listStyle: "none", padding: 0 }}>
         {checks.map((item) => (
