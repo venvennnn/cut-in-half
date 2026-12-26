@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>See: one highway in the way</title>
+<script src="./support.js"></script>
+<script src="./scene.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,800&display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#16201B}a:hover{color:#1F5C3F}
+button:focus-visible,a:focus-visible{outline:4px solid #E4572E;outline-offset:3px}
+.tile{transition:transform .18s}.tile:hover{transform:translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</helmet>
+<div style="font-family: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif; color: #16201B; font-size: 19px; line-height: 1.4">
+
+<section ref="{{box}}" style="position: relative; overflow: hidden; height: {{heroH}}px; background: #1F5C3F; color: #FFFFFF">
+<canvas ref="{{cv}}" role="img" aria-label="{{alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%"></canvas>
+<header style="position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 28px; padding: 18px clamp(18px, 3.6vw, 52px)">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; background: #16201B; color: #FFD02E; font-weight: 800; font-size: 22px; letter-spacing: -.02em; text-decoration: none">Cut in Half</a>
+<nav aria-label="Main" style="display: flex; background: #16201B; font-weight: 600">
+<a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; background: #FFD02E; color: #16201B; text-decoration: none">See</a>
+<a href="Decide.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none">Decide</a>
+<a href="Check.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; color: #FFFFFF; text-decoration: none">Check</a>
+</nav>
+</header>
+<h1 style="margin: 0; font-weight: 800; font-size: {{size}}px; line-height: .88; letter-spacing: -.035em">
+<span style="position: absolute; left: clamp(18px, 3.6vw, 52px); bottom: {{topB}}px; text-shadow: 0 3px 0 rgba(9,38,27,.55), 0 0 34px rgba(9,38,27,.6)"><span style="color: #FFD02E">{{dist}}</span><br>to school.</span>
+<span style="position: absolute; left: clamp(18px, 3.6vw, 52px); top: {{botT}}px; text-shadow: 0 3px 0 rgba(9,38,27,.55), 0 0 34px rgba(9,38,27,.6)">One highway<br>in the way.</span>
+</h1>
+<div style="position: absolute; left: {{vx}}px; top: {{vy}}px; transform: translate(-50%, 0); padding: 7px 13px 8px; background: #FFFFFF; color: #16201B; text-align: center; line-height: 1.15; white-space: nowrap"><strong style="font-weight: 800; font-size: 21px; letter-spacing: -.02em">{{name}}</strong><br><span style="font-size: 17px">{{pop}} people</span></div>
+<div style="position: absolute; left: {{sx}}px; top: {{sy}}px; transform: translate(-50%, -100%); box-sizing: border-box; max-width: 250px; width: max-content; padding: 7px 13px 8px; background: #FFD02E; color: #16201B; text-align: center; font-weight: 600; font-size: 17px; line-height: 1.15">{{school}}</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 56px; padding: 34px clamp(18px, 3.6vw, 52px); background: #FFD02E">
+<p style="margin: 0; flex: 999 1 480px; max-width: 900px; font-weight: 600; font-size: clamp(24px, 2.500vw, 35px); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance">Stay on their own side, and the nearest high school is {{same}} away.</p>
+<a href="Decide.dc.html" style="flex: none; display: flex; align-items: center; min-height: 64px; padding: 0 30px; background: #16201B; color: #FFFFFF; font-weight: 800; font-size: 22px; letter-spacing: -.01em; text-decoration: none">Reconnect them</a>
+</section>
+<sc-if value="{{unsure}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 16px clamp(18px, 3.6vw, 52px); background: #16201B; color: #FFFFFF">This one sits right beside the road. We still need to check which side it is on.</p></sc-if>
+
+<section style="padding: 88px clamp(18px, 3.6vw, 52px) 80px">
+<div style="display: flex; flex-wrap: wrap; align-items: end; gap: 20px 64px; margin-bottom: 48px">
+<h2 style="margin: 0; flex: 999 1 560px; max-width: 900px; font-weight: 800; font-size: clamp(50px, 7vw, 100px); line-height: .9; letter-spacing: -.035em; text-wrap: balance">Thirty-one villages, cut in half.</h2>
+<p style="margin: 0; flex: 1 1 320px; max-width: 430px">On 107.7 km of NH-16 in Odisha, 118 villages have a high school within 3 km. For these 31, home to 27,474 people, the nearest one is across the highway. Pick one.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 44%), 1fr)); gap: 34px 22px; align-items: start">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="31">
+<button class="tile" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="display: block; padding: 0; border: 0; background: none; color: #16201B; font: inherit; text-align: left; cursor: pointer">
+<svg viewBox="0 0 160 160" aria-hidden="true" style="display: block; width: 100%; background: #1F5C3F; outline: {{t.ring}}">
+<path d="{{t.top}}" fill="#FFD02E"></path>
+<path d="{{t.road}}" fill="none" stroke="#16201B" stroke-width="17"></path>
+<path d="{{t.walk}}" stroke="{{t.lineA}}" stroke-width="3.500" stroke-dasharray="1 7" stroke-linecap="round"></path>
+<path d="{{t.walkB}}" stroke="#16201B" stroke-width="3.500" stroke-dasharray="1 7" stroke-linecap="round"></path>
+<rect x="{{t.sx}}" y="{{t.sy}}" width="16" height="16" fill="#16201B"></rect>
+<circle cx="{{t.vx}}" cy="{{t.vy}}" r="{{t.r}}" fill="#FFFFFF"></circle>
+</svg>
+<span style="display: block; margin-top: 10px; font-weight: 800; font-size: 19px; line-height: 1.1; letter-spacing: -.02em">{{t.name}}</span>
+<span style="display: block; font-size: 17px">{{t.dist}}</span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 17px"><span style="display: flex; align-items: center; gap: 9px"><span style="box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #1F5C3F"></span>Village, bigger for more people</span><span style="display: flex; align-items: center; gap: 9px"><span style="width: 16px; height: 16px; background: #16201B"></span>Nearest high school</span><span>Each picture is turned so the highway runs across it.</span></p>
+</section>
+
+<footer style="padding: 34px clamp(18px, 3.6vw, 52px) 42px; background: #16201B; color: #E9EFEA; font-size: 17px">
+<p style="margin: 0; max-width: 980px">The road, village and school positions are real. The fields, houses and traffic are drawn. This is a first count using straight-line distances. No crossing is mapped on this stretch, and nobody has yet checked satellite images to see whether one exists. Villages and schools: PMGSY open data. Road: © OpenStreetMap contributors.</p>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2960}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state={sel:22,W:1440};this.cv=e=>{this.canvas=e;};this.box=e=>{this.el=e;};}
+componentDidMount(){this.ro=new ResizeObserver(()=>{const W=Math.round(this.el.clientWidth);if(W&&W!==this.state.W)this.setState({W});});if(this.el)this.ro.observe(this.el);this.paint();}
+componentDidUpdate(){this.paint();}
+componentWillUnmount(){this.stop&&this.stop();this.ro&&this.ro.disconnect();}
+hero(){
+/* turn the map, then shrink the words, until the road misses the headline */
+const {sel,W}=this.state,key=sel+'|'+W;if(this.memo&&this.memo.key===key)return this.memo;
+const C=window.CIH,ph=W<720,H=ph?880:930,g=ph?30:46,big=ph?Math.round(W*.135):Math.min(142,Math.round(W*.093));let best=null;
+for(const z of [1,.88,.76,.64])for(const t of [-4,0,-8,4,-13,9,-18,14,-24,20,-30,26])for(const m of [.51,.46,.56]){
+const size=Math.round(big*z),V=C.view(sel,W,H,ph?{cx:.72,mid:m,fitW:.3,up:.16,down:.165,tilt:t}:{cx:.77,mid:m,fitW:.27,up:.27,down:.3,tilt:t});
+const lo=C.roadY(V.R,0,size*4.2)[0],hi=C.roadY(V.R,0,size*5.5)[1],over=Math.max(0,84+size*1.76+g-lo)+Math.max(0,hi+g+size*1.76+24-H);
+if(!best||over<best.over)best={key,H,ph,V,size,over,topB:Math.round(ph?H-84-size*1.76:H-lo+g),botT:Math.round(ph?H-size*1.76-30:hi+g)};
+if(!over)return this.memo=best;}
+return this.memo=best;}
+paint(){const {sel,W}=this.state,key=sel+'|'+W;if(!this.canvas||key===this.key)return;this.key=key;this.stop&&this.stop();this.stop=window.CIH.scene(this.canvas,this.hero().V);}
+renderVals(){
+const C=window.CIH;if(!C)return {tiles:[]};
+const {sel,W}=this.state,{V,H,size,topB,botT}=this.hero(),c=C.CUT[sel],cl=(n,a,b)=>Math.min(b,Math.max(a,n)),f=Math.max(.62,Math.min(1.12,W/1280));
+const spread=(13+15*Math.sqrt(Math.min(64,Math.sqrt(c[1])*1.05)))*f*.86+20;
+return {cv:this.cv,box:this.box,heroH:H,size,topB,botT,
+name:c[0].replace(/ \(.*/,''),pop:C.num(c[1]),dist:C.far(c[9]),same:C.far(c[10]),school:c[6],unsure:[0,1,4].includes(sel),
+vx:cl(V.v[0],110,W-110),vy:cl(V.v[1]+spread,0,H-76),sx:cl(V.sc[0],130,W-130),sy:cl(V.sc[1]-48*f,124,H),
+alt:`Aerial drawing. ${c[0]} is below NH-16 and ${c[6]} is above it, ${C.far(c[9])} away.`,
+tiles:C.CUT.map((c,i)=>{const v=C.view(i,160,160,{cx:.5,mid:.5,fitW:.62,up:.32,down:.32,tilt:-5}),r='M'+v.R.map(p=>p.map(n=>n.toFixed(1)).join(' ')).join('L'),e=v.R[v.R.length-1],a=v.R[0];
+return {i,n:c[1],name:c[0].replace(/ \(.*/,''),dist:C.far(c[9]),on:i===sel,ring:i===sel?'6px solid #E4572E':'none',road:r,top:r+`L${e[0]} -900L${a[0]} -900Z`,
+walk:`M${v.v}L${v.k}`,walkB:`M${v.k}L${v.sc}`,lineA:'#FFFFFF',sx:v.sc[0]-8,sy:v.sc[1]-8,vx:v.v[0],vy:v.v[1],r:Math.max(5,Math.sqrt(c[1])/3.9).toFixed(1),
+pick:()=>{this.setState({sel:i});this.el&&this.el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}};}).sort((a,b)=>b.n-a.n)};
+}
+}
+</script>
+</body>
+</html>

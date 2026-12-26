@@ -1,0 +1,227 @@
+{
+  "reference_window_km": [
+    57.421,
+    164.986
+  ],
+  "reference": {
+    "length_km": 107.565,
+    "settlements_within_1km": 138,
+    "people_within_1km": 137184,
+    "high_school_3km": {
+      "stretch": "NH-16 Chhatrapur to Khordha",
+      "kind": "high school",
+      "limit_m": 3000,
+      "settlements_within_1km": 138,
+      "people_within_1km": 137184,
+      "with_place_within_limit": 118,
+      "nearest_across": 25,
+      "people_across": 23744,
+      "nearest_across_excl_uncertain": 22,
+      "people_across_excl_uncertain": 19437
+    },
+    "any_of_five_across_3km": {
+      "villages": 72,
+      "people": 73591,
+      "villages_excl_uncertain": 50,
+      "people_excl_uncertain": 41597
+    },
+    "top10_high_school": [
+      {
+        "village": "Chandeswar",
+        "population": 3278,
+        "home_km": 141.4605283077961,
+        "nearest_name": "Pari Orada High School",
+        "nearest_m": 894.6,
+        "same_side_m": 6261.0
+      },
+      {
+        "village": "Baradihi",
+        "population": 1875,
+        "home_km": 127.79402342267039,
+        "nearest_name": "Jubajyoti High school Kumandala",
+        "nearest_m": 2068.5,
+        "same_side_m": 3363.7
+      },
+      {
+        "village": "Nuagada",
+        "population": 1685,
+        "home_km": 110.7899111627926,
+        "nearest_name": "Chilika Govt High school Barkul",
+        "nearest_m": 1378.3,
+        "same_side_m": 3221.6
+      },
+      {
+        "village": "Champagarh",
+        "population": 1439,
+        "home_km": 153.3004829722425,
+        "nearest_name": "panchayata  High school",
+        "nearest_m": 794.6,
+        "same_side_m": 2956.6
+      },
+      {
+        "village": "Jankia",
+        "population": 1266,
+        "home_km": 164.72842013976035,
+        "nearest_name": "Bhagabatdev Govt high school Jankia",
+        "nearest_m": 293.3,
+        "same_side_m": 3576.7
+      },
+      {
+        "village": "Gorapali",
+        "population": 1103,
+        "home_km": 101.78149302045694,
+        "nearest_name": "ANANTA GUNJAR HIGH SCHOOL",
+        "nearest_m": 1041.1,
+        "same_side_m": 2656.0
+      },
+      {
+        "village": "Kandha Ambajhara",
+        "population": 1054,
+        "home_km": 130.17669678538434,
+        "nearest_name": "Godabarish high school at Nachuni",
+        "nearest_m": 2012.9,
+        "same_side_m": 2071.2
+      },
+      {
+        "village": "Dhuanla",
+        "population": 952,
+        "home_km": 119.53903912779343,
+        "nearest_name": "Govt High School Khanata",
+        "nearest_m": 1267.3,
+        "same_side_m": 2618.8
+      },
+      {
+        "village": "Kotari",
+        "population": 895,
+        "home_km": 120.60763098161657,
+        "nearest_name": "Govt High School Khanata",
+        "nearest_m": 1495.0,
+        "same_side_m": 2338.5
+      },
+      {
+        "village": "Sanakusumi",
+        "population": 846,
+        "home_km": 142.70078256243758,
+        "nearest_name": "Pari Orada High School",
+        "nearest_m": 822.2,
+        "same_side_m": 5063.8
+      }
+    ]
+  },
+  "odisha": {
+    "length_km": 474.999,
+    "settlements_within_1km": 607,
+    "people_within_1km": 554027,
+    "high_school_3km": {
+      "stretch": "NH-16 Odisha",
+      "kind": "high school",
+      "limit_m": 3000,
+      "settlements_within_1km": 607,
+      "people_within_1km": 554027,
+      "with_place_within_limit": 571,
+      "nearest_across": 166,
+      "people_across": 124159,
+      "nearest_across_excl_uncertain": 138,
+      "people_across_excl_uncertain": 98835
+    },
+    "any_of_five_across_3km": {
+      "villages": 403,
+      "people": 367452,
+      "villages_excl_uncertain": 234,
+      "people_excl_uncertain": 198302
+    },
+    "top10_high_school": [
+      {
+        "village": "Golanthara",
+        "population": 5118,
+        "home_km": 31.916555413454656,
+        "nearest_name": "Biswanath high and technical school  Golanthara",
+        "nearest_m": 1360.3,
+        "same_side_m": 2067.0
+      },
+      {
+        "village": "Haladiapadar",
+        "population": 3857,
+        "home_km": 38.64495416389006,
+        "nearest_name": "Girls high school kanisi",
+        "nearest_m": 2695.5,
+        "same_side_m": 3714.9
+      },
+      {
+        "village": "Chandeswar",
+        "population": 3278,
+        "home_km": 141.46052830779632,
+        "nearest_name": "Pari Orada High School",
+        "nearest_m": 894.6,
+        "same_side_m": 6261.0
+      },
+      {
+        "village": "Bhagabanpur",
+        "population": 2942,
+        "home_km": 200.53314579583406,
+        "nearest_name": "highschool",
+        "nearest_m": 1180.5,
+        "same_side_m": 4394.6
+      },
+      {
+        "village": "Charampa",
+        "population": 2916,
+        "home_km": 340.9945542532484,
+        "nearest_name": "Government Girls Highschool",
+        "nearest_m": 1100.1,
+        "same_side_m": 3093.2
+      },
+      {
+        "village": "Patrapada",
+        "population": 2532,
+        "home_km": 201.48374964533272,
+        "nearest_name": "highschool",
+        "nearest_m": 2113.0,
+        "same_side_m": 4459.1
+      },
+      {
+        "village": "Uttarbad",
+        "population": 2423,
+        "home_km": 320.730345573154,
+        "nearest_name": "Pravakar Mahanty  High  school",
+        "nearest_m": 1402.1,
+        "same_side_m": 1496.9
+      },
+      {
+        "village": "Dahisada",
+        "population": 2065,
+        "home_km": 375.07687924666476,
+        "nearest_name": "Dahisada  High  school",
+        "nearest_m": 1366.0,
+        "same_side_m": 2471.8
+      },
+      {
+        "village": "Baradihi",
+        "population": 1875,
+        "home_km": 127.79402342267043,
+        "nearest_name": "Jubajyoti High school Kumandala",
+        "nearest_m": 2068.5,
+        "same_side_m": 3363.7
+      },
+      {
+        "village": "Ichhanagarpatana",
+        "population": 1845,
+        "home_km": 258.7934138259883,
+        "nearest_name": "chhatia High school",
+        "nearest_m": 1310.4,
+        "same_side_m": 4744.1
+      }
+    ]
+  },
+  "first_count_expected": {
+    "settlements": 140,
+    "people": 137563,
+    "high_school_within_3km": 118,
+    "nearest_hs_across": 31,
+    "people_across": 27474,
+    "excl_uncertain_villages": 28,
+    "excl_uncertain_people": 23167,
+    "any_of_five": 63,
+    "any_of_five_people": 63857
+  }
+}

@@ -1,0 +1,16 @@
+stretch,kind,limit_m,settlements_within_1km,people_within_1km,with_place_within_limit,nearest_across,people_across,nearest_across_excl_uncertain,people_across_excl_uncertain
+NH-16 Chhatrapur to Khordha,high school,2000,138,137184,90,15,16330,13,13765
+NH-16 Chhatrapur to Khordha,high school,3000,138,137184,118,25,23744,22,19437
+NH-16 Chhatrapur to Khordha,high school,5000,138,137184,131,29,27993,26,23686
+NH-16 Chhatrapur to Khordha,college,2000,138,137184,17,6,11423,5,5485
+NH-16 Chhatrapur to Khordha,college,3000,138,137184,40,18,20041,16,12215
+NH-16 Chhatrapur to Khordha,college,5000,138,137184,78,37,34397,33,24016
+NH-16 Chhatrapur to Khordha,health,2000,138,137184,38,13,13467,9,9400
+NH-16 Chhatrapur to Khordha,health,3000,138,137184,77,36,30781,30,23774
+NH-16 Chhatrapur to Khordha,health,5000,138,137184,112,45,41187,38,28242
+NH-16 Chhatrapur to Khordha,market,2000,138,137184,19,3,2708,3,2708
+NH-16 Chhatrapur to Khordha,market,3000,138,137184,33,11,5882,11,5882
+NH-16 Chhatrapur to Khordha,market,5000,138,137184,63,27,17789,27,17789
+NH-16 Chhatrapur to Khordha,bus stop,2000,138,137184,70,20,22200,5,3989
+NH-16 Chhatrapur to Khordha,bus stop,3000,138,137184,93,34,35089,17,14952
+NH-16 Chhatrapur to Khordha,bus stop,5000,138,137184,115,44,39472,25,18098

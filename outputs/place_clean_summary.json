@@ -1,0 +1,31 @@
+{
+  "settlements_raw": 156870,
+  "settlements_after_dedup": 154442,
+  "duplicates_removed": 2428,
+  "pmgsy_facilities_raw": 90447,
+  "pmgsy_facilities_classified": 40271,
+  "facilities_combined": 46935,
+  "osm_places": 36193,
+  "osm_schools_level_unknown": 1094,
+  "by_kind": {
+    "high school": 14719,
+    "bus stop": 12597,
+    "market": 8820,
+    "health": 8519,
+    "college": 2280
+  },
+  "by_source": {
+    "pmgsy": 40271,
+    "osm": 6664
+  },
+  "settlements_by_state_raw": {
+    "Odisha": 59575,
+    "West_Bengal": 58458,
+    "Jharkhand": 38837
+  },
+  "settlements_by_state_clean": {
+    "Odisha": 59223,
+    "West_Bengal": 58245,
+    "Jharkhand": 36974
+  }
+}

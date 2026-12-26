@@ -1,0 +1,31 @@
+{
+  "NH16": {
+    "highway": "NH-16",
+    "length_m": 474998.66,
+    "length_km": 474.999,
+    "divided_km": 470.099,
+    "n_ways": 1211,
+    "n_points": 11953,
+    "excluded_km": 4.35,
+    "foresight_compare": {
+      "foresight_km": 107.689,
+      "osm_project_start_km": 57.421,
+      "osm_project_end_km": 164.986,
+      "osm_span_km": 107.565,
+      "start_offset_m": 3.49,
+      "end_offset_m": 5.02,
+      "span_minus_foresight_km": -0.123
+    }
+  },
+  "NH2": {
+    "highway": "NH-2/NH-19",
+    "length_m": 119224.06,
+    "length_km": 119.224,
+    "divided_km": 118.874,
+    "n_ways": 708,
+    "n_points": 2997,
+    "excluded_km": 0.25,
+    "expected_km": 122.88,
+    "length_minus_expected_km": -3.656
+  }
+}
