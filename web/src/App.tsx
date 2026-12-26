@@ -411,6 +411,8 @@ function Decide({ data }: { data: SiteData }) {
 function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: number) => void }) {
   const api = sceneApi();
   const canvas = useRef<HTMLCanvasElement>(null);
+  const sceneBox = useRef<HTMLDivElement>(null);
+  const [sceneSize, setSceneSize] = useState({ w: 390, h: 336 });
   const [step, setStep] = useState<"ask" | "kind" | "done">("ask");
   const [answer, setAnswer] = useState("");
   const c = api.CUT[sel];
@@ -419,10 +421,23 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
   }, [answer, step]);
 
   useEffect(() => {
+    const el = sceneBox.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const w = Math.round(el.clientWidth);
+      const h = Math.round(el.clientHeight);
+      if (w && h) setSceneSize({ w, h });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!canvas.current) return;
-    const V = api.view(sel, 390, 336, { cx: 0.52, mid: 0.47, fitW: 0.5, up: 0.2, down: 0.32, tilt: -5 });
-    return api.scene(canvas.current, V, { f: 0.6, crossing: V.k });
-  }, [sel]);
+    const V = api.view(sel, sceneSize.w, sceneSize.h, { cx: 0.52, mid: 0.47, fitW: 0.5, up: 0.2, down: 0.32, tilt: -5 });
+    const f = Math.max(0.55, Math.min(1.05, sceneSize.w / 520));
+    return api.scene(canvas.current, V, { f, crossing: V.k });
+  }, [sel, sceneSize]);
 
   const finish = (value: string) => {
     const next = { ...saved, [c[0]]: { village: c[0], answer: value, saved_at: new Date().toISOString() } };
@@ -461,10 +476,11 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
           {api.CUT.map((row, i) => <option key={row[0] + i} value={i}>{row[0]}</option>)}
         </select>
       </label>
-      <div style={{ position: "relative", height: 336, background: "#1F5C3F" }}>
-        <canvas ref={canvas} width={390} height={336} role="img" aria-label={`Aerial drawing of ${c[0]} and ${c[6]}`} style={{ display: "block", width: "100%", height: 336 }} />
+      <div className="check-layout">
+      <div ref={sceneBox} className="check-scene">
+        <canvas ref={canvas} role="img" aria-label={`Aerial drawing of ${c[0]} and ${c[6]}`} style={{ display: "block", width: "100%", height: "100%" }} />
       </div>
-      <main style={{ padding: "24px 20px 40px", maxWidth: 520 }}>
+      <main className="check-ask">
         {step === "ask" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
             <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45, lineHeight: 0.9, letterSpacing: "-.035em" }}>Is there a safe way across here?</h1>
@@ -493,6 +509,7 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
           </div>
         )}
       </main>
+      </div>
       <Footer data={data} />
     </div>
   );
