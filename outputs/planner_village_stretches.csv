@@ -1,23 +1,23 @@
-uid,village,population,school,straight_m,stretch_lo_km,stretch_hi_km,gaps
-Odisha:202038,Chandeswar,3278,Pari Orada High School,894.6,83.9,84.9,False
-Odisha:97527,Baradihi,1875,Jubajyoti High school Kumandala,2068.5,69.7,70.7,False
-Odisha:1294843,Nuagada,1685,Chilika Govt High school Barkul,1378.3,53.1,54.6,False
-Odisha:198996,Champagarh,1439,panchayata  High school,794.6,95.0,96.1,False
-Odisha:453956,Jankia,1266,Bhagabatdev Govt high school Jankia,293.3,107.1,107.5,False
-Odisha:374352,Gorapali,1103,ANANTA GUNJAR HIGH SCHOOL,1041.1,43.6,44.7,False
-Odisha:567646,Kandha Ambajhara,1054,Godabarish high school at Nachuni,2012.9,72.4,74.3,False
-Odisha:298202,Dhuanla,952,Govt High School Khanata,1267.3,61.5,62.7,False
-Odisha:583144,Kotari,895,Govt High School Khanata,1495.0,62.0,63.4,False
-Odisha:947393,Sanakusumi,846,Pari Orada High School,822.2,84.3,85.5,False
-Odisha:1293829,Singadapalli,839,ANANTA GUNJAR HIGH SCHOOL,940.7,43.0,44.0,False
-Odisha:377676,Gourachandrapur,838,Ramachandi High  school,2134.3,90.1,91.6,False
-Odisha:916843,Rautrapalli,594,Chilika Govt High school Barkul,1875.6,54.1,55.7,False
-Odisha:67320,Bagheiput,478,Rameswar high school,2544.4,104.6,106.3,False
-Odisha:791491,Nuagaon,437,Ramachandi High  school,2973.2,88.1,90.4,False
-Odisha:538043,Khadikapalli,429,Chilika Govt High school Barkul,1784.5,54.3,56.2,False
-Odisha:1075448,Upendrapur,416,panchayata  High school,2117.3,93.5,95.4,False
-Odisha:1294820,Akhupokhara,264,KISHORE PALLAI SCINCE HIGHER SECENDARY SCHOOL,2159.8,49.8,52.3,False
-Odisha:833090,Patajoshipursasan,259,Jubajyoti High school Kumandala,2313.5,69.4,70.7,False
-Odisha:836631,Patharakata,250,KISHORE PALLAI SCINCE HIGHER SECENDARY SCHOOL,565.4,49.6,50.4,False
-Odisha:128126,Bhabanipur,189,Godabarish high school at Nachuni,1099.6,73.9,75.3,False
-Odisha:739301,Nachhipur,51,Pari Orada High School,2393.4,84.4,87.1,False
+uid,village,population,school,straight_m,stretch_lo_km,stretch_hi_km,gaps,already_served
+Odisha:202038,Chandeswar,3278,Pari Orada High School,894.6,83.9,84.9,False,True
+Odisha:97527,Baradihi,1875,Jubajyoti High school Kumandala,2068.5,69.7,70.7,False,False
+Odisha:1294843,Nuagada,1685,Chilika Govt High school Barkul,1378.3,53.1,54.6,False,False
+Odisha:198996,Champagarh,1439,panchayata  High school,794.6,95.0,96.1,False,True
+Odisha:453956,Jankia,1266,Bhagabatdev Govt high school Jankia,293.3,107.1,107.5,False,False
+Odisha:374352,Gorapali,1103,ANANTA GUNJAR HIGH SCHOOL,1041.1,43.6,44.7,False,False
+Odisha:567646,Kandha Ambajhara,1054,Godabarish high school at Nachuni,2012.9,72.4,74.3,False,True
+Odisha:298202,Dhuanla,952,Govt High School Khanata,1267.3,61.5,62.7,False,True
+Odisha:583144,Kotari,895,Govt High School Khanata,1495.0,62.0,63.4,False,True
+Odisha:947393,Sanakusumi,846,Pari Orada High School,822.2,84.3,85.5,False,True
+Odisha:1293829,Singadapalli,839,ANANTA GUNJAR HIGH SCHOOL,940.7,43.0,44.0,False,False
+Odisha:377676,Gourachandrapur,838,Ramachandi High  school,2134.3,90.1,91.6,False,False
+Odisha:916843,Rautrapalli,594,Chilika Govt High school Barkul,1875.6,54.1,55.7,False,False
+Odisha:67320,Bagheiput,478,Rameswar high school,2544.4,104.6,106.3,False,False
+Odisha:791491,Nuagaon,437,Ramachandi High  school,2973.2,88.1,90.4,False,False
+Odisha:538043,Khadikapalli,429,Chilika Govt High school Barkul,1784.5,54.3,56.2,False,False
+Odisha:1075448,Upendrapur,416,panchayata  High school,2117.3,93.5,95.4,False,True
+Odisha:1294820,Akhupokhara,264,KISHORE PALLAI SCINCE HIGHER SECENDARY SCHOOL,2159.8,49.8,52.3,False,False
+Odisha:833090,Patajoshipursasan,259,Jubajyoti High school Kumandala,2313.5,69.4,70.7,False,False
+Odisha:836631,Patharakata,250,KISHORE PALLAI SCINCE HIGHER SECENDARY SCHOOL,565.4,49.6,50.4,False,False
+Odisha:128126,Bhabanipur,189,Godabarish high school at Nachuni,1099.6,73.9,75.3,False,True
+Odisha:739301,Nachhipur,51,Pari Orada High School,2393.4,84.4,87.1,False,True

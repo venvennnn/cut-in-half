@@ -1,0 +1,41 @@
+{
+  "headline_villages": 22,
+  "headline_people": 19437,
+  "any_stretch_gaps": false,
+  "solver": "dp_matched_to_pulp",
+  "pulp_status": {
+    "0": "Optimal",
+    "1": "Optimal",
+    "2": "Optimal",
+    "3": "Optimal",
+    "4": "Optimal",
+    "5": "Optimal",
+    "6": "Optimal",
+    "7": "Optimal",
+    "8": "Optimal",
+    "9": "Optimal",
+    "10": "Optimal",
+    "11": "Optimal",
+    "12": "Optimal",
+    "13": "Optimal",
+    "14": "Optimal",
+    "15": "Optimal",
+    "16": "Optimal",
+    "17": "Optimal",
+    "18": "Optimal",
+    "19": "Optimal",
+    "20": "Optimal"
+  },
+  "dp_pulp_all_match": true,
+  "k10": {
+    "our_people": 18959,
+    "biggest_village_people": 14703,
+    "even_spacing_people": 2287,
+    "even_spacing_low": 0,
+    "even_spacing_high": 8721,
+    "even_spacing_starts": 400
+  },
+  "assume_no_safe_crossing_today": true,
+  "short_means_m": 500.0,
+  "black_spots": "dropped: listed spots have names and old km marks, not coordinates on our line"
+}

@@ -15,11 +15,19 @@ type SiteData = {
   headline_people: number;
   headline_villages_words: string;
   slider_max: number;
+  slider_default?: number;
   k_reaches_everyone: number;
+  opening_village?: string;
+  still_need_villages?: number;
+  still_need_people?: number;
+  already_served_villages?: number;
+  already_served_people?: number;
+  underpasses?: Array<{ place: string; km_along_stretch: number; what_is_there: string; photo_date: string; street_view_link: string; villages_served: string; people: number; looked_at_by: string; confirmed_by_person: string }>;
+  open_site_notes?: Array<{ km: number; villages: string; note: string }>;
   short_m: number;
   km_note: string;
   credits: string;
-  cut: Array<{ name: string; people: number; nearest_m: number; same_side_m: number | null; school: string; uncertain: boolean; lon: number; lat: number }>;
+  cut: Array<{ name: string; people: number; nearest_m: number; same_side_m: number | null; school: string; uncertain: boolean; lon: number; lat: number; already_served?: boolean }>;
   uncertain: Array<{ name: string; people: number }>;
   compare: Array<{ k: number; our_people: number; biggest_village_people: number; even_spacing_people: number; even_spacing_low?: number; even_spacing_high?: number }>;
   chandeswar: { name: string; nearest_m: number; same_side_m: number | null; school: string; people: number } | null;
@@ -66,7 +74,7 @@ export default function App() {
       .then((json: SiteData) => {
         loadScene(json);
         const api = sceneApi();
-        const start = api.CUT.findIndex((c) => c[0] === "Chandeswar");
+        const start = api.CUT.findIndex((c) => c[0] === (json.opening_village || "Jankia"));
         setSel(start >= 0 ? start : 0);
         setData(json);
       })
@@ -84,7 +92,7 @@ export default function App() {
 
   return (
     <>
-      <p className="banner">{data.label_not_checked}. The plan assumes no safe crossing is mapped today.</p>
+      <p className="banner">{data.label_not_checked}</p>
       {page === "see" && <See data={data} sel={sel} setSel={setSel} />}
       {page === "decide" && <Decide data={data} />}
       {page === "check" && <Check data={data} sel={sel} setSel={setSel} />}
@@ -243,7 +251,7 @@ function See({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: n
             {data.headline_villages_words} villages, cut in half.
           </h2>
           <p style={{ margin: 0, flex: "1 1 320px", maxWidth: 430 }}>
-            On {data.length_km.toFixed(1)} km of NH-16 in Odisha, {data.with_high_school_3km} villages have a high school within 3 km. For these {data.headline_villages}, home to {api.num(data.headline_people)} people, the nearest one is across the highway. Pick one.
+            On {data.length_km.toFixed(1)} km of NH-16 in Odisha, {data.with_high_school_3km} villages have a high school within 3 km. For these {data.headline_villages}, home to {api.num(data.headline_people)} people, the nearest high school is across the highway. For {data.still_need_villages ?? data.headline_villages} of them, no safe way across has been found yet. Pick one.
           </p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(150px, 44%), 1fr))", gap: "34px 22px" }}>
@@ -269,14 +277,39 @@ function See({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: n
           })}
         </div>
       </section>
+      <Missed data={data} />
       <Footer data={data} />
     </div>
   );
 }
 
+function Missed({ data }: { data: SiteData }) {
+  const api = sceneApi();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const sel = api.CUT.findIndex((c) => c[0] === "Chandeswar");
+  useEffect(() => {
+    if (!canvas.current || sel < 0) return;
+    const V = api.view(sel, 720, 360, { cx: 0.52, mid: 0.47, fitW: 0.5, up: 0.2, down: 0.32, tilt: -5 });
+    return api.scene(canvas.current, V, { f: 0.9, crossing: V.k });
+  }, [sel, data]);
+  const groups = data.underpasses || [];
+  return (
+    <section style={{ padding: "64px clamp(18px, 3.6vw, 52px)", background: "#F4F1E6" }}>
+      <h2 style={{ margin: "0 0 16px", fontWeight: 800, fontSize: "clamp(38px, 5vw, 72px)", lineHeight: 0.92, letterSpacing: "-.035em" }}>The map missed it.</h2>
+      <p style={{ maxWidth: 720 }}>Street View shows an underpass at Chandeswar. The map had missed it, and the earlier plan ignored it. These four village groups already have a short way across, so they leave the plan.</p>
+      <canvas ref={canvas} width={720} height={360} role="img" aria-label="Aerial drawing of Chandeswar, where an underpass is already there." style={{ display: "block", width: "min(100%, 720px)", height: "auto", background: "#1F5C3F", margin: "18px 0" }} />
+      <ul>
+        {groups.map((row) => (
+          <li key={row.place}>{row.villages_served.replaceAll("; ", ", ")}: {api.num(row.people)} people, underpass at km {row.km_along_stretch.toFixed(1)}.</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Decide({ data }: { data: SiteData }) {
   const api = sceneApi();
-  const [k, setK] = useState(Math.min(10, data.slider_max));
+  const [k, setK] = useState(Math.min(data.slider_default ?? 6, data.slider_max));
   const [showDemand, setShowDemand] = useState(false);
   const [demandL, setDemandL] = useState<"L0p5" | "L1" | "L2">("L1");
   const [found, setFound] = useState<Array<{ km: number; m: number[] }>>([]);
@@ -284,8 +317,9 @@ function Decide({ data }: { data: SiteData }) {
   const box = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(1100);
+  const served = api.CUT.map((row, i) => (data.cut[i]?.already_served ? i : -1)).filter((i) => i >= 0);
   const checked = safeSkip(api.CUT, readChecks());
-  const skip = [...new Set([...found.flatMap((f) => f.m), ...checked])];
+  const skip = [...new Set([...served, ...found.flatMap((f) => f.m), ...checked])];
   const sites = api.plan(k, skip);
   const ok = sites.flatMap((s: { m: number[] }) => s.m);
   const total = api.sum(ok);
@@ -302,8 +336,8 @@ function Decide({ data }: { data: SiteData }) {
 
   useEffect(() => {
     if (!canvas.current) return;
-    return api.strip(canvas.current, W, 470, sites, skip);
-  }, [k, W, found, data, skip.join(",")]);
+    return api.strip(canvas.current, W, 470, sites, skip, served);
+  }, [k, W, found, data, skip.join(","), served.join(",")]);
 
   useEffect(() => {
     const el = scroller.current;
@@ -367,7 +401,7 @@ function Decide({ data }: { data: SiteData }) {
         </section>
       )}
       <div style={{ padding: "18px clamp(18px, 3.6vw, 52px)", background: "#FFD02E", fontWeight: 600 }}>
-        All {data.length_km.toFixed(1)} km, pulled straight. Still cut off: {left}. {data.km_note}
+        All {data.length_km.toFixed(1)} km, pulled straight. No safe way across found yet: {left}. Already has an underpass: {served.length}. {data.km_note}
       </div>
       {found.length === 0 && k > 0 && row && (
         <section style={{ padding: "88px clamp(18px, 3.6vw, 52px) 30px" }}>
@@ -378,12 +412,12 @@ function Decide({ data }: { data: SiteData }) {
             ["Evenly spaced, average of 400 starts", row.even_spacing_people, "#B4C3B8"],
           ].map((r) => (
             <div key={String(r[0])} style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 92, padding: "12px 24px", background: "#E6EAE6", marginBottom: 14 }}>
-              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(Number(r[1]) / data.headline_people) * 100}%`, background: String(r[2]) }} />
+              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(Number(r[1]) / (data.still_need_people || data.headline_people)) * 100}%`, background: String(r[2]) }} />
               <span style={{ position: "relative", fontWeight: 600, fontSize: 22 }}>{r[0]}</span>
               <span style={{ position: "relative", fontWeight: 800, fontSize: 50, letterSpacing: "-.035em" }}>{api.num(Number(r[1]))}</span>
             </div>
           ))}
-          <p>People with a short way across, out of the {api.num(data.headline_people)} living in the {data.headline_villages} villages. Short means at most {data.short_m} m longer than walking straight there.</p>
+          <p>People with a short way across, out of the {api.num(data.still_need_people || data.headline_people)} who still need a crossing. The nearest high school is across the highway for all {data.headline_villages} villages. Short means at most {data.short_m} m longer than walking straight there.</p>
           {row.even_spacing_low != null && row.even_spacing_high != null && (
             <p>Even spacing is the average of 400 starting points. The lowest start reaches {api.num(row.even_spacing_low)} people and the highest reaches {api.num(row.even_spacing_high)}.</p>
           )}
@@ -392,6 +426,9 @@ function Decide({ data }: { data: SiteData }) {
       <section style={{ padding: "70px clamp(18px, 3.6vw, 52px) 84px" }}>
         <h2 style={{ margin: "0 0 12px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>Where they go.</h2>
         <p style={{ maxWidth: 680 }}>Found a safe crossing already there? Say so, and the plan moves on to other villages. {data.km_note}</p>
+        {served.length > 0 && (
+          <p style={{ fontWeight: 600, background: "#E6EAE6", padding: "12px 16px" }}>Already has an underpass: {served.map((i) => api.CUT[i][0]).join(", ")}.</p>
+        )}
         {checked.length > 0 && (
           <p style={{ fontWeight: 600 }}>Checked safe: {checked.map((i) => api.CUT[i][0]).join(", ")}. Those villages leave the plan.</p>
         )}
@@ -418,7 +455,7 @@ function Decide({ data }: { data: SiteData }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: "26px 40px", fontSize: 20 }}>
           <p>How many people walk to high school. We only know how many live there.</p>
           <p>What to build. An engineer picks an underpass, a bridge or a protected crossing after a visit.</p>
-          <p>Whether a safe crossing already exists. None is confirmed, so the plan assumes none.</p>
+          <p>Whether a safe crossing already exists. Four underpasses were seen on Street View. A person has not confirmed them on the ground.</p>
           <p>What happens after a crossing is built. That needs a visit.</p>
         </div>
       </section>
@@ -490,17 +527,19 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
   let title = "";
   let body = "";
   if (answer === "safe") {
+    const served = data.cut.map((row, i) => (row.already_served ? i : -1)).filter((i) => i >= 0);
     const site = villagesForSite(api.CUT, sel);
-    const freed = freedVillages(api.plan, site, 10);
+    const planLeft = (k: number, extra: number[]) => api.plan(k, [...new Set([...served, ...extra])]);
+    const freed = freedVillages(planLeft, site, data.slider_default ?? 6);
     const names = site.map((i) => api.CUT[i][0]);
     const siteText = names.length < 2 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
     title = "Good. The plan can move on.";
     if (freed.length) {
       const freedNames = freed.map((i) => api.CUT[i][0]);
       const freedText = freedNames.length < 2 ? freedNames[0] : freedNames.slice(0, -1).join(", ") + " and " + freedNames[freedNames.length - 1];
-      body = `${kind || "Safe crossing"} saved. ${siteText} leave the plan. With 10 crossings, the freed crossing now reaches ${freedText}, ${api.num(api.sum(freed))} people.`;
+      body = `${kind || "Safe crossing"} saved. ${siteText} leave the plan. With 6 crossings, the freed crossing now reaches ${freedText}, ${api.num(api.sum(freed))} people.`;
     } else {
-      body = `${kind || "Safe crossing"} saved. ${siteText} leave the plan. With 10 crossings, no other village is newly reached.`;
+      body = `${kind || "Safe crossing"} saved. ${siteText} leave the plan. With 6 crossings, no other village is newly reached.`;
     }
   }
   if (answer === "gap") { title = "That’s not safe enough."; body = "A gap in the median is not treated as a safe crossing. This site stays on the list."; }
@@ -513,6 +552,20 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
         <a href="#decide" style={{ color: "#FFD02E", fontWeight: 800, textDecoration: "none" }}>All sites</a>
         <Nav current="check" />
       </header>
+      <section style={{ padding: "18px 20px", background: "#F4F1E6" }}>
+        <h2 style={{ margin: "0 0 10px", fontWeight: 800, letterSpacing: "-.035em" }}>Underpasses seen on Street View</h2>
+        {(data.underpasses || []).map((row) => (
+          <p key={row.place} style={{ margin: "0 0 12px" }}>
+            <strong>{row.place}</strong>, km {row.km_along_stretch.toFixed(1)}. {row.what_is_there}. Photo date {row.photo_date}.{" "}
+            <a href={row.street_view_link} target="_blank" rel="noreferrer">Street View</a>.{" "}
+            {row.confirmed_by_person ? `Confirmed by ${row.confirmed_by_person}.` : "Seen on Street View, not yet confirmed by a person."}
+          </p>
+        ))}
+        <h2 style={{ margin: "16px 0 10px", fontWeight: 800, letterSpacing: "-.035em" }}>Sites still open</h2>
+        {(data.open_site_notes || []).map((row) => (
+          <p key={row.km} style={{ margin: "0 0 10px" }}><strong>km {row.km.toFixed(1)}</strong> ({row.villages}): {row.note}</p>
+        ))}
+      </section>
       <label style={{ display: "block", padding: "12px 20px", fontWeight: 600 }}>
         Village
         <select value={sel} onChange={(e) => { setSel(+e.target.value); setStep("ask"); setAnswer(""); }} style={{ display: "block", marginTop: 6, minHeight: 44, font: "inherit", width: "100%" }}>
@@ -730,7 +783,7 @@ function Sure({ data }: { data: SiteData }) {
           <h2>Limits</h2>
           <p>We know who lives near the highway, not who walks. Counts are residents, not trips by children.</p>
           <p>OpenStreetMap crossings are mostly unmapped. The plan assumes no safe crossing until a person checks.</p>
-          <p>On all of NH-16 in Odisha, {data.odisha.headline_villages} of {data.odisha.with_high_school_3km} villages with a high school within 3 km have that nearest high school across the highway, home to {api.num(data.odisha.headline_people)} people.</p>
+          <p>On all of NH-16 in Odisha, {data.odisha.headline_villages} of {data.odisha.with_high_school_3km} villages with a high school within 3 km have that nearest high school across the highway, home to {api.num(data.odisha.headline_people)} people. Those {data.odisha.headline_villages} villages have not been checked for underpasses.</p>
         </details>
       </main>
       <Footer data={data} />

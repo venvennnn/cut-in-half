@@ -1,6 +1,102 @@
 {
-  "label_not_checked": "Not yet checked against satellite images",
-  "assume_no_safe_crossing": true,
+  "label_not_checked": "Checked on satellite and Street View photos from 2022 to 2026. Not yet checked on the ground.",
+  "assume_no_safe_crossing": false,
+  "opening_village": "Jankia",
+  "slider_default": 6,
+  "still_need_villages": 13,
+  "still_need_people": 10317,
+  "already_served_villages": 9,
+  "already_served_people": 9120,
+  "underpasses": [
+    {
+      "place": "Chandeswar",
+      "km_along_stretch": 84.572,
+      "m": 84572.0,
+      "lat": 19.9029,
+      "lon": 85.3667,
+      "what_is_there": "wide road underpass in the market",
+      "photo_date": "Apr 2026",
+      "street_view_link": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.90308,85.36654&heading=150",
+      "villages_served": "Chandeswar; Sanakusumi; Nachhipur",
+      "people": 4175,
+      "looked_at_by": "Claude",
+      "confirmed_by_person": ""
+    },
+    {
+      "place": "Champagarh",
+      "km_along_stretch": 95.413,
+      "m": 95413.0,
+      "lat": 19.96571,
+      "lon": 85.43436,
+      "what_is_there": "wide road underpass at the planned site",
+      "photo_date": "Apr 2026",
+      "street_view_link": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.9661,85.4341&heading=140",
+      "villages_served": "Champagarh; Upendrapur",
+      "people": 1855,
+      "looked_at_by": "Claude",
+      "confirmed_by_person": ""
+    },
+    {
+      "place": "Dhuanla",
+      "km_along_stretch": 62.15,
+      "m": 62150.0,
+      "lat": 19.77482,
+      "lon": 85.20928,
+      "what_is_there": "road underpass 550 m from the planned site",
+      "photo_date": "Oct 2023",
+      "street_view_link": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.77465,85.20915&heading=120",
+      "villages_served": "Dhuanla; Kotari",
+      "people": 1847,
+      "looked_at_by": "Claude",
+      "confirmed_by_person": ""
+    },
+    {
+      "place": "Nachuni",
+      "km_along_stretch": 73.961,
+      "m": 73961.0,
+      "lat": 19.841908,
+      "lon": 85.290076,
+      "what_is_there": "road underpass in the market; also on OpenStreetMap",
+      "photo_date": "Oct 2023",
+      "street_view_link": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=19.84182,85.29013&heading=345",
+      "villages_served": "Kandha Ambajhara; Bhabanipur",
+      "people": 1243,
+      "looked_at_by": "Claude",
+      "confirmed_by_person": ""
+    }
+  ],
+  "open_site_notes": [
+    {
+      "km": 90.4,
+      "villages": "Gourachandrapur, Nuagaon",
+      "note": "The highway is being rebuilt. A bridge-like opening is under construction at the planned spot in the satellite image. It may become an underpass."
+    },
+    {
+      "km": 70.7,
+      "villages": "Baradihi, Patajoshipursasan",
+      "note": "Tracks reach a bridge-like structure about 250 m away. It could be an underpass or only a drain."
+    },
+    {
+      "km": 107.5,
+      "villages": "Jankia",
+      "note": "The highway stands on a high concrete wall next to the school. No opening was seen at the planned spot."
+    },
+    {
+      "km": 44.0,
+      "villages": "Gorapali, Singadapalli",
+      "note": "No crossing was seen at the planned spot. Not seen is not proof that none exists nearby."
+    },
+    {
+      "km": 50.4,
+      "villages": "Akhupokhara, Patharakata",
+      "note": "No crossing was seen at the planned spot. Not seen is not proof that none exists nearby."
+    },
+    {
+      "km": 54.6,
+      "villages": "Nuagada, Rautrapalli, Khadikapalli",
+      "note": "No crossing was seen at the planned spot. Not seen is not proof that none exists nearby."
+    }
+  ],
   "km_note": "Km is counted along our map line, not from the highway km stones.",
   "length_km": 107.6,
   "origin_km_along_odisha_line": 57.421,
@@ -12,8 +108,8 @@
   "headline_villages_words": "Twenty-two",
   "including_uncertain_villages": 25,
   "including_uncertain_people": 23744,
-  "slider_max": 20,
-  "k_reaches_everyone": 11,
+  "slider_max": 13,
+  "k_reaches_everyone": 7,
   "short_m": 500,
   "line": [
     [
@@ -5418,7 +5514,8 @@
       "hi_km": 84.9,
       "uncertain": false,
       "lon": 85.366937,
-      "lat": 19.895826
+      "lat": 19.895826,
+      "already_served": true
     },
     {
       "name": "Baradihi",
@@ -5436,7 +5533,8 @@
       "hi_km": 70.7,
       "uncertain": false,
       "lon": 85.268211,
-      "lat": 19.819696
+      "lat": 19.819696,
+      "already_served": false
     },
     {
       "name": "Nuagada",
@@ -5454,7 +5552,8 @@
       "hi_km": 54.6,
       "uncertain": false,
       "lon": 85.176443,
-      "lat": 19.705982
+      "lat": 19.705982,
+      "already_served": false
     },
     {
       "name": "Champagarh",
@@ -5472,7 +5571,8 @@
       "hi_km": 96.1,
       "uncertain": false,
       "lon": 85.435577,
-      "lat": 19.970959
+      "lat": 19.970959,
+      "already_served": true
     },
     {
       "name": "Jankia",
@@ -5490,7 +5590,8 @@
       "hi_km": 107.5,
       "uncertain": false,
       "lon": 85.518814,
-      "lat": 20.034964
+      "lat": 20.034964,
+      "already_served": false
     },
     {
       "name": "Gorapali",
@@ -5508,7 +5609,8 @@
       "hi_km": 44.7,
       "uncertain": false,
       "lon": 85.141201,
-      "lat": 19.634916
+      "lat": 19.634916,
+      "already_served": false
     },
     {
       "name": "Kandha Ambajhara",
@@ -5526,7 +5628,8 @@
       "hi_km": 74.3,
       "uncertain": false,
       "lon": 85.272939,
-      "lat": 19.838147
+      "lat": 19.838147,
+      "already_served": true
     },
     {
       "name": "Dhuanla",
@@ -5544,7 +5647,8 @@
       "hi_km": 62.7,
       "uncertain": false,
       "lon": 85.213842,
-      "lat": 19.772408
+      "lat": 19.772408,
+      "already_served": true
     },
     {
       "name": "Kotari",
@@ -5562,7 +5666,8 @@
       "hi_km": 63.4,
       "uncertain": false,
       "lon": 85.216862,
-      "lat": 19.780549
+      "lat": 19.780549,
+      "already_served": true
     },
     {
       "name": "Sanakusumi",
@@ -5580,7 +5685,8 @@
       "hi_km": 85.5,
       "uncertain": false,
       "lon": 85.373495,
-      "lat": 19.904783
+      "lat": 19.904783,
+      "already_served": true
     },
     {
       "name": "Singadapalli",
@@ -5598,7 +5704,8 @@
       "hi_km": 44.0,
       "uncertain": false,
       "lon": 85.133831,
-      "lat": 19.628072
+      "lat": 19.628072,
+      "already_served": false
     },
     {
       "name": "Gourachandrapur",
@@ -5616,7 +5723,8 @@
       "hi_km": 91.6,
       "uncertain": false,
       "lon": 85.391069,
-      "lat": 19.95152
+      "lat": 19.95152,
+      "already_served": false
     },
     {
       "name": "Rautrapalli",
@@ -5634,7 +5742,8 @@
       "hi_km": 55.7,
       "uncertain": false,
       "lon": 85.175385,
-      "lat": 19.727095
+      "lat": 19.727095,
+      "already_served": false
     },
     {
       "name": "Bagheiput",
@@ -5652,7 +5761,8 @@
       "hi_km": 106.3,
       "uncertain": false,
       "lon": 85.498663,
-      "lat": 20.024368
+      "lat": 20.024368,
+      "already_served": false
     },
     {
       "name": "Nuagaon",
@@ -5670,7 +5780,8 @@
       "hi_km": 90.4,
       "uncertain": false,
       "lon": 85.379128,
-      "lat": 19.930242
+      "lat": 19.930242,
+      "already_served": false
     },
     {
       "name": "Khadikapalli",
@@ -5688,7 +5799,8 @@
       "hi_km": 56.2,
       "uncertain": false,
       "lon": 85.182611,
-      "lat": 19.729563
+      "lat": 19.729563,
+      "already_served": false
     },
     {
       "name": "Upendrapur",
@@ -5706,7 +5818,8 @@
       "hi_km": 95.4,
       "uncertain": false,
       "lon": 85.414438,
-      "lat": 19.957874
+      "lat": 19.957874,
+      "already_served": true
     },
     {
       "name": "Akhupokhara",
@@ -5724,7 +5837,8 @@
       "hi_km": 52.3,
       "uncertain": false,
       "lon": 85.18062,
-      "lat": 19.693886
+      "lat": 19.693886,
+      "already_served": false
     },
     {
       "name": "Patajoshipursasan",
@@ -5742,7 +5856,8 @@
       "hi_km": 70.7,
       "uncertain": false,
       "lon": 85.265112,
-      "lat": 19.820782
+      "lat": 19.820782,
+      "already_served": false
     },
     {
       "name": "Patharakata",
@@ -5760,7 +5875,8 @@
       "hi_km": 50.4,
       "uncertain": false,
       "lon": 85.174106,
-      "lat": 19.6759
+      "lat": 19.6759,
+      "already_served": false
     },
     {
       "name": "Bhabanipur",
@@ -5778,7 +5894,8 @@
       "hi_km": 75.3,
       "uncertain": false,
       "lon": 85.29839,
-      "lat": 19.848489
+      "lat": 19.848489,
+      "already_served": true
     },
     {
       "name": "Nachhipur",
@@ -5796,7 +5913,8 @@
       "hi_km": 87.1,
       "uncertain": false,
       "lon": 85.38489,
-      "lat": 19.915583
+      "lat": 19.915583,
+      "already_served": true
     }
   ],
   "uncertain": [
@@ -6658,262 +6776,171 @@
     },
     {
       "k": 1,
-      "our_people": 4175,
-      "dp_people": 4175,
-      "pulp_people": 4175,
+      "our_people": 2708,
+      "dp_people": 2708,
+      "pulp_people": 2708,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 3278,
-      "even_spacing_people": 226,
+      "biggest_village_people": 2134,
+      "even_spacing_people": 117,
       "even_spacing_low": 0,
-      "even_spacing_high": 4175,
+      "even_spacing_high": 2708,
       "even_spacing_starts": 400
     },
     {
       "k": 2,
-      "our_people": 6883,
-      "dp_people": 6883,
-      "pulp_people": 6883,
+      "our_people": 4842,
+      "dp_people": 4842,
+      "pulp_people": 4842,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 5412,
-      "even_spacing_people": 460,
+      "biggest_village_people": 3819,
+      "even_spacing_people": 243,
       "even_spacing_low": 0,
-      "even_spacing_high": 4175,
+      "even_spacing_high": 2951,
       "even_spacing_starts": 400
     },
     {
       "k": 3,
-      "our_people": 9017,
-      "dp_people": 9017,
-      "pulp_people": 9017,
+      "our_people": 6784,
+      "dp_people": 6784,
+      "pulp_people": 6784,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 7097,
-      "even_spacing_people": 690,
+      "biggest_village_people": 5085,
+      "even_spacing_people": 362,
       "even_spacing_low": 0,
-      "even_spacing_high": 4175,
+      "even_spacing_high": 3983,
       "even_spacing_starts": 400
     },
     {
       "k": 4,
-      "our_people": 10959,
-      "dp_people": 10959,
-      "pulp_people": 10959,
+      "our_people": 8059,
+      "dp_people": 8059,
+      "pulp_people": 8059,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 8536,
-      "even_spacing_people": 916,
+      "biggest_village_people": 6188,
+      "even_spacing_people": 486,
       "even_spacing_low": 0,
-      "even_spacing_high": 4175,
+      "even_spacing_high": 4076,
       "even_spacing_starts": 400
     },
     {
       "k": 5,
-      "our_people": 12814,
-      "dp_people": 12814,
-      "pulp_people": 12814,
+      "our_people": 9325,
+      "dp_people": 9325,
+      "pulp_people": 9325,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 9802,
-      "even_spacing_people": 1140,
+      "biggest_village_people": 7027,
+      "even_spacing_people": 608,
       "even_spacing_low": 0,
-      "even_spacing_high": 5603,
+      "even_spacing_high": 2972,
       "even_spacing_starts": 400
     },
     {
       "k": 6,
-      "our_people": 14661,
-      "dp_people": 14661,
-      "pulp_people": 14661,
+      "our_people": 9839,
+      "dp_people": 9839,
+      "pulp_people": 9839,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 10905,
-      "even_spacing_people": 1369,
+      "biggest_village_people": 7865,
+      "even_spacing_people": 725,
       "even_spacing_low": 0,
-      "even_spacing_high": 5037,
+      "even_spacing_high": 3983,
       "even_spacing_starts": 400
     },
     {
       "k": 7,
-      "our_people": 15936,
-      "dp_people": 15936,
-      "pulp_people": 15936,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 11959,
-      "even_spacing_people": 1608,
+      "biggest_village_people": 8888,
+      "even_spacing_people": 847,
       "even_spacing_low": 0,
-      "even_spacing_high": 6713,
+      "even_spacing_high": 4842,
       "even_spacing_starts": 400
     },
     {
       "k": 8,
-      "our_people": 17202,
-      "dp_people": 17202,
-      "pulp_people": 17202,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 13806,
-      "even_spacing_people": 1825,
+      "biggest_village_people": 9366,
+      "even_spacing_people": 968,
       "even_spacing_low": 0,
-      "even_spacing_high": 7354,
+      "even_spacing_high": 4076,
       "even_spacing_starts": 400
     },
     {
       "k": 9,
-      "our_people": 18445,
-      "dp_people": 18445,
-      "pulp_people": 18445,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 13806,
-      "even_spacing_people": 2047,
+      "biggest_village_people": 9803,
+      "even_spacing_people": 1087,
       "even_spacing_low": 0,
-      "even_spacing_high": 5229,
+      "even_spacing_high": 3983,
       "even_spacing_starts": 400
     },
     {
       "k": 10,
-      "our_people": 18959,
-      "dp_people": 18959,
-      "pulp_people": 18959,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 14703,
-      "even_spacing_people": 2287,
+      "biggest_village_people": 9803,
+      "even_spacing_people": 1214,
       "even_spacing_low": 0,
-      "even_spacing_high": 8721,
+      "even_spacing_high": 4650,
       "even_spacing_starts": 400
     },
     {
       "k": 11,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 15542,
-      "even_spacing_people": 2504,
+      "biggest_village_people": 10067,
+      "even_spacing_people": 1331,
       "even_spacing_low": 0,
-      "even_spacing_high": 7645,
+      "even_spacing_high": 3811,
       "even_spacing_starts": 400
     },
     {
       "k": 12,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 16380,
-      "even_spacing_people": 2731,
-      "even_spacing_low": 189,
-      "even_spacing_high": 6338,
+      "biggest_village_people": 10067,
+      "even_spacing_people": 1448,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4513,
       "even_spacing_starts": 400
     },
     {
       "k": 13,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
+      "our_people": 10317,
+      "dp_people": 10317,
+      "pulp_people": 10317,
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
-      "biggest_village_people": 17403,
-      "even_spacing_people": 2958,
-      "even_spacing_low": 264,
-      "even_spacing_high": 7699,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 14,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 17881,
-      "even_spacing_people": 3199,
-      "even_spacing_low": 416,
-      "even_spacing_high": 7665,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 15,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 18318,
-      "even_spacing_people": 3414,
-      "even_spacing_low": 301,
-      "even_spacing_high": 9598,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 16,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 18318,
-      "even_spacing_people": 3640,
-      "even_spacing_low": 793,
-      "even_spacing_high": 8706,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 17,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 18734,
-      "even_spacing_people": 3874,
-      "even_spacing_low": 701,
-      "even_spacing_high": 6698,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 18,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 18998,
-      "even_spacing_people": 4096,
-      "even_spacing_low": 742,
-      "even_spacing_high": 9212,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 19,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 18998,
-      "even_spacing_people": 4320,
-      "even_spacing_low": 240,
-      "even_spacing_high": 11320,
-      "even_spacing_starts": 400
-    },
-    {
-      "k": 20,
-      "our_people": 19437,
-      "dp_people": 19437,
-      "pulp_people": 19437,
-      "dp_pulp_match": true,
-      "pulp_status": "Optimal",
-      "biggest_village_people": 19248,
-      "even_spacing_people": 4555,
-      "even_spacing_low": 693,
-      "even_spacing_high": 9505,
+      "biggest_village_people": 10317,
+      "even_spacing_people": 1572,
+      "even_spacing_low": 259,
+      "even_spacing_high": 4413,
       "even_spacing_starts": 400
     }
   ],
@@ -6923,266 +6950,136 @@
       "sites_m": []
     },
     "1": {
-      "people": 4175,
+      "people": 2708,
       "sites_m": [
-        84900.0
+        54600.0
       ]
     },
     "2": {
-      "people": 6883,
+      "people": 4842,
       "sites_m": [
         54600.0,
-        84900.0
+        70700.0
       ]
     },
     "3": {
-      "people": 9017,
+      "people": 6784,
       "sites_m": [
+        44000.0,
         54600.0,
-        70700.0,
-        84900.0
+        70700.0
       ]
     },
     "4": {
-      "people": 10959,
+      "people": 8059,
       "sites_m": [
         44000.0,
         54600.0,
         70700.0,
-        84900.0
+        90400.0
       ]
     },
     "5": {
-      "people": 12814,
+      "people": 9325,
       "sites_m": [
         44000.0,
         54600.0,
         70700.0,
-        84900.0,
-        95400.0
+        90400.0,
+        107500.0
       ]
     },
     "6": {
-      "people": 14661,
+      "people": 9839,
       "sites_m": [
         44000.0,
+        50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        84900.0,
-        95400.0
+        90400.0,
+        107500.0
       ]
     },
     "7": {
-      "people": 15936,
+      "people": 10317,
       "sites_m": [
         44000.0,
+        50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        84900.0,
         90400.0,
-        95400.0
+        106300.0,
+        107500.0
       ]
     },
     "8": {
-      "people": 17202,
+      "people": 10317,
       "sites_m": [
         44000.0,
+        50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        84900.0,
         90400.0,
-        95400.0,
+        106300.0,
         107500.0
       ]
     },
     "9": {
-      "people": 18445,
+      "people": 10317,
       "sites_m": [
         44000.0,
+        50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        74300.0,
-        84900.0,
         90400.0,
-        95400.0,
+        106300.0,
         107500.0
       ]
     },
     "10": {
-      "people": 18959,
+      "people": 10317,
       "sites_m": [
         44000.0,
         50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        74300.0,
-        84900.0,
         90400.0,
-        95400.0,
+        106300.0,
         107500.0
       ]
     },
     "11": {
-      "people": 19437,
+      "people": 10317,
       "sites_m": [
         44000.0,
         50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        74300.0,
-        84900.0,
         90400.0,
-        95400.0,
         106300.0,
         107500.0
       ]
     },
     "12": {
-      "people": 19437,
+      "people": 10317,
       "sites_m": [
         44000.0,
         50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        74300.0,
-        84900.0,
         90400.0,
-        95400.0,
         106300.0,
         107500.0
       ]
     },
     "13": {
-      "people": 19437,
+      "people": 10317,
       "sites_m": [
         44000.0,
         50400.0,
         54600.0,
-        62700.0,
         70700.0,
-        74300.0,
-        84900.0,
         90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "14": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "15": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "16": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "17": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "18": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "19": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
-        106300.0,
-        107500.0
-      ]
-    },
-    "20": {
-      "people": 19437,
-      "sites_m": [
-        44000.0,
-        50400.0,
-        54600.0,
-        62700.0,
-        70700.0,
-        74300.0,
-        84900.0,
-        90400.0,
-        95400.0,
         106300.0,
         107500.0
       ]
@@ -7204,7 +7101,27 @@
     "hi_km": 84.9,
     "uncertain": false,
     "lon": 85.366937,
-    "lat": 19.895826
+    "lat": 19.895826,
+    "already_served": true
+  },
+  "opening": {
+    "name": "Jankia",
+    "people": 1266,
+    "km": 107.31,
+    "offset_m": 149.7,
+    "x": 61230.2,
+    "y": 76017.6,
+    "school": "Bhagabatdev Govt high school Jankia",
+    "sx": 61522.5,
+    "sy": 75992.8,
+    "nearest_m": 293,
+    "same_side_m": 3577,
+    "lo_km": 107.1,
+    "hi_km": 107.5,
+    "uncertain": false,
+    "lon": 85.518814,
+    "lat": 20.034964,
+    "already_served": false
   },
   "crash": {
     "method_commit_required": true,
@@ -12319,13 +12236,6 @@
       "people": 2708
     },
     {
-      "km": 62.7,
-      "lon": 85.211618,
-      "lat": 19.779263,
-      "villages": "Dhuanla; Kotari",
-      "people": 1847
-    },
-    {
       "km": 70.7,
       "lon": 85.270689,
       "lat": 19.821662,
@@ -12333,32 +12243,11 @@
       "people": 2134
     },
     {
-      "km": 74.3,
-      "lon": 85.293153,
-      "lat": 19.842873,
-      "villages": "Kandha Ambajhara; Bhabanipur",
-      "people": 1243
-    },
-    {
-      "km": 84.9,
-      "lon": 85.369398,
-      "lat": 19.904401,
-      "villages": "Chandeswar; Sanakusumi; Nachhipur",
-      "people": 4175
-    },
-    {
       "km": 90.4,
       "lon": 85.394935,
       "lat": 19.943179,
       "villages": "Gourachandrapur; Nuagaon",
       "people": 1275
-    },
-    {
-      "km": 95.4,
-      "lon": 85.434218,
-      "lat": 19.965665,
-      "villages": "Champagarh; Upendrapur",
-      "people": 1855
     },
     {
       "km": 107.5,

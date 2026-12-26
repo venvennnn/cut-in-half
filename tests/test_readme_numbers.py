@@ -12,11 +12,13 @@ def test_readme_headline_numbers_are_in_outputs():
         assert token in readme
     assert "107.565" not in readme
     assert "19437" in across
-    assert "18959" in planner
+    assert "9839" in planner
     assert "0.5428998233599241" in crash or "not supported" in crash
-    assert "18,959" in readme
+    assert "9,839" in readme
+    assert "10,317" in readme
     assert "119.2" in readme
-    assert "2,287" in readme
+    assert "725" in readme
+    assert "not been checked for underpasses" in readme
     assert "84%" in readme
     assert "44%" in readme
     assert "racing-aspen-io6dago.tmp.now" in readme or "Live site:" in readme
