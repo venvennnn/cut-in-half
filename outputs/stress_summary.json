@@ -1,0 +1,129 @@
+{
+  "base_top10_m": [
+    44000.0,
+    50400.0,
+    54600.0,
+    62700.0,
+    70700.0,
+    74300.0,
+    84900.0,
+    90400.0,
+    95400.0,
+    107500.0
+  ],
+  "steady_rule": "a site is steady only if it stays in the top 10 in at least 80% of runs",
+  "rows": [
+    {
+      "test": "remove_20pct_high_schools",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.03,
+      "steady": false,
+      "note": "200 runs, seed 20261226"
+    },
+    {
+      "test": "remove_20pct_possible_crossings",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan assumes no safe crossing today. 250 mapped points were not used to choose sites."
+    },
+    {
+      "test": "short_300m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.0,
+      "steady": false,
+      "note": ""
+    },
+    {
+      "test": "short_500m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": ""
+    },
+    {
+      "test": "short_800m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.0,
+      "steady": false,
+      "note": ""
+    },
+    {
+      "test": "limit_2000m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.0,
+      "steady": false,
+      "note": ""
+    },
+    {
+      "test": "limit_3000m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": ""
+    },
+    {
+      "test": "limit_5000m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.0,
+      "steady": false,
+      "note": ""
+    },
+    {
+      "test": "with_side_uncertain",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.0,
+      "steady": false,
+      "note": "villages 25"
+    },
+    {
+      "test": "move_settlements_100m",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 0.02,
+      "steady": false,
+      "note": "200 runs"
+    },
+    {
+      "test": "bend_1.1",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+    },
+    {
+      "test": "bend_1.2",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+    },
+    {
+      "test": "bend_1.3",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+    },
+    {
+      "test": "bend_1.4",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+    },
+    {
+      "test": "bend_1.5",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+    },
+    {
+      "test": "bend_1.6",
+      "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
+      "share_runs_same_top10": 1.0,
+      "steady": true,
+      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+    }
+  ]
+}

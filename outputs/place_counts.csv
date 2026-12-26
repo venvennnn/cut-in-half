@@ -1,0 +1,15 @@
+item,source,kind,before,after,pmgsy,osm
+settlements,pmgsy,all,156870.0,154442,,
+facilities,combined,bus stop,,12597,11182.0,1415.0
+facilities,combined,college,,2280,1680.0,600.0
+facilities,combined,health,,8519,4455.0,4064.0
+facilities,combined,high school,,14719,14440.0,279.0
+facilities,combined,market,,8820,8514.0,306.0
+facilities,pmgsy,all_raw,90447.0,40271,,
+osm_places_raw,osm,other,27378.0,27378,,
+osm_places_raw,osm,health,4645.0,4645,,
+osm_places_raw,osm,bus stop,1601.0,1601,,
+osm_places_raw,osm,school_unknown,1094.0,1094,,
+osm_places_raw,osm,college,676.0,676,,
+osm_places_raw,osm,high school,426.0,426,,
+osm_places_raw,osm,market,373.0,373,,

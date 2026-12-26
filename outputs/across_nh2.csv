@@ -1,0 +1,16 @@
+stretch,kind,limit_m,settlements_within_1km,people_within_1km,with_place_within_limit,nearest_across,people_across,nearest_across_excl_uncertain,people_across_excl_uncertain
+NH-2 Barwa-Adda to Panagarh,high school,2000,94,155428,59,14,21161,12,18791
+NH-2 Barwa-Adda to Panagarh,high school,3000,94,155428,77,22,33356,20,30986
+NH-2 Barwa-Adda to Panagarh,high school,5000,94,155428,94,31,44290,29,41920
+NH-2 Barwa-Adda to Panagarh,college,2000,94,155428,35,15,19229,12,14112
+NH-2 Barwa-Adda to Panagarh,college,3000,94,155428,57,24,35925,20,29142
+NH-2 Barwa-Adda to Panagarh,college,5000,94,155428,80,40,57657,36,50874
+NH-2 Barwa-Adda to Panagarh,health,2000,94,155428,59,21,31102,12,18001
+NH-2 Barwa-Adda to Panagarh,health,3000,94,155428,84,33,46798,19,23019
+NH-2 Barwa-Adda to Panagarh,health,5000,94,155428,94,40,63605,26,39826
+NH-2 Barwa-Adda to Panagarh,market,2000,94,155428,46,20,32649,11,22059
+NH-2 Barwa-Adda to Panagarh,market,3000,94,155428,61,29,46246,16,31472
+NH-2 Barwa-Adda to Panagarh,market,5000,94,155428,86,41,63387,23,38864
+NH-2 Barwa-Adda to Panagarh,bus stop,2000,94,155428,36,7,9170,2,5043
+NH-2 Barwa-Adda to Panagarh,bus stop,3000,94,155428,48,14,19291,6,11645
+NH-2 Barwa-Adda to Panagarh,bus stop,5000,94,155428,60,19,25479,10,14384

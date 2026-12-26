@@ -1,0 +1,34 @@
+{
+  "note": "Differences from the first count in CURSOR_PROMPT.md section 3. No invented numbers.",
+  "first_count": {
+    "line": "ForeSight NH-16 line, 107.689 km",
+    "places": "PMGSY only, straight-line distances",
+    "settlements_within_1km": 140,
+    "people": 137563,
+    "high_school_within_3km": 118,
+    "nearest_high_school_across": 31,
+    "people_across": 27474,
+    "excl_side_uncertain_villages": 28,
+    "excl_side_uncertain_people": 23167
+  },
+  "pmgsy_only_on_osm_centre_line": {
+    "settlements_within_1km": 138,
+    "people": 137184,
+    "high_school_within_3km": 118,
+    "nearest_high_school_across": 31,
+    "people_across": 27474,
+    "excl_side_uncertain_villages": 28,
+    "excl_side_uncertain_people": 23167,
+    "why_settlements_differ": "The OSM centre line is 107.565 km between the ForeSight endpoints, 0.123 km shorter. Two settlements that sat within 1 km of the ForeSight line fall outside 1 km of the OSM line, or inside the 100 m end trim."
+  },
+  "combined_pmgsy_and_osm": {
+    "settlements_within_1km": 138,
+    "people": 137184,
+    "high_school_within_3km": 118,
+    "nearest_high_school_across": 25,
+    "people_across": 23744,
+    "excl_side_uncertain_villages": 22,
+    "excl_side_uncertain_people": 19437,
+    "why_across_differs": "OpenStreetMap adds Balugaon High School. For Gopinathpura, Niikheta, Padanpur and Gopinnathpur that school is nearer than the PMGSY school and is on the same side of the highway, so those villages leave the across list. Ranasingh Prasad also leaves the combined list."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "started_at": "2026-12-26T06:12:56Z",
+  "overpass": {
+    "ok": false,
+    "note": "fetch_roads.py was started against live Overpass. overpass-api.de failed SSL; kumi returned 429. Fallback state extracts from download.openstreetmap.fr were used, as CURSOR_PROMPT.md allows after failed tiles.",
+    "fetch_log_tail": "1/48 nh2 retry: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in vio retry: HTTP Error 429: Too Many Requests 418 items\n2/48 nh2 retry: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in vio retry: HTTP Error 504: Gateway Timeout retry: HTTP Error 504: Gateway Timeout "
+  },
+  "source_used": "osm_state_extracts",
+  "extracts": [
+    {
+      "state": "Odisha",
+      "path": "data/raw/osm/odisha-latest.osm.pbf",
+      "bytes": 36325893,
+      "url": "https://download.openstreetmap.fr/extracts/asia/india/odisha-latest.osm.pbf"
+    },
+    {
+      "state": "Jharkhand",
+      "path": "data/raw/osm/jharkhand-latest.osm.pbf",
+      "bytes": 31994755,
+      "url": "https://download.openstreetmap.fr/extracts/asia/india/jharkhand-latest.osm.pbf"
+    },
+    {
+      "state": "West_Bengal",
+      "path": "data/raw/osm/west_bengal-latest.osm.pbf",
+      "bytes": 136709508,
+      "url": "https://download.openstreetmap.fr/extracts/asia/india/west_bengal-latest.osm.pbf"
+    }
+  ]
+}

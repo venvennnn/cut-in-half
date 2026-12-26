@@ -1,0 +1,78 @@
+{
+  "line_km": 119.224,
+  "published_km": 122.88,
+  "length_minus_published_km": -3.656,
+  "placement": "crash km marks are scaled from 398.24-521.12 onto our line",
+  "marks": [
+    {
+      "place": "Gobindpur",
+      "published": "km 406+100 to 411+150, flyover at Gobindpur",
+      "source": "https://datalakeg.nhai.gov.in/nhai/MISC/ProjectDetailsAdvance?key=U2FsdGVkX18pVL+9S06657mAcZ0BxbM2Wf8zQ6h8rpDPFUCt4i7LHzw4r2Cy4I9+",
+      "observed": {
+        "name": "Gobindpur",
+        "dist_m": 195.4,
+        "chain_km": 9.33
+      },
+      "published_chain_km": [
+        7.626,
+        12.526
+      ],
+      "inside_published_range": true,
+      "note": "The published mark is a 5.05 km range. The OSM town point is not a surveyed km stone."
+    },
+    {
+      "place": "Nirsa",
+      "published": "km 426+230 to 430+500, flyover at Nirsa",
+      "source": "https://datalakeg.nhai.gov.in/nhai/MISC/ProjectDetailsAdvance?key=U2FsdGVkX18INNVaKvRAkYDDrAjKqk+4BQwnkD3wYHMlGwS72+ZvnlXtI2Nqx+49",
+      "observed": {
+        "name": "Nirsa",
+        "dist_m": 85.7,
+        "chain_km": 29.203
+      },
+      "published_chain_km": [
+        27.157,
+        31.3
+      ],
+      "inside_published_range": true,
+      "note": "The published mark is a 4.27 km range. The OSM town point is not a surveyed km stone."
+    },
+    {
+      "place": "Beliyad",
+      "published": "km 438.500, toll plaza near Beliyad",
+      "source": "https://indiacode.ecourtsindia.com/rules/4102b467/",
+      "observed": {
+        "name": "Beliyad",
+        "dist_m": 311.7,
+        "chain_km": 40.354
+      },
+      "published_chain_km": 39.062,
+      "error_km": 1.292,
+      "note": "The settlement point is not the toll plaza itself."
+    },
+    {
+      "place": "Banskopa",
+      "published": "km 507.000, toll plaza near Banskopa",
+      "source": "https://indiacode.ecourtsindia.com/rules/4102b467/",
+      "observed": {
+        "name": "Banskopa",
+        "dist_m": 241.8,
+        "chain_km": 107.861
+      },
+      "published_chain_km": 105.524,
+      "error_km": 2.337,
+      "note": "The settlement point is not the toll plaza itself."
+    }
+  ],
+  "panagarh_settlement": {
+    "name": "Panagarh",
+    "dist_m": 1134.0,
+    "chain_km": 119.224
+  },
+  "panagarh_bypass": {
+    "published": "bypass length 8.12 km, taking off at km 513.00 and merging at km 520.230",
+    "source": "https://indiacode.ecourtsindia.com/rules/4102b467/",
+    "osm_way_names_last_11_km": "blank on the NH19 ways used here",
+    "decision": "The map does not say whether our line follows the bypass or the town road. The line ends at the Panagarh clip point. No chainage was invented for the bypass."
+  },
+  "surveyed_km_stones": "not found"
+}

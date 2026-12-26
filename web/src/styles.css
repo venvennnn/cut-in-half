@@ -1,0 +1,25 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/BricolageGrotesque.ttf") format("truetype");
+  font-weight: 400 800;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #16201B; font-family: "Bricolage Grotesque", "Trebuchet MS", sans-serif; font-size: 19px; line-height: 1.4; }
+a { color: #16201B; }
+a:hover { color: #1F5C3F; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid #E4572E; outline-offset: 3px; }
+.tile { transition: transform .18s; }
+.tile:hover { transform: translateY(-6px); }
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+#k { -webkit-appearance: none; appearance: none; background: none; cursor: grab; width: 100%; height: 64px; margin: 0; }
+#k::-webkit-slider-runnable-track { height: 14px; background: repeating-linear-gradient(90deg, #FFFFFF 0 22px, transparent 22px 40px) 0 50% / 100% 4px no-repeat #3A443E; }
+#k::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 56px; margin-top: -21px; background: repeating-linear-gradient(#FFD02E 0 7px, #16201B 7px 11px); border: 4px solid #FFD02E; border-radius: 0; }
+#k::-moz-range-track { height: 14px; background: #3A443E; }
+#k::-moz-range-thumb { width: 36px; height: 48px; background: repeating-linear-gradient(#FFD02E 0 7px, #16201B 7px 11px); border: 4px solid #FFD02E; border-radius: 0; }
+.banner { margin: 0; padding: 12px clamp(18px, 3.6vw, 52px); background: #16201B; color: #FFD02E; font-weight: 600; }
+.mapbox { height: 420px; }
+@media print {
+  header, nav, .noprint { display: none !important; }
+  body { background: #fff; }
+}

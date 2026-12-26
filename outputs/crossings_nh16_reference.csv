@@ -1,0 +1,251 @@
+kind,status,osm_id,highway,name,chain_m,km_along_our_line,lon,lat,median_gap
+at-grade junction,"mapped, not checked",722136497,residential,,116.96360337552701,57.538,84.943437,19.343031,True
+at-grade junction,"mapped, not checked",722137734,residential,,184.5644146227233,57.605,84.944048,19.343217,True
+at-grade junction,"mapped, not checked",684708315,residential,,480.4470718101081,57.901,84.946708,19.344095,True
+at-grade junction,"mapped, not checked",1356614639,residential,,671.6980967608604,58.092,84.948424,19.344655,True
+at-grade junction,"mapped, not checked",722138569,residential,,767.0231346608773,58.188,84.949257,19.344998,True
+at-grade junction,"mapped, not checked",722139563,residential,,911.0042853206812,58.332,84.950555,19.345417,True
+at-grade junction,"mapped, not checked",684512932,unclassified,titanium plant Road,1453.9894830060384,58.875,84.955599,19.346611,True
+at-grade junction,"mapped, not checked",684708330,unclassified,Sindrapalli Road,1748.7285099277474,59.169,84.95808,19.347908,True
+at-grade junction,"mapped, not checked",683645016,living_street,,2779.2599794887833,60.2,84.967541,19.350322,True
+at-grade junction,"mapped, not checked",683283816,trunk,,3034.5072077542577,60.455,84.96968,19.351539,True
+mapped crossing,"mapped, not checked",6399929358,traffic_signals,,3111.1202543019276,60.532,84.970389,19.351788,False
+at-grade junction,"mapped, not checked",683283814,secondary,chatrapur main road,3111.1202543019276,60.532,84.970389,19.351788,True
+at-grade junction,"mapped, not checked",683477103,living_street,,3443.4113084924084,60.864,84.973585,19.351495,True
+at-grade junction,"mapped, not checked",292510746,service,,3504.333409601028,60.925,84.974107,19.35118,True
+at-grade junction,"mapped, not checked",683645034,living_street,,3710.080478694448,61.131,84.976005,19.350715,True
+at-grade junction,"mapped, not checked",683644991,living_street,,3786.900434928718,61.207,84.976695,19.35047,True
+at-grade junction,"mapped, not checked",684708324,trunk,,3914.777750271567,61.335,84.977889,19.350235,True
+mapped crossing,"mapped, not checked",6392607211,traffic_signals,,3915.475237523418,61.336,84.977911,19.350306,False
+at-grade junction,"mapped, not checked",683283784,secondary,,3922.444258803363,61.343,84.978034,19.350561,True
+mapped crossing,"mapped, not checked",6399928855,traffic_signals,,3926.0915420875494,61.347,84.978078,19.350601,False
+at-grade junction,"mapped, not checked",1356868898,secondary,,3926.0915420875494,61.347,84.978078,19.350601,True
+at-grade junction,"mapped, not checked",683287992,living_street,,4036.6477825054308,61.457,84.979086,19.350413,True
+under or over,"mapped, not checked",683645484,living_street,,4057.744334375661,61.478,84.97929,19.350543,False
+at-grade junction,"mapped, not checked",683645487,living_street,,4065.7609608789735,61.486,84.979366,19.35053,True
+at-grade junction,"mapped, not checked",682480555,tertiary,service road,4309.337757006455,61.73,84.981647,19.350577,True
+at-grade junction,"mapped, not checked",683643893,residential,,4355.03015463416,61.776,84.982166,19.350011,True
+at-grade junction,"mapped, not checked",682589482,secondary,,4404.478004126163,61.825,84.982547,19.350757,True
+at-grade junction,"mapped, not checked",241607744,living_street,,4474.783478829123,61.895,84.98321,19.35041,True
+at-grade junction,"mapped, not checked",682583238,tertiary,Service Road,4537.195070544761,61.958,84.983813,19.350466,True
+at-grade junction,"mapped, not checked",683643848,living_street,,4726.545716565809,62.147,84.985626,19.350165,True
+mapped crossing,"mapped, not checked",6399929285,traffic_signals,,4726.789792274764,62.147,84.985623,19.350227,False
+at-grade junction,"mapped, not checked",241607746,unclassified,,4726.789792274764,62.147,84.985623,19.350227,True
+mapped crossing,"mapped, not checked",13726949102,traffic_signals,,4736.700673324369,62.157,84.985695,19.35052,False
+at-grade junction,"mapped, not checked",683283792,secondary,Science College Road,4737.230783455712,62.158,84.985697,19.350565,True
+at-grade junction,"mapped, not checked",683643839,living_street,,4800.408792464788,62.221,84.986349,19.350262,True
+at-grade junction,"mapped, not checked",682589476,living_street,,4937.96534301944,62.359,84.987437,19.351068,True
+at-grade junction,"mapped, not checked",683643838,living_street,,4980.539349151748,62.401,84.988024,19.350839,True
+at-grade junction,"mapped, not checked",682589474,residential,Police Station Road,5090.190754843779,62.511,84.988661,19.351725,True
+at-grade junction,"mapped, not checked",711323816,living_street,,5133.09068380235,62.554,84.988919,19.352035,True
+at-grade junction,"mapped, not checked",683643867,living_street,,5207.207618347212,62.628,84.989727,19.352161,True
+at-grade junction,"mapped, not checked",1180374514,service,,5251.761811069294,62.672,84.990034,19.352446,True
+at-grade junction,"mapped, not checked",1180375692,service,,5295.51379399607,62.716,84.990325,19.352738,True
+at-grade junction,"mapped, not checked",682589436,residential,,5417.968759197428,62.839,84.990729,19.353858,True
+at-grade junction,"mapped, not checked",682589467,residential,,5462.360630804214,62.883,84.991333,19.353911,True
+at-grade junction,"mapped, not checked",682589460,residential,,5543.610954163432,62.964,84.991814,19.354486,True
+at-grade junction,"mapped, not checked",682589459,residential,,5591.88457462083,63.012,84.992104,19.354824,True
+at-grade junction,"mapped, not checked",682488075,tertiary,Service Road,5784.8509735350235,63.205,84.993286,19.356158,True
+at-grade junction,"mapped, not checked",682584635,living_street,,5888.811667346906,63.309,84.99357,19.357147,True
+at-grade junction,"mapped, not checked",682585918,residential,,6119.303462859223,63.54,84.995289,19.358505,True
+at-grade junction,"mapped, not checked",682584630,living_street,,6175.501355684105,63.596,84.995349,19.359117,True
+at-grade junction,"mapped, not checked",682585910,unclassified,,6254.153290412831,63.675,84.995804,19.359718,True
+at-grade junction,"mapped, not checked",682585911,unclassified,,6320.356935349349,63.741,84.996377,19.360062,True
+at-grade junction,"mapped, not checked",683642049,living_street,,6361.594165801829,63.782,84.996727,19.360284,True
+at-grade junction,"mapped, not checked",683642051,living_street,,6446.474089548805,63.867,84.997499,19.360614,True
+at-grade junction,"mapped, not checked",711300854,residential,Hanuman Mandir - Podapadar Road,6774.335204825259,64.195,85.000624,19.361006,True
+at-grade junction,"mapped, not checked",682488068,tertiary,Service Road,7040.511365946989,64.461,85.003171,19.36111,True
+at-grade junction,"mapped, not checked",892779209,unclassified,Tampara Boating Club,7124.87283087555,64.545,85.003965,19.361288,True
+at-grade junction,"mapped, not checked",585162173,unclassified,way to Tampara boating club,7950.783893437334,65.371,85.010472,19.365383,True
+at-grade junction,"mapped, not checked",218616309,service,,8515.659739785859,65.936,85.015718,19.366495,True
+at-grade junction,"mapped, not checked",1356873527,unclassified,8th Battallion Road -OLD NH-5 Highway,9674.767788508623,67.095,85.024832,19.372074,True
+at-grade junction,"mapped, not checked",1356873526,unclassified,,9716.643678202698,67.137,85.025012,19.372434,True
+at-grade junction,"mapped, not checked",684302937,unclassified,,9808.873665499354,67.229,85.025635,19.373033,True
+at-grade junction,"mapped, not checked",291958591,unclassified,NH5 - A Nuagam Road,9879.266678892378,67.3,85.02633,19.373262,True
+at-grade junction,"mapped, not checked",1356873530,unclassified,,10696.380724387662,68.117,85.031794,19.378522,True
+at-grade junction,"mapped, not checked",291958582,living_street,,10801.630484320027,68.222,85.032728,19.37892,True
+at-grade junction,"mapped, not checked",241405917,secondary,,11909.472315351037,69.33,85.041543,19.384431,True
+at-grade junction,"mapped, not checked",1356875687,secondary,,11978.473314029323,69.399,85.042107,19.384749,True
+at-grade junction,"mapped, not checked",241405930,living_street,,12920.12666564688,70.341,85.051087,19.38455,True
+at-grade junction,"mapped, not checked",241405928,living_street,,13003.49303519132,70.424,85.05186,19.384635,True
+at-grade junction,"mapped, not checked",291958586,unclassified,,13576.745087703976,70.997,85.057202,19.3855,True
+at-grade junction,"mapped, not checked",1356875688,secondary,,14254.67962185865,71.675,85.062572,19.388629,True
+at-grade junction,"mapped, not checked",685364086,trunk,,14298.21537623989,71.719,85.062977,19.388814,True
+at-grade junction,"mapped, not checked",1356881926,tertiary,,14714.78861887959,72.135,85.064369,19.392292,True
+at-grade junction,"mapped, not checked",685778805,unclassified,Gokharakuda Olive ridley Artificial Nesting,15080.262746700679,72.501,85.065446,19.395433,True
+at-grade junction,"mapped, not checked",686240064,living_street,,15150.290709652549,72.571,85.065803,19.39599,True
+at-grade junction,"mapped, not checked",1364931011,trunk_link,,15815.810347399927,73.236,85.06721,19.401863,True
+at-grade junction,"mapped, not checked",1356881927,residential,,16292.82840390825,73.713,85.068281,19.406053,True
+at-grade junction,"mapped, not checked",1356876828,tertiary,,16777.91711394825,74.198,85.069774,19.410206,True
+at-grade junction,"mapped, not checked",1213541480,residential,,18475.752986196556,75.896,85.073903,19.425041,True
+at-grade junction,"mapped, not checked",1213541483,residential,Bateswer temple Road,18646.297529157688,76.067,85.074779,19.426393,True
+at-grade junction,"mapped, not checked",1213541484,residential,,18798.78592059182,76.219,85.075278,19.427703,True
+at-grade junction,"mapped, not checked",1213541487,residential,,18884.37477529114,76.305,85.075437,19.428463,True
+at-grade junction,"mapped, not checked",1213541494,residential,,18935.526017513923,76.356,85.075282,19.428978,True
+at-grade junction,"mapped, not checked",1213541496,residential,,19046.556709763383,76.467,85.075409,19.429977,True
+at-grade junction,"mapped, not checked",1213541492,residential,,19096.93667993064,76.517,85.075857,19.430349,True
+at-grade junction,"mapped, not checked",1213541497,residential,,19137.34762452807,76.558,85.075495,19.430794,True
+at-grade junction,"mapped, not checked",241405352,unclassified,,20472.087068872002,77.893,85.078187,19.442573,True
+at-grade junction,"mapped, not checked",1356884498,trunk_link,,20719.5615777826,78.14,85.078586,19.444775,True
+at-grade junction,"mapped, not checked",1356884506,trunk,,21178.302838851912,78.599,85.079181,19.448882,True
+at-grade junction,"mapped, not checked",1356884499,trunk_link,,21578.028284269054,78.999,85.079985,19.452415,True
+at-grade junction,"mapped, not checked",1364930646,tertiary,,22232.531186511438,79.653,85.080905,19.458265,True
+at-grade junction,"mapped, not checked",292510744,unclassified,,22594.597940451655,80.015,85.08173,19.461452,True
+at-grade junction,"mapped, not checked",1364930647,tertiary,,22942.37477604077,80.363,85.082997,19.464365,True
+at-grade junction,"mapped, not checked",1491141802,unclassified,,23589.656073278617,81.01,85.084884,19.469932,True
+at-grade junction,"mapped, not checked",1491141810,unclassified,,24195.248831011006,81.616,85.086919,19.475038,True
+at-grade junction,"mapped, not checked",1491141803,unclassified,,24267.8956109431,81.688,85.08717,19.475668,True
+at-grade junction,"mapped, not checked",1357221321,tertiary,,24603.140441832104,82.024,85.087598,19.478689,True
+at-grade junction,"mapped, not checked",1357221324,tertiary_link,,25110.137590918515,82.531,85.088128,19.483224,True
+at-grade junction,"mapped, not checked",1357221322,tertiary,,25626.422871564147,83.047,85.08879,19.487853,True
+at-grade junction,"mapped, not checked",1357221329,tertiary,,26315.5888597177,83.736,85.088363,19.494046,True
+at-grade junction,"mapped, not checked",1357221331,tertiary,,26794.84195883621,84.215,85.088014,19.498333,True
+at-grade junction,"mapped, not checked",1357222356,residential,,27154.922257046786,84.575,85.0882,19.501571,True
+at-grade junction,"mapped, not checked",1357221330,tertiary,,27364.010533420984,84.785,85.088236,19.50349,True
+at-grade junction,"mapped, not checked",1357222358,secondary,,27415.23129578468,84.836,85.088151,19.503974,True
+at-grade junction,"mapped, not checked",1357222357,tertiary,,27538.502636538928,84.959,85.087609,19.505004,True
+at-grade junction,"mapped, not checked",664012606,tertiary,,27996.68101789188,85.417,85.084149,19.507467,True
+at-grade junction,"mapped, not checked",664012605,tertiary,,28154.35486385497,85.575,85.083196,19.508565,True
+under or over,"mapped, not checked",664012608,tertiary,,28170.543418189412,85.591,85.082779,19.508399,False
+at-grade junction,"mapped, not checked",664012611,tertiary,,28170.91514030618,85.591,85.082767,19.508394,True
+at-grade junction,"mapped, not checked",664012589,unclassified,,28997.40043969719,86.418,85.082406,19.515694,True
+at-grade junction,"mapped, not checked",664012591,unclassified,,29047.409149406372,86.468,85.082569,19.516135,True
+at-grade junction,"mapped, not checked",664012582,unclassified,,30321.099049727945,87.742,85.084079,19.527542,True
+at-grade junction,"mapped, not checked",1357526328,tertiary,,31270.388499221608,88.691,85.087425,19.535245,True
+at-grade junction,"mapped, not checked",86125228,secondary,,31692.077100151193,89.113,85.089902,19.53831,True
+at-grade junction,"mapped, not checked",292510738,service,,32599.217300470595,90.02,85.089646,19.546564,True
+at-grade junction,"mapped, not checked",1357526334,trunk_link,,32743.965415913928,90.165,85.08975,19.547875,True
+at-grade junction,"mapped, not checked",1357526329,tertiary_link,,33292.90956639155,90.713,85.089791,19.552849,True
+at-grade junction,"mapped, not checked",1357526327,tertiary,,33631.218966853936,91.052,85.090721,19.555772,True
+at-grade junction,"mapped, not checked",86128182,secondary,Khallikot Rambha Road,33810.93631718205,91.231,85.090551,19.557412,True
+at-grade junction,"mapped, not checked",723777966,residential,,37291.523266210665,94.712,85.105227,19.585444,True
+at-grade junction,"mapped, not checked",1355627106,service,,39639.82301017394,97.06,85.113484,19.602871,True
+at-grade junction,"mapped, not checked",229502660,primary,,39745.786769571845,97.166,85.114202,19.603576,True
+at-grade junction,"mapped, not checked",1355627105,trunk_link,,39792.92133337249,97.213,85.114535,19.603934,True
+at-grade junction,"mapped, not checked",1363066201,tertiary,,41265.089156800794,98.686,85.120256,19.615175,True
+at-grade junction,"mapped, not checked",241605947,residential,,41790.25962635326,99.211,85.122827,19.619158,True
+at-grade junction,"mapped, not checked",561699243,unclassified,,41876.065687550545,99.297,85.123193,19.619928,True
+at-grade junction,"mapped, not checked",1363066202,tertiary,,42307.010232359964,99.728,85.126541,19.622199,True
+at-grade junction,"mapped, not checked",573425274,unclassified,,42571.54496926109,99.992,85.128263,19.62395,True
+at-grade junction,"mapped, not checked",1361395659,tertiary,,44260.01047197828,101.681,85.138335,19.635835,True
+at-grade junction,"mapped, not checked",1361401715,tertiary,,45564.66781041876,102.985,85.145771,19.645269,True
+at-grade junction,"mapped, not checked",86128191,tertiary,,45992.82115390804,103.413,85.147869,19.648573,True
+at-grade junction,"mapped, not checked",1363069861,tertiary,,47507.69106578529,104.928,85.156521,19.659508,True
+at-grade junction,"mapped, not checked",573424375,unclassified,,48000.09333423187,105.421,85.159251,19.663125,True
+at-grade junction,"mapped, not checked",573424376,unclassified,,48194.29235780538,105.615,85.160354,19.664513,True
+at-grade junction,"mapped, not checked",1363069862,tertiary,,48465.97391437659,105.887,85.161891,19.666495,True
+at-grade junction,"mapped, not checked",86128176,unclassified,,50166.78126096374,107.587,85.172111,19.678418,True
+at-grade junction,"mapped, not checked",292510741,service,,50480.38933119054,107.901,85.173985,19.680631,True
+at-grade junction,"mapped, not checked",1363069869,tertiary,,51195.40442515392,108.616,85.177216,19.686232,True
+at-grade junction,"mapped, not checked",241615331,residential,,51313.55442299569,108.734,85.177602,19.687261,True
+at-grade junction,"mapped, not checked",715741134,unclassified,Way To INS Chilika,51651.808717489126,109.072,85.178059,19.69028,True
+at-grade junction,"mapped, not checked",1363069870,tertiary,,52411.594237805475,109.832,85.179228,19.697042,True
+at-grade junction,"mapped, not checked",1363070653,residential,,52732.82611738853,110.153,85.180007,19.699853,True
+at-grade junction,"mapped, not checked",569584008,secondary,,52792.309864656854,110.213,85.179861,19.700427,True
+at-grade junction,"mapped, not checked",772889049,secondary,Balugaon Main Road,53017.15649597462,110.438,85.180304,19.702423,True
+at-grade junction,"mapped, not checked",569584009,secondary,,53242.12201566711,110.663,85.180405,19.704454,True
+at-grade junction,"mapped, not checked",1366200858,residential,,55506.86019706325,112.927,85.183532,19.724646,True
+at-grade junction,"mapped, not checked",1366201592,residential,,55712.499436922546,113.133,85.183699,19.72651,True
+at-grade junction,"mapped, not checked",1366200865,residential,,55946.02597596072,113.367,85.184617,19.72848,True
+at-grade junction,"mapped, not checked",1366201594,residential,,56036.9887768252,113.458,85.184413,19.72936,True
+at-grade junction,"mapped, not checked",1366204545,residential,,57039.30596928226,114.46,85.183845,19.738286,True
+at-grade junction,"mapped, not checked",289995394,unclassified,nimikheta road,57200.368831080115,114.621,85.183847,19.739779,True
+under or over,"mapped, not checked",289995435,unclassified,nimikheta road,57221.159193090694,114.642,85.18339,19.739869,False
+at-grade junction,"mapped, not checked",775183290,unclassified,,57223.55268460846,114.644,85.183294,19.739875,True
+at-grade junction,"mapped, not checked",1366204544,residential,,57413.14230885367,114.834,85.18342,19.74163,True
+at-grade junction,"mapped, not checked",326342859,trunk_link,,59268.27252798046,116.689,85.189955,19.756785,True
+at-grade junction,"mapped, not checked",326342858,trunk_link,,59323.75482394515,116.744,85.190534,19.757007,True
+at-grade junction,"mapped, not checked",289993008,tertiary,Banpur Road,59504.64223385895,116.925,85.191368,19.758472,True
+under or over,"mapped, not checked",289993010,tertiary,Banpur Road,59512.026795791775,116.933,85.191665,19.758266,False
+at-grade junction,"mapped, not checked",289986687,tertiary,Banpur Road,59517.36390984041,116.938,85.191822,19.758176,True
+at-grade junction,"mapped, not checked",1366204546,trunk_link,,59670.01529250851,117.091,85.192458,19.759559,True
+at-grade junction,"mapped, not checked",1370437977,trunk_link,,60432.57077060515,117.853,85.197289,19.764655,True
+at-grade junction,"mapped, not checked",1370437971,residential,,60638.409107289386,118.059,85.198879,19.765767,True
+at-grade junction,"mapped, not checked",1370437976,trunk_link,,60800.75831793242,118.221,85.199931,19.766849,True
+at-grade junction,"mapped, not checked",1366205714,tertiary,,61906.97570145233,119.328,85.208239,19.772871,True
+at-grade junction,"mapped, not checked",1366205715,residential,,62120.29041001361,119.541,85.209517,19.774409,True
+at-grade junction,"mapped, not checked",1366205713,tertiary,,62356.045048970314,119.777,85.210288,19.776422,True
+at-grade junction,"mapped, not checked",1366204804,tertiary,,63722.12485893722,121.143,85.218014,19.785963,True
+at-grade junction,"mapped, not checked",289990723,residential,PAIKAKUSHADIHA ROAD,63938.237583835566,121.359,85.219797,19.786948,True
+under or over,"mapped, not checked",289990722,residential,PARIKANSARI OVER BRIDGE,63950.961411926444,121.371,85.220012,19.786814,False
+at-grade junction,"mapped, not checked",289968198,unclassified,Paikakushadiha Road,63957.14391481796,121.378,85.220114,19.786752,True
+at-grade junction,"mapped, not checked",1366204803,tertiary,,64071.57162479689,121.492,85.221,19.787374,True
+at-grade junction,"mapped, not checked",289968317,unclassified,Paikakushadiha Road,64869.99592079141,122.291,85.227841,19.790542,True
+at-grade junction,"mapped, not checked",1364925076,secondary,,69837.82823450064,127.258,85.265128,19.816181,True
+at-grade junction,"mapped, not checked",774515008,secondary,Balugaon Main Road,70088.18616194489,127.509,85.267128,19.817383,True
+at-grade junction,"mapped, not checked",1364925077,secondary,,70329.75899768432,127.75,85.268839,19.818808,True
+at-grade junction,"mapped, not checked",243916657,unclassified,,71701.7531351604,129.122,85.277446,19.828021,True
+at-grade junction,"mapped, not checked",1364924673,tertiary,,72300.32383918147,129.721,85.280625,19.832416,True
+at-grade junction,"mapped, not checked",326349020,tertiary,,72792.50021879694,130.213,85.28126,19.836832,True
+at-grade junction,"mapped, not checked",1364924674,tertiary,,73278.74135192833,130.699,85.283793,19.840413,True
+at-grade junction,"mapped, not checked",218571930,residential,,73427.08415366805,130.848,85.285081,19.840926,True
+at-grade junction,"mapped, not checked",218571920,residential,,73490.939237341,130.911,85.285708,19.840901,True
+at-grade junction,"mapped, not checked",218571914,residential,,73630.27832397248,131.051,85.286936,19.841467,True
+at-grade junction,"mapped, not checked",218571922,residential,,73958.75496199282,131.379,85.289934,19.842344,True
+under or over,"mapped, not checked",218571918,residential,,73961.2574776581,131.382,85.290076,19.841908,False
+at-grade junction,"mapped, not checked",1239344974,tertiary,,74193.13568485485,131.614,85.292149,19.842694,True
+at-grade junction,"mapped, not checked",1364924407,residential,,74245.06913547324,131.666,85.292701,19.842536,True
+at-grade junction,"mapped, not checked",218571919,residential,,74735.20957233282,132.156,85.297056,19.844116,True
+at-grade junction,"mapped, not checked",292510737,service,,75208.00561709679,132.629,85.300686,19.846577,True
+at-grade junction,"mapped, not checked",218571915,unclassified,,77081.30588344853,134.502,85.315407,19.856019,True
+at-grade junction,"mapped, not checked",563855301,unclassified,,78305.26950345641,135.726,85.323712,19.863783,True
+at-grade junction,"mapped, not checked",1574136026,unclassified,,78634.12588239125,136.055,85.325589,19.866181,True
+at-grade junction,"mapped, not checked",561537686,unclassified,,80063.03537827836,137.484,85.335091,19.875417,True
+at-grade junction,"mapped, not checked",218571934,service,,80369.73593232059,137.79,85.337305,19.877229,True
+at-grade junction,"mapped, not checked",1364923778,tertiary,,80538.5143952751,137.959,85.338446,19.878311,True
+at-grade junction,"mapped, not checked",1364923777,unclassified,,80884.99451773327,138.306,85.34075,19.88055,True
+at-grade junction,"mapped, not checked",1364923775,trunk_link,,81542.34854090575,138.963,85.345467,19.884486,True
+at-grade junction,"mapped, not checked",218571917,trunk_link,,81744.48326404048,139.165,85.347073,19.885505,True
+at-grade junction,"mapped, not checked",1574179628,unclassified,,83778.30745995366,141.199,85.361446,19.897716,True
+at-grade junction,"mapped, not checked",1364922960,trunk_link,,84126.00240253813,141.547,85.363606,19.900118,True
+at-grade junction,"mapped, not checked",1574179629,unclassified,,84350.06313197447,141.771,85.365307,19.901368,True
+at-grade junction,"mapped, not checked",218571926,unclassified,,84564.68344189682,141.985,85.366557,19.90296,True
+at-grade junction,"mapped, not checked",1574179632,unclassified,,85044.02992818375,142.465,85.370696,19.90489,True
+at-grade junction,"mapped, not checked",1239344976,tertiary,,85127.60925256588,142.548,85.371201,19.905542,True
+at-grade junction,"mapped, not checked",1574179630,unclassified,,85277.58990135705,142.698,85.372443,19.906226,True
+at-grade junction,"mapped, not checked",1574136024,unclassified,,85533.73485139434,142.954,85.374325,19.907709,True
+at-grade junction,"mapped, not checked",218558335,trunk_link,,87005.09537831073,144.426,85.384931,19.91648,True
+at-grade junction,"mapped, not checked",218558333,secondary,,87076.99498574361,144.498,85.385237,19.917121,True
+at-grade junction,"mapped, not checked",1364922717,tertiary_link,,87367.79610951926,144.788,85.384604,19.919598,True
+at-grade junction,"mapped, not checked",1364922715,trunk_link,,87632.72214195586,145.053,85.383403,19.921742,True
+at-grade junction,"mapped, not checked",218558327,tertiary,,87719.65852706545,145.14,85.383658,19.922594,True
+at-grade junction,"mapped, not checked",218557888,trunk_link,,89252.99551142317,146.674,85.389128,19.93492,True
+at-grade junction,"mapped, not checked",218557887,unclassified,,90295.94151000025,147.716,85.39407,19.942683,True
+at-grade junction,"mapped, not checked",1239344970,tertiary,,90337.4519853542,147.758,85.394393,19.942896,True
+at-grade junction,"mapped, not checked",1364922060,trunk_link,,91058.3337753345,148.479,85.400613,19.945371,True
+at-grade junction,"mapped, not checked",746551629,secondary,Naya Jagannath Sadak,91691.44946506042,149.112,85.406242,19.947536,True
+at-grade junction,"mapped, not checked",746551628,tertiary,,92307.50024166981,149.728,85.412326,19.946179,True
+at-grade junction,"mapped, not checked",1239344969,tertiary,,92449.03421162511,149.87,85.413544,19.947515,True
+at-grade junction,"mapped, not checked",1239344967,tertiary,,93071.79130890485,150.492,85.417949,19.95133,True
+at-grade junction,"mapped, not checked",218557890,unclassified,,93689.0528217647,151.11,85.422144,19.955255,True
+at-grade junction,"mapped, not checked",1364922058,trunk_link,,93955.75930752212,151.376,85.424034,19.956869,True
+at-grade junction,"mapped, not checked",1364922056,trunk_link,,94669.7978208974,152.09,85.429151,19.961135,True
+at-grade junction,"mapped, not checked",1364922050,tertiary_link,,94941.69959482884,152.362,85.43127,19.962586,True
+at-grade junction,"mapped, not checked",1364922041,tertiary_link,,95404.32435507272,152.825,85.434089,19.965846,True
+at-grade junction,"mapped, not checked",1239344966,tertiary,,96075.06615903582,153.496,85.439034,19.969686,True
+at-grade junction,"mapped, not checked",1239344963,tertiary,,96409.21293740554,153.83,85.441548,19.971548,True
+at-grade junction,"mapped, not checked",218557892,unclassified,,96881.76271288007,154.302,85.445198,19.97408,True
+at-grade junction,"mapped, not checked",1239344962,tertiary,,97207.95149441205,154.628,85.44799,19.975418,True
+at-grade junction,"mapped, not checked",1239344959,tertiary,,98388.31579324174,155.809,85.457722,19.9808,True
+at-grade junction,"mapped, not checked",218557893,tertiary,,98742.35600670328,156.163,85.461111,19.981674,True
+at-grade junction,"mapped, not checked",1239344958,tertiary,,99250.77100131837,156.671,85.464746,19.984863,True
+at-grade junction,"mapped, not checked",1239344955,tertiary,,100476.79429438636,157.897,85.474462,19.990849,True
+at-grade junction,"mapped, not checked",218557137,unclassified,,100928.26894514103,158.349,85.47736,19.993891,True
+at-grade junction,"mapped, not checked",218557142,unclassified,,101245.33072537155,158.666,85.47916,19.996193,True
+at-grade junction,"mapped, not checked",1239344954,tertiary,,101642.86258245664,159.063,85.481597,19.99878,True
+at-grade junction,"mapped, not checked",291958584,service,,102277.82683594963,159.698,85.48416,20.003973,True
+at-grade junction,"mapped, not checked",218557134,unclassified,,103716.9328481293,161.137,85.494976,20.01182,True
+at-grade junction,"mapped, not checked",1239344951,unclassified,,104071.35021117877,161.492,85.49771,20.013712,True
+at-grade junction,"mapped, not checked",1370447616,tertiary,,104383.46968274863,161.804,85.500114,20.015386,True
+at-grade junction,"mapped, not checked",218557133,unclassified,,104519.54424063806,161.94,85.501255,20.015984,True
+at-grade junction,"mapped, not checked",1370447615,tertiary,,105113.32388894139,162.534,85.505351,20.019706,True
+at-grade junction,"mapped, not checked",1529307460,unclassified,,105301.0154090439,162.722,85.506239,20.021225,True
+at-grade junction,"mapped, not checked",218557140,primary,Naya Jagannath Sadak,105854.47466700734,163.275,85.510221,20.02452,True
+at-grade junction,"mapped, not checked",1364918870,tertiary,,106191.41297744929,163.612,85.51243,20.026755,True
+under or over,"mapped, not checked",1364918869,tertiary,,106217.18116443716,163.638,85.512406,20.027099,False
+at-grade junction,"mapped, not checked",1364918868,tertiary,,106353.12534310312,163.774,85.513306,20.027987,True
+at-grade junction,"mapped, not checked",218557132,tertiary,,107090.62999493083,164.511,85.518336,20.032655,True
+at-grade junction,"mapped, not checked",1528734685,primary,Naya Jagannath Sadak,107189.25618267222,164.61,85.518888,20.033389,True
+at-grade junction,"mapped, not checked",1155762977,unclassified,,107380.14159804404,164.801,85.520198,20.034591,True
+at-grade junction,"mapped, not checked",1155773707,unclassified,,107478.01921299098,164.899,85.520852,20.035223,True
+at-grade junction,"mapped, not checked",218557131,tertiary,,107565.46519103977,164.986,85.52183,20.035675,True
