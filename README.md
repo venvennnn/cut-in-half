@@ -4,23 +4,97 @@ When a highway splits a village, people walk across it to reach a high school. T
 
 Live demo, video and deck: not yet published.
 
-See `CURSOR_PROMPT.md` for the full brief and `outputs/` for every number used so far.
+Theme 2 of the Road Safety Hackathon 2027: protecting pedestrians and two-wheeler riders. The user is the highway engineer choosing the next few crossings, and the district road safety committee checking that list.
+
+## Solution
+
+The pipeline builds one centre line for a divided highway, asks which side each village and each everyday place is on, and marks a village as cut off when its nearest high school is across the road. A planner then chooses the few crossing points that give the most people a short way across. Short means at most 500 m longer than the straight line.
+
+I found no mention of community severance in the 360 competing READMEs collected for this brief.
+
+## How it works
+
+1. Clean PMGSY settlements and places, and add OpenStreetMap places of the same five types.
+2. Build the divided centre line and drop undivided kilometres.
+3. Mark side, and confirm “across” by counting centre-line crossings.
+4. Plan crossings for k = 0 to 20. The dynamic programme and PuLP matched for every k on the reference stretch.
+5. List mapped crossing points. None has been checked by a person yet.
 
 ## Setup
 
 ```
 python3 -m pip install -r requirements.txt
-make download
-make clean-places
-make roads
-make across
-make planner
+make all
 ```
 
-OpenStreetMap extracts are downloaded if Overpass fails. Distances use EPSG:32645.
+`make all` rebuilds the tables in `outputs/`. Distances use EPSG:32645. The website reads `web/public/data/site.json`, written by `python3 -m pipeline.export_site`.
+
+```
+cd web
+npm install
+npm run build
+```
+
+## Data and licences
+
+- OpenStreetMap extracts, © OpenStreetMap contributors, ODbL.
+- PMGSY GeoSadak settlements and facilities, Government Open Data License India.
+- WorldPop India 2020 constrained 100 m, DOI 10.5258/SOTON/WP00684.
+- NH-2 crash file, Khanum, Garg and Faheem, Zenodo DOI 10.5281/zenodo.7773156, CC BY 4.0.
+
+See `SOURCES.md` and `METHOD.md`.
+
+## Results
+
+On the NH-16 reference stretch, our line is 107.565 km between the ForeSight endpoints.
+
+- 138 settlements within 1 km, 137,184 people.
+- 118 of those villages have a high school within 3 km.
+- For 22 of those 118, the nearest high school is across the highway and neither the village nor the school is within 50 m of the line: 19,437 people.
+- The earlier PMGSY-only count on this stretch was 31 of 118, or 28 after leaving out three side-uncertain villages. On our OpenStreetMap line, PMGSY alone still gives 31 and 28. Adding OpenStreetMap places changes the combined headline because Balugaon High School is nearer, and on the same side, for several villages. See `outputs/first_count_comparison.json`.
+
+Chandeswar: 3,278 people, nearest high school Pari Orada High School, 895 m away. On the same side, the nearest high school is 6,261 m away.
+
+With 10 new crossings, and assuming no safe crossing exists today, 18,959 of the 19,437 people get a short way to high school. One crossing at each of the biggest cut-off villages reaches 14,703. Even spacing reaches 0. Eleven crossings reach all 19,437. Km on the site is counted along our map line, not from the highway km stones.
+
+On all of NH-16 in Odisha, the line is 474.999 km. 607 settlements within 1 km, 554,027 people. 138 of 571 villages with a high school within 3 km have that nearest high school across the road, after leaving out side-uncertain cases: 98,835 people.
+
+Mapped points on the reference stretch: 250, all “mapped, not checked”. Of these, 238 are at-grade junctions, recorded as possible median gaps and not treated as safe. 5 are mapped crossings and 7 are under or over. Generous walks, using only those 12 points, find no usable mapped point within 5 km for 11 of the 22 headline villages. Strict walks have no confirmed point.
+
+## Crash test
+
+The method was written in `METHOD.md` and committed before the test was run.
+
+NH-2 line length is 119.224 km, 3.656 km short of the published 122.88 km. Gobindpur and Nirsa town points fall inside the published flyover ranges. Beliyad and Banskopa settlement points sit 1.292 km and 2.337 km from the scaled toll-plaza chainage. Those points are not the plazas. No surveyed km stones were found. The map does not say whether the line follows the Panagarh bypass or the town road.
+
+After duplicates, 1,848 NH-2 crashes, 250 pedestrian and 592 two-wheeler.
+
+Pedestrian model, 500 m segments: rate ratio 0.54, 95% interval 0.32 to 0.93. Circular-shift p = 0.556. Without km 490 to 500 the rate ratio is 1.14 and the interval includes 1. The direction flips. Result: not supported. We could not show a link.
+
+The km 490 to 500 bunch has 106 of the 250 pedestrian crashes, and those segments have no PMGSY settlement within 1 km, so the main measure is 0 there. Urban-coded crashes did not land nearer OSM towns than rural-coded crashes. That check failed, and the line was not moved.
+
+This is one highway outside Odisha. It does not show that a crossing prevents crashes. The project stands as an access planner.
+
+## Where it fails
+
+- No satellite review has been returned. The site says “Not yet checked against satellite images”.
+- Crossings are mostly unmapped. The plan assumes no safe crossing today.
+- Most planned sites are not steady. A site is called steady only if it stays in the top 10 in at least 80% of runs. After removing 20% of high schools, 2 of the 10 sites meet that rule. After moving settlement points by 100 m, 2 of the 10 meet it. See `outputs/stress_sites.csv`.
+- We know who lives there, not who walks.
+- Black spots were dropped: the lists have names and old km marks, not coordinates on our line.
+
+## How it scales
+
+The same open files cover other states. Another highway needs its road line and a new check of crossings. A second Odisha highway was not run.
+
+## Nearest other entries
+
+SafeCross lists places near fast roads with no mapped crossing. ShortcutMap looks at U-turn detours. ForeSight ranks NH-16 stretches and reported that a plain building count did as well as its score. SpeedSpot ranks places near Chennai highways. Amber Spot uses the same NH-2 crash file for warning lights. This project asks which side people and places are on, then chooses crossings.
+
+## Team
+
+Hackathon entry built from the project brief.
 
 ## Credits
 
-Road geometry © OpenStreetMap contributors, ODbL.
-Settlements and rural places: PMGSY GeoSadak open data.
-AI tools used: Cursor / Grok, for writing pipeline code from the project brief.
+Road geometry © OpenStreetMap contributors. Settlements and places: PMGSY open data. Crash file: Khanum, Garg and Faheem. Population control: WorldPop. AI tool: Cursor / Grok, used to write code from the brief.

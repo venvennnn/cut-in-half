@@ -222,6 +222,10 @@ def main() -> None:
     chosen10 = plans.get(10, plans[max(plans)])
     sites = sites_table(villages, chosen10, line, origin)
     pd.DataFrame(sites).to_csv(OUTPUTS / "planner_sites_k10.csv", index=False)
+    chosen20 = plans.get(20, chosen10)
+    pd.DataFrame(sites_table(villages, chosen20, line, origin)).to_csv(
+        OUTPUTS / "planner_sites_k20.csv", index=False
+    )
     pd.DataFrame(
         [
             {

@@ -1,0 +1,219 @@
+{
+  "method_commit_required": true,
+  "supported": false,
+  "reading": "not supported",
+  "results": [
+    {
+      "label": "pedestrian_500m",
+      "n_segments": 239,
+      "n_crashes": 250,
+      "with_measure": {
+        "rate_ratio": 0.5428998233599241,
+        "ci_low": 0.3157753634137731,
+        "ci_high": 0.9333857303428292,
+        "coef": -0.6108304634347113,
+        "pvalue_model": 0.027150973395806768,
+        "dropped_controls": []
+      },
+      "circular_shift": {
+        "p": 0.5564853556485355,
+        "shifts_valid": 239,
+        "observed_coef": -0.6108304634347113
+      },
+      "without_measure_aic": 662.7413682633137
+    },
+    {
+      "label": "pedestrian_without_490_500",
+      "n_segments": 220,
+      "n_crashes": 144,
+      "with_measure": {
+        "rate_ratio": 1.1381146557078052,
+        "ci_low": 0.6593532239627593,
+        "ci_high": 1.964508434116727,
+        "coef": 0.12937308256907817,
+        "pvalue_model": 0.6422697389482759,
+        "dropped_controls": []
+      },
+      "circular_shift": {
+        "p": 0.8727272727272727,
+        "shifts_valid": 220,
+        "observed_coef": 0.12937308256907817
+      },
+      "without_measure_aic": 496.18201391711585
+    },
+    {
+      "label": "pedestrian_rural_segments",
+      "n_segments": 211,
+      "n_crashes": 229,
+      "with_measure": {
+        "rate_ratio": 0.49127207739166434,
+        "ci_low": 0.2787839265657599,
+        "ci_high": 0.8657179665908462,
+        "coef": -0.7107571755531976,
+        "pvalue_model": 0.013938602227663785,
+        "dropped_controls": [
+          "town"
+        ]
+      },
+      "circular_shift": {
+        "p": 0.5,
+        "shifts_valid": 210,
+        "observed_coef": -0.7107571755531976
+      },
+      "without_measure_aic": 586.5237839315142
+    },
+    {
+      "label": "non_pedestrian",
+      "n_segments": 239,
+      "n_crashes": 1598,
+      "with_measure": {
+        "rate_ratio": 0.715045032914023,
+        "ci_low": 0.565553825089536,
+        "ci_high": 0.904050819590993,
+        "coef": -0.33540975517494576,
+        "pvalue_model": 0.005063813284920618,
+        "dropped_controls": []
+      },
+      "circular_shift": {
+        "p": 0.3723849372384937,
+        "shifts_valid": 239,
+        "observed_coef": -0.33540975517494576
+      },
+      "without_measure_aic": 1377.019355502505
+    },
+    {
+      "label": "two_wheeler_exploratory",
+      "n_segments": 239,
+      "n_crashes": 592,
+      "with_measure": {
+        "rate_ratio": 0.7136472751712669,
+        "ci_low": 0.4895699014634555,
+        "ci_high": 1.0402854257113487,
+        "coef": -0.33736645107203606,
+        "pvalue_model": 0.07932914781307988,
+        "dropped_controls": []
+      },
+      "circular_shift": {
+        "p": 0.7280334728033473,
+        "shifts_valid": 239,
+        "observed_coef": -0.33736645107203606
+      },
+      "without_measure_aic": 1002.2513845541042
+    },
+    {
+      "label": "pedestrian_1km",
+      "n_segments": 120,
+      "n_crashes": 250,
+      "with_measure": {
+        "rate_ratio": 0.506796618173609,
+        "ci_low": 0.25113114233274014,
+        "ci_high": 1.022743773657108,
+        "coef": -0.6796455034587409,
+        "pvalue_model": 0.05779861082376115,
+        "dropped_controls": []
+      },
+      "circular_shift": {
+        "p": 0.55,
+        "shifts_valid": 120,
+        "observed_coef": -0.6796455034587409
+      },
+      "without_measure_aic": 459.39902986825217
+    }
+  ],
+  "jitter_direction_holds_share": 1.0,
+  "line_shift_direction_holds_share": 1.0,
+  "published_intermediate_km_marks": {
+    "line_km": 119.224,
+    "published_km": 122.88,
+    "length_minus_published_km": -3.656,
+    "placement": "crash km marks are scaled from 398.24-521.12 onto our line",
+    "marks": [
+      {
+        "place": "Gobindpur",
+        "published": "km 406+100 to 411+150, flyover at Gobindpur",
+        "source": "https://datalakeg.nhai.gov.in/nhai/MISC/ProjectDetailsAdvance?key=U2FsdGVkX18pVL+9S06657mAcZ0BxbM2Wf8zQ6h8rpDPFUCt4i7LHzw4r2Cy4I9+",
+        "observed": {
+          "name": "Gobindpur",
+          "dist_m": 195.4,
+          "chain_km": 9.33
+        },
+        "published_chain_km": [
+          7.626,
+          12.526
+        ],
+        "inside_published_range": true,
+        "note": "The published mark is a 5.05 km range. The OSM town point is not a surveyed km stone."
+      },
+      {
+        "place": "Nirsa",
+        "published": "km 426+230 to 430+500, flyover at Nirsa",
+        "source": "https://datalakeg.nhai.gov.in/nhai/MISC/ProjectDetailsAdvance?key=U2FsdGVkX18INNVaKvRAkYDDrAjKqk+4BQwnkD3wYHMlGwS72+ZvnlXtI2Nqx+49",
+        "observed": {
+          "name": "Nirsa",
+          "dist_m": 85.7,
+          "chain_km": 29.203
+        },
+        "published_chain_km": [
+          27.157,
+          31.3
+        ],
+        "inside_published_range": true,
+        "note": "The published mark is a 4.27 km range. The OSM town point is not a surveyed km stone."
+      },
+      {
+        "place": "Beliyad",
+        "published": "km 438.500, toll plaza near Beliyad",
+        "source": "https://indiacode.ecourtsindia.com/rules/4102b467/",
+        "observed": {
+          "name": "Beliyad",
+          "dist_m": 311.7,
+          "chain_km": 40.354
+        },
+        "published_chain_km": 39.062,
+        "error_km": 1.292,
+        "note": "The settlement point is not the toll plaza itself."
+      },
+      {
+        "place": "Banskopa",
+        "published": "km 507.000, toll plaza near Banskopa",
+        "source": "https://indiacode.ecourtsindia.com/rules/4102b467/",
+        "observed": {
+          "name": "Banskopa",
+          "dist_m": 241.8,
+          "chain_km": 107.861
+        },
+        "published_chain_km": 105.524,
+        "error_km": 2.337,
+        "note": "The settlement point is not the toll plaza itself."
+      }
+    ],
+    "panagarh_settlement": {
+      "name": "Panagarh",
+      "dist_m": 1134.0,
+      "chain_km": 119.224
+    },
+    "panagarh_bypass": {
+      "published": "bypass length 8.12 km, taking off at km 513.00 and merging at km 520.230",
+      "source": "https://indiacode.ecourtsindia.com/rules/4102b467/",
+      "osm_way_names_last_11_km": "blank on the NH19 ways used here",
+      "decision": "The map does not say whether our line follows the bypass or the town road. The line ends at the Panagarh clip point. No chainage was invented for the bypass."
+    },
+    "surveyed_km_stones": "not found"
+  },
+  "location_error_m": 500,
+  "location_error_note": "Published intermediate marks are named ranges and village points, not surveyed stones, so each crash was moved by up to 500 m.",
+  "urban_check": {
+    "urban_crashes": 509,
+    "rural_crashes": 1339,
+    "urban_median_m_to_town_segment": 20000.0,
+    "rural_median_m_to_town_segment": 6500.0,
+    "urban_share_on_town_segment": 0.007858546168958742,
+    "rural_share_on_town_segment": 0.10007468259895444,
+    "note": "Accident_Location_A is a check only. It was not used to move the line."
+  },
+  "crash_counts": {
+    "rows_after_dedup": 1848,
+    "pedestrian": 250,
+    "two_wheeler": 592
+  }
+}

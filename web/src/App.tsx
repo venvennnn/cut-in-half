@@ -1,0 +1,566 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import maplibregl from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { loadScene, sceneApi } from "./scene.js";
+
+type SiteData = {
+  label_not_checked: string;
+  length_km: number;
+  settlements_within_1km: number;
+  people_within_1km: number;
+  with_high_school_3km: number;
+  headline_villages: number;
+  headline_people: number;
+  headline_villages_words: string;
+  slider_max: number;
+  k_reaches_everyone: number;
+  short_m: number;
+  km_note: string;
+  credits: string;
+  cut: Array<{ name: string; people: number; nearest_m: number; same_side_m: number | null; school: string; uncertain: boolean; lon: number; lat: number }>;
+  uncertain: Array<{ name: string; people: number }>;
+  compare: Array<{ k: number; our_people: number; biggest_village_people: number; even_spacing_people: number }>;
+  chandeswar: { name: string; nearest_m: number; same_side_m: number | null; school: string; people: number } | null;
+  crash: null | {
+    reading: string;
+    supported: boolean;
+    results: Array<{ label: string; n_crashes: number; with_measure: { rate_ratio?: number; ci_low?: number; ci_high?: number; error?: string }; circular_shift: { p: number | null } }>;
+  };
+  crossings: null | { mapped_points: number; confirmed: number; bend_factor: number };
+  stress: null | Array<{ test: string; share_runs_same_top10: number; steady: boolean }>;
+  odisha: { headline_villages: number; headline_people: number; length_km: number; with_high_school_3km: number; settlements_within_1km: number };
+};
+
+type Page = "see" | "decide" | "check" | "sure" | "sheet" | "map";
+
+const STORE = "cut-in-half-checks";
+
+function pageFromHash(): Page {
+  const h = location.hash.replace("#", "");
+  if (h === "decide" || h === "check" || h === "sure" || h === "sheet" || h === "map") return h;
+  return "see";
+}
+
+export default function App() {
+  const [data, setData] = useState<SiteData | null>(null);
+  const [page, setPage] = useState<Page>(pageFromHash);
+  const [sel, setSel] = useState(0);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("./data/site.json")
+      .then((r) => r.json())
+      .then((json: SiteData) => {
+        loadScene(json);
+        const api = sceneApi();
+        const start = api.CUT.findIndex((c) => c[0] === "Chandeswar");
+        setSel(start >= 0 ? start : 0);
+        setData(json);
+      })
+      .catch(() => setError("The site data file did not load."));
+  }, []);
+
+  useEffect(() => {
+    const onHash = () => setPage(pageFromHash());
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
+  }, []);
+
+  if (error) return <p style={{ padding: 24 }}>{error}</p>;
+  if (!data) return <p style={{ padding: 24 }}>Loading the count.</p>;
+
+  return (
+    <>
+      <p className="banner">{data.label_not_checked}. The plan assumes no safe crossing is mapped today.</p>
+      {page === "see" && <See data={data} sel={sel} setSel={setSel} />}
+      {page === "decide" && <Decide data={data} />}
+      {page === "check" && <Check data={data} sel={sel} setSel={setSel} />}
+      {page === "sure" && <Sure data={data} />}
+      {page === "sheet" && <Sheet data={data} sel={sel} />}
+      {page === "map" && <MapView data={data} sel={sel} />}
+    </>
+  );
+}
+
+function Nav({ current }: { current: Page }) {
+  const item = (id: Page, label: string, dark = false) => (
+    <a
+      href={`#${id}`}
+      aria-current={current === id ? "page" : undefined}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        minHeight: 44,
+        padding: "0 16px",
+        background: current === id ? "#FFD02E" : "transparent",
+        color: current === id ? "#16201B" : "#FFFFFF",
+        textDecoration: "none",
+        fontWeight: 600,
+      }}
+    >
+      {label}
+    </a>
+  );
+  return (
+    <nav aria-label="Main" style={{ display: "flex", background: "#16201B", fontWeight: 600, flexWrap: "wrap" }}>
+      {item("see", "See")}
+      {item("decide", "Decide")}
+      {item("check", "Check")}
+      {item("sure", "How sure")}
+    </nav>
+  );
+}
+
+function Footer({ data }: { data: SiteData }) {
+  return (
+    <footer style={{ padding: "34px clamp(18px, 3.6vw, 52px) 42px", background: "#16201B", color: "#E9EFEA", fontSize: 17 }}>
+      <p style={{ margin: 0, maxWidth: 980 }}>
+        The road, village and school positions are real. The fields, houses and traffic are drawn. {data.label_not_checked}. {data.credits} {data.km_note}
+      </p>
+      <p style={{ margin: "12px 0 0" }}>
+        <a href="#sheet" style={{ color: "#FFD02E" }}>Printable sheet</a>
+        {" · "}
+        <a href="#map" style={{ color: "#FFD02E" }}>Map of this village</a>
+      </p>
+    </footer>
+  );
+}
+
+function See({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: number) => void }) {
+  const box = useRef<HTMLElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [W, setW] = useState(1440);
+  const [hero, setHero] = useState({ H: 930, size: 80, topB: 200, botT: 500, V: null as any });
+  const api = sceneApi();
+  const c = api.CUT[sel];
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => {
+      const w = Math.round(el.clientWidth);
+      if (w) setW(w);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const ph = W < 720;
+    const H = ph ? 880 : 930;
+    const g = ph ? 30 : 46;
+    const big = ph ? Math.round(W * 0.135) : Math.min(142, Math.round(W * 0.093));
+    let best: any = null;
+    for (const z of [1, 0.88, 0.76, 0.64]) {
+      for (const t of [-4, 0, -8, 4, -13, 9, -18, 14, -24, 20, -30, 26]) {
+        for (const m of [0.51, 0.46, 0.56]) {
+          const size = Math.round(big * z);
+          const V = api.view(sel, W, H, ph ? { cx: 0.72, mid: m, fitW: 0.3, up: 0.16, down: 0.165, tilt: t } : { cx: 0.77, mid: m, fitW: 0.27, up: 0.27, down: 0.3, tilt: t });
+          const lo = api.roadY(V.R, 0, size * 4.2)[0];
+          const hi = api.roadY(V.R, 0, size * 5.5)[1];
+          const over = Math.max(0, 84 + size * 1.76 + g - lo) + Math.max(0, hi + g + size * 1.76 + 24 - H);
+          if (!best || over < best.over) best = { H, V, size, over, topB: Math.round(ph ? H - 84 - size * 1.76 : H - lo + g), botT: Math.round(ph ? H - size * 1.76 - 30 : hi + g) };
+          if (!over) {
+            setHero(best);
+            return;
+          }
+        }
+      }
+    }
+    if (best) setHero(best);
+  }, [sel, W, data]);
+
+  useEffect(() => {
+    if (!canvas.current || !hero.V) return;
+    return api.scene(canvas.current, hero.V);
+  }, [hero, sel]);
+
+  const f = Math.max(0.62, Math.min(1.12, W / 1280));
+  const spread = (13 + 15 * Math.sqrt(Math.min(64, Math.sqrt(c[1]) * 1.05))) * f * 0.86 + 20;
+  const cl = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
+  const tiles = api.CUT.map((row, i) => ({ row, i })).sort((a, b) => b.row[1] - a.row[1]);
+
+  return (
+    <div>
+      <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "4px 28px", padding: "18px clamp(18px, 3.6vw, 52px)", background: "#1F5C3F" }}>
+        <a href="#see" style={{ display: "flex", alignItems: "center", minHeight: 44, padding: "0 16px", background: "#16201B", color: "#FFD02E", fontWeight: 800, fontSize: 22, letterSpacing: "-.02em", textDecoration: "none" }}>Cut in Half</a>
+        <Nav current="see" />
+      </header>
+      <section ref={box} style={{ position: "relative", overflow: "hidden", height: hero.H, background: "#1F5C3F", color: "#FFFFFF" }}>
+        <canvas ref={canvas} role="img" aria-label={`Aerial drawing. ${c[0]} and ${c[6]} are on opposite sides of NH-16.`} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
+        <h1 style={{ margin: 0, fontWeight: 800, fontSize: hero.size, lineHeight: 0.88, letterSpacing: "-.035em" }}>
+          <span style={{ position: "absolute", zIndex: 2, left: "clamp(18px, 3.6vw, 52px)", bottom: hero.topB, textShadow: "0 3px 0 rgba(9,38,27,.55), 0 0 34px rgba(9,38,27,.6)" }}>
+            <span style={{ color: "#FFD02E" }}>{api.far(c[9])}</span>
+            <br />
+            to school.
+          </span>
+          <span style={{ position: "absolute", zIndex: 2, left: "clamp(18px, 3.6vw, 52px)", top: hero.botT, textShadow: "0 3px 0 rgba(9,38,27,.55), 0 0 34px rgba(9,38,27,.6)" }}>
+            One highway
+            <br />
+            in the way.
+          </span>
+        </h1>
+        {hero.V && (
+          <>
+            <div style={{ position: "absolute", left: cl(hero.V.v[0], 110, W - 110), top: cl(hero.V.v[1] + spread, 0, hero.H - 76), transform: "translate(-50%, 0)", padding: "7px 13px 8px", background: "#FFFFFF", color: "#16201B", textAlign: "center", lineHeight: 1.15, whiteSpace: "nowrap" }}>
+              <strong style={{ fontWeight: 800, fontSize: 21 }}>{c[0]}</strong>
+              <br />
+              <span style={{ fontSize: 17 }}>{api.num(c[1])} people</span>
+            </div>
+            <div style={{ position: "absolute", left: cl(hero.V.sc[0], 130, W - 130), top: cl(hero.V.sc[1] - 48 * f, 124, hero.H), transform: "translate(-50%, -100%)", maxWidth: 250, padding: "7px 13px 8px", background: "#FFD02E", color: "#16201B", textAlign: "center", fontWeight: 600, fontSize: 17 }}>
+              {c[6]}
+            </div>
+          </>
+        )}
+      </section>
+      <section style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "24px 56px", padding: "34px clamp(18px, 3.6vw, 52px)", background: "#FFD02E" }}>
+        <p style={{ margin: 0, flex: "999 1 480px", maxWidth: 900, fontWeight: 600, fontSize: "clamp(24px, 2.5vw, 35px)", lineHeight: 1.15 }}>
+          Stay on their own side, and the nearest high school is {c[10] == null ? "not mapped" : api.far(c[10])} away.
+        </p>
+        <a href="#decide" style={{ display: "flex", alignItems: "center", minHeight: 64, padding: "0 30px", background: "#16201B", color: "#FFFFFF", fontWeight: 800, fontSize: 22, textDecoration: "none" }}>Reconnect them</a>
+      </section>
+      {data.uncertain.length > 0 && (
+        <p style={{ margin: 0, padding: "16px clamp(18px, 3.6vw, 52px)", background: "#16201B", color: "#FFFFFF" }}>
+          {data.uncertain.map((u) => u.name).join(", ")} sit within 50 m of the road, or their high school does. They are left out of the headline until someone checks the side.
+        </p>
+      )}
+      <section style={{ padding: "88px clamp(18px, 3.6vw, 52px) 80px" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "end", gap: "20px 64px", marginBottom: 48 }}>
+          <h2 style={{ margin: 0, flex: "999 1 560px", maxWidth: 900, fontWeight: 800, fontSize: "clamp(50px, 7vw, 100px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>
+            {data.headline_villages_words} villages, cut in half.
+          </h2>
+          <p style={{ margin: 0, flex: "1 1 320px", maxWidth: 430 }}>
+            On {data.length_km} km of NH-16 in Odisha, {data.with_high_school_3km} villages have a high school within 3 km. For these {data.headline_villages}, home to {api.num(data.headline_people)} people, the nearest one is across the highway. Pick one.
+          </p>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(150px, 44%), 1fr))", gap: "34px 22px" }}>
+          {tiles.map(({ row, i }) => {
+            const v = api.view(i, 160, 160, { cx: 0.5, mid: 0.5, fitW: 0.62, up: 0.32, down: 0.32, tilt: -5 });
+            const r = "M" + v.R.map((p: number[]) => p.map((n) => n.toFixed(1)).join(" ")).join("L");
+            const e = v.R[v.R.length - 1];
+            const a = v.R[0];
+            return (
+              <button key={row[0] + i} className="tile" aria-pressed={i === sel} onClick={() => { setSel(i); box.current?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }} style={{ display: "block", padding: 0, border: 0, background: "none", color: "#16201B", font: "inherit", textAlign: "left", cursor: "pointer" }}>
+                <svg viewBox="0 0 160 160" aria-hidden="true" style={{ display: "block", width: "100%", background: "#1F5C3F", outline: i === sel ? "6px solid #E4572E" : "none" }}>
+                  <path d={`${r}L${e[0]} -900L${a[0]} -900Z`} fill="#FFD02E" />
+                  <path d={r} fill="none" stroke="#16201B" strokeWidth="17" />
+                  <path d={`M${v.v}L${v.k}`} stroke="#FFFFFF" strokeWidth="3.5" strokeDasharray="1 7" strokeLinecap="round" />
+                  <path d={`M${v.k}L${v.sc}`} stroke="#16201B" strokeWidth="3.5" strokeDasharray="1 7" strokeLinecap="round" />
+                  <rect x={v.sc[0] - 8} y={v.sc[1] - 8} width="16" height="16" fill="#16201B" />
+                  <circle cx={v.v[0]} cy={v.v[1]} r={Math.max(5, Math.sqrt(row[1]) / 3.9)} fill="#FFFFFF" />
+                </svg>
+                <span style={{ display: "block", marginTop: 10, fontWeight: 800, fontSize: 19 }}>{row[0]}</span>
+                <span style={{ display: "block", fontSize: 17 }}>{api.far(row[9])}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+      <Footer data={data} />
+    </div>
+  );
+}
+
+function Decide({ data }: { data: SiteData }) {
+  const api = sceneApi();
+  const [k, setK] = useState(Math.min(10, data.slider_max));
+  const [found, setFound] = useState<Array<{ km: number; m: number[] }>>([]);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const box = useRef<HTMLDivElement>(null);
+  const [W, setW] = useState(1100);
+  const skip = found.flatMap((f) => f.m);
+  const sites = api.plan(k, skip);
+  const ok = sites.flatMap((s: { m: number[] }) => s.m);
+  const total = api.sum(ok);
+  const left = api.CUT.length - skip.length - ok.length;
+  const row = data.compare.find((r) => r.k === k);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setW(Math.max(1100, Math.round(el.clientWidth))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!canvas.current) return;
+    return api.strip(canvas.current, W, 470, sites, skip);
+  }, [k, W, found, data]);
+
+  const list = (m: number[]) => {
+    const n = [...m].sort((a, b) => api.CUT[b][1] - api.CUT[a][1]).map((i) => api.CUT[i][0]);
+    return n.length < 2 ? n[0] : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+  };
+
+  return (
+    <div>
+      <section style={{ background: "#16201B", color: "#FFFFFF" }}>
+        <header style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "4px 28px", padding: "18px clamp(18px, 3.6vw, 52px)" }}>
+          <a href="#see" style={{ color: "#FFD02E", fontWeight: 800, fontSize: 22, textDecoration: "none", minHeight: 44, display: "flex", alignItems: "center" }}>Cut in Half</a>
+          <Nav current="decide" />
+        </header>
+        <div style={{ padding: "26px clamp(18px, 3.6vw, 52px) 44px", display: "flex", flexWrap: "wrap", alignItems: "end", gap: "10px 48px" }}>
+          <h1 aria-live="polite" style={{ margin: 0, flex: "999 1 640px", fontWeight: 800 }}>
+            <span style={{ display: "block", color: "#FFD02E", fontSize: "clamp(92px, 18vw, 272px)", lineHeight: 0.8 }}>{api.num(total)}</span>
+            <span style={{ display: "block", marginTop: 26, fontSize: "clamp(28px, 3.3vw, 48px)", lineHeight: 1.02 }}>people would get a short way to high school.</span>
+          </h1>
+          <div style={{ flex: "1 1 330px" }}>
+            <label htmlFor="k" style={{ fontWeight: 800, fontSize: 30 }}>{k === 1 ? "1 new crossing" : `${k} new crossings`}</label>
+            <input id="k" type="range" min={0} max={data.slider_max} step={1} value={k} onChange={(e) => setK(+e.target.value)} />
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 17 }}>
+              <span>Build none</span>
+              <span>{data.k_reaches_everyone} reaches everyone</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div style={{ overflowX: "auto", background: "#1F5C3F" }}>
+        <div ref={box} style={{ minWidth: 1100, height: 470 }}>
+          <canvas ref={canvas} role="img" aria-label={`The highway drawn straight, with ${sites.length} new crossings.`} style={{ display: "block", width: "100%", height: "100%" }} />
+        </div>
+      </div>
+      <div style={{ padding: "18px clamp(18px, 3.6vw, 52px)", background: "#FFD02E", fontWeight: 600 }}>
+        All {data.length_km} km, pulled straight. Still cut off: {left}. {data.km_note}
+      </div>
+      {found.length === 0 && k > 0 && row && (
+        <section style={{ padding: "88px clamp(18px, 3.6vw, 52px) 30px" }}>
+          <h2 style={{ margin: "0 0 40px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9 }}>Same number of crossings.<br />Far more people.</h2>
+          {[
+            ["Our plan", total, "#FFD02E"],
+            ["One at each of the biggest cut-off villages", row.biggest_village_people, "#B4C3B8"],
+            ["Evenly spaced", row.even_spacing_people, "#B4C3B8"],
+          ].map((r) => (
+            <div key={String(r[0])} style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 92, padding: "12px 24px", background: "#E6EAE6", marginBottom: 14 }}>
+              <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(Number(r[1]) / data.headline_people) * 100}%`, background: String(r[2]) }} />
+              <span style={{ position: "relative", fontWeight: 600, fontSize: 22 }}>{r[0]}</span>
+              <span style={{ position: "relative", fontWeight: 800, fontSize: 50 }}>{api.num(Number(r[1]))}</span>
+            </div>
+          ))}
+          <p>People with a short way across, out of the {api.num(data.headline_people)} living in the {data.headline_villages} villages. Short means at most {data.short_m} m longer than walking straight there.</p>
+        </section>
+      )}
+      <section style={{ padding: "70px clamp(18px, 3.6vw, 52px) 84px" }}>
+        <h2 style={{ margin: "0 0 12px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9 }}>Where they go.</h2>
+        <p style={{ maxWidth: 680 }}>Found a safe crossing already there? Say so, and the plan moves on to other villages. {data.km_note}</p>
+        {found.length > 0 && (
+          <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 20px", background: "#FFD02E", fontWeight: 600 }}>
+            <span>Already there: km {found.map((f) => f.km.toFixed(1)).join(", km ")}. Plan updated.</span>
+            <button onClick={() => setFound(found.slice(0, -1))} style={{ minHeight: 46, padding: "0 22px", font: "inherit", fontWeight: 800, color: "#FFFFFF", background: "#16201B", border: 0 }}>Undo</button>
+          </div>
+        )}
+        {sites.length === 0 && <p style={{ fontWeight: 600, fontSize: 24 }}>Move the slider to add crossings.</p>}
+        <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {sites.map((s: { km: number; m: number[] }) => (
+            <li key={s.km} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12, minHeight: 104, borderTop: "4px solid #16201B" }}>
+              <strong style={{ flex: "0 0 88px", fontWeight: 800, fontSize: 36 }}>{s.km.toFixed(1)}</strong>
+              <span style={{ flex: "1 1 180px", minWidth: 0 }}><strong>{api.num(api.sum(s.m))} people</strong><br />{list(s.m)}</span>
+              <button onClick={() => setFound([...found, { km: s.km, m: s.m }])} style={{ minHeight: 46, padding: "0 16px", font: "inherit", fontWeight: 600, background: "#FFFFFF", border: "2.5px solid #16201B" }}>Already there</button>
+              <a href="#check" style={{ minHeight: 46, display: "flex", alignItems: "center" }}>Check</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section style={{ padding: "64px clamp(18px, 3.6vw, 52px)", background: "#1F5C3F", color: "#FFFFFF" }}>
+        <h2 style={{ margin: "0 0 30px", fontWeight: 800, fontSize: "clamp(38px, 4.6vw, 66px)" }}>What this can’t tell you.</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(270px, 100%), 1fr))", gap: "26px 40px", fontSize: 20 }}>
+          <p>How many people walk to high school. We only know how many live there.</p>
+          <p>What to build. An engineer picks an underpass, a bridge or a protected crossing after a visit.</p>
+          <p>Whether a safe crossing already exists. None is confirmed, so the plan assumes none.</p>
+          <p>How many crashes it would prevent.</p>
+        </div>
+      </section>
+      <Footer data={data} />
+    </div>
+  );
+}
+
+function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: number) => void }) {
+  const api = sceneApi();
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [step, setStep] = useState<"ask" | "kind" | "done">("ask");
+  const [answer, setAnswer] = useState("");
+  const c = api.CUT[sel];
+  const saved = useMemo(() => {
+    try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch { return {}; }
+  }, [answer, step]);
+
+  useEffect(() => {
+    if (!canvas.current) return;
+    const V = api.view(sel, 390, 336, { cx: 0.52, mid: 0.47, fitW: 0.5, up: 0.2, down: 0.32, tilt: -5 });
+    return api.scene(canvas.current, V, { f: 0.6, crossing: V.k });
+  }, [sel]);
+
+  const finish = (value: string) => {
+    const next = { ...saved, [c[0]]: { village: c[0], answer: value, saved_at: new Date().toISOString() } };
+    localStorage.setItem(STORE, JSON.stringify(next));
+    setAnswer(value);
+    setStep("done");
+  };
+
+  const download = () => {
+    const rows = Object.values(JSON.parse(localStorage.getItem(STORE) || "{}")) as Array<{ village: string; answer: string }>;
+    const header = "name,crossing_seen,notes";
+    const body = rows.map((r) => `${r.village},${r.answer === "no" ? "no" : r.answer === "unsure" ? "unclear" : "yes"},${r.answer}`).join("\n");
+    const blob = new Blob([header + "\n" + body], { type: "text/csv" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "reviewed.csv";
+    a.click();
+  };
+
+  let title = "";
+  let body = "";
+  if (answer === "safe") { title = "Good. The plan can move on."; body = "A confirmed safe crossing means those villages can leave the next plan. Nothing is sent anywhere. The answer stays in this browser."; }
+  if (answer === "gap") { title = "That’s not safe enough."; body = "A gap in the median is not treated as a safe crossing. This site stays on the list."; }
+  if (answer === "no") { title = "Then it stays on the list."; body = `${api.num(c[1])} people live in ${c[0]}.`; }
+  if (answer === "unsure") { title = "Someone will look again."; body = "The site stays on the list, marked not checked."; }
+
+  return (
+    <div style={{ minHeight: "100vh", background: "#FFD02E" }}>
+      <header style={{ display: "flex", justifyContent: "space-between", padding: 16, background: "#16201B" }}>
+        <a href="#decide" style={{ color: "#FFD02E", fontWeight: 800, textDecoration: "none" }}>All sites</a>
+        <Nav current="check" />
+      </header>
+      <label style={{ display: "block", padding: "12px 20px", fontWeight: 600 }}>
+        Village
+        <select value={sel} onChange={(e) => { setSel(+e.target.value); setStep("ask"); setAnswer(""); }} style={{ display: "block", marginTop: 6, minHeight: 44, font: "inherit", width: "100%" }}>
+          {api.CUT.map((row, i) => <option key={row[0] + i} value={i}>{row[0]}</option>)}
+        </select>
+      </label>
+      <div style={{ position: "relative", height: 336, background: "#1F5C3F" }}>
+        <canvas ref={canvas} width={390} height={336} role="img" aria-label={`Aerial drawing of ${c[0]} and ${c[6]}`} style={{ display: "block", width: "100%", height: 336 }} />
+      </div>
+      <main style={{ padding: "24px 20px 40px", maxWidth: 520 }}>
+        {step === "ask" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
+            <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45, lineHeight: 0.9 }}>Is there a safe way across here?</h1>
+            <button onClick={() => setStep("kind")} style={btn("#16201B", "#fff")}>Yes</button>
+            <button onClick={() => finish("no")} style={btn("#fff", "#16201B")}>No, nothing</button>
+            <button onClick={() => finish("unsure")} style={btn("#fff", "#16201B")}>Can’t tell</button>
+            <p style={{ fontWeight: 600 }}>Stand well away from the traffic. Don’t cross to check.</p>
+          </div>
+        )}
+        {step === "kind" && (
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45 }}>What is it?</h1>
+            {[["Underpass", "safe"], ["Footbridge", "safe"], ["Crossing with signals", "safe"], ["Just a gap in the median", "gap"]].map(([label, value]) => (
+              <button key={label} onClick={() => finish(value)} style={btn("#fff", "#16201B")}>{label}</button>
+            ))}
+            <button onClick={() => setStep("ask")} style={{ alignSelf: "flex-start", background: "none", border: 0, textDecoration: "underline", font: "inherit" }}>Back</button>
+          </div>
+        )}
+        {step === "done" && (
+          <div>
+            <h1 style={{ fontWeight: 800, fontSize: 45, lineHeight: 0.9 }}>{title}</h1>
+            <p>{body}</p>
+            <p>Saved in this browser only. Nothing is sent anywhere.</p>
+            <button onClick={download} style={btn("#16201B", "#fff")}>Download answers as CSV</button>
+            <button onClick={() => { setStep("ask"); setAnswer(""); }} style={{ display: "block", marginTop: 12, background: "none", border: 0, textDecoration: "underline", font: "inherit" }}>Change my answer</button>
+          </div>
+        )}
+      </main>
+      <Footer data={data} />
+    </div>
+  );
+}
+
+function btn(bg: string, color: string): { minHeight: number; padding: string; textAlign: "left"; font: string; fontWeight: number; fontSize: number; color: string; background: string; border: number; cursor: string } {
+  return { minHeight: 66, padding: "0 20px", textAlign: "left", font: "inherit", fontWeight: 800, fontSize: 22, color, background: bg, border: 0, cursor: "pointer" };
+}
+
+function Sure({ data }: { data: SiteData }) {
+  const api = sceneApi();
+  const main = data.crash?.results?.find((r) => r.label === "pedestrian_500m");
+  return (
+    <div>
+      <header style={{ display: "flex", justifyContent: "space-between", padding: "18px clamp(18px, 3.6vw, 52px)", background: "#16201B" }}>
+        <a href="#see" style={{ color: "#FFD02E", fontWeight: 800, textDecoration: "none" }}>Cut in Half</a>
+        <Nav current="sure" />
+      </header>
+      <main style={{ padding: "48px clamp(18px, 3.6vw, 52px)", maxWidth: 900 }}>
+        <h1 style={{ fontWeight: 800, fontSize: "clamp(46px, 7vw, 84px)", lineHeight: 0.9 }}>How sure are we?</h1>
+        <p>{data.label_not_checked}. No satellite error rate is available until a person returns the review file.</p>
+        <h2>Crash test</h2>
+        {!data.crash && <p>The crash test is not finished. No claim is made from our own crash data.</p>}
+        {data.crash && main && (
+          <p>
+            Result: {data.crash.reading}.
+            {main.with_measure.rate_ratio != null && ` Rate ratio ${main.with_measure.rate_ratio.toFixed(2)} (${main.with_measure.ci_low?.toFixed(2)} to ${main.with_measure.ci_high?.toFixed(2)}).`}
+            {main.circular_shift.p != null && ` Circular-shift p ${main.circular_shift.p.toFixed(3)}.`}
+            {" "}This is one highway outside Odisha. It does not show that a crossing prevents crashes.
+          </p>
+        )}
+        <h2>Stress tests</h2>
+        {!data.stress && <p>Stress tests are not finished.</p>}
+        {data.stress && (
+          <ul>
+            {data.stress.map((row) => (
+              <li key={row.test}>{row.test.replaceAll("_", " ")}: the top 10 stayed the same in {Math.round(row.share_runs_same_top10 * 100)}% of checks. {row.steady ? "Steady." : "Not steady."}</li>
+            ))}
+          </ul>
+        )}
+        <h2>Limits</h2>
+        <p>We know who lives near the highway, not who walks. Counts are residents, not trips by children.</p>
+        <p>OpenStreetMap crossings are mostly unmapped. The plan assumes no safe crossing until a person checks.</p>
+        <p>On all of NH-16 in Odisha, {data.odisha.headline_villages} of {data.odisha.with_high_school_3km} villages with a high school within 3 km have that nearest high school across the highway, home to {api.num(data.odisha.headline_people)} people.</p>
+      </main>
+      <Footer data={data} />
+    </div>
+  );
+}
+
+function Sheet({ data, sel }: { data: SiteData; sel: number }) {
+  const api = sceneApi();
+  const c = api.CUT[sel];
+  return (
+    <div style={{ padding: 32, maxWidth: 800 }}>
+      <p className="noprint"><a href="#see">Back</a> · <button onClick={() => window.print()}>Print this sheet</button></p>
+      <h1>{c[0]}</h1>
+      <p>{api.num(c[1])} people. Nearest high school: {c[6]}, {api.far(c[9])}.</p>
+      <p>Same side: {c[10] == null ? "not mapped" : api.far(c[10])}.</p>
+      <p>{data.km_note}</p>
+      <p>Not known: whether a safe crossing already exists. {data.label_not_checked}.</p>
+      <p>What to build is for the engineer after a visit. See IRC:103.</p>
+      <p>Engineer signature ______________________ Date __________</p>
+      <p>{data.credits}</p>
+    </div>
+  );
+}
+
+function MapView({ data, sel }: { data: SiteData; sel: number }) {
+  const api = sceneApi();
+  const c = api.CUT[sel];
+  const ref = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    try {
+      const map = new maplibregl.Map({
+        container: ref.current,
+        style: {
+          version: 8,
+          sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } },
+          layers: [{ id: "osm", type: "raster", source: "osm" }],
+        },
+        center: [c[14], c[15]],
+        zoom: 14,
+      });
+      new maplibregl.Marker().setLngLat([c[14], c[15]]).addTo(map);
+      map.on("error", () => setFailed(true));
+      return () => map.remove();
+    } catch {
+      setFailed(true);
+    }
+  }, [sel]);
+  return (
+    <div>
+      <header style={{ padding: 16 }}><a href="#see">Back to See</a></header>
+      <h1 style={{ padding: "0 16px" }}>{c[0]} on a north-up map</h1>
+      <p style={{ padding: "0 16px" }}>The drawing uses the same village position. Map tiles can fail; the rest of the site still works.</p>
+      {failed && <p style={{ padding: "0 16px" }}>Map tiles did not load.</p>}
+      <div ref={ref} className="mapbox" />
+      <Footer data={data} />
+    </div>
+  );
+}
