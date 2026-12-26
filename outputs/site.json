@@ -6651,7 +6651,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 0,
-      "even_spacing_people": 0
+      "even_spacing_people": 0,
+      "even_spacing_low": 0,
+      "even_spacing_high": 0,
+      "even_spacing_starts": 400
     },
     {
       "k": 1,
@@ -6661,7 +6664,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 3278,
-      "even_spacing_people": 1685
+      "even_spacing_people": 226,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 2,
@@ -6671,7 +6677,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 5412,
-      "even_spacing_people": 0
+      "even_spacing_people": 460,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 3,
@@ -6681,7 +6690,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 7097,
-      "even_spacing_people": 1685
+      "even_spacing_people": 690,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 4,
@@ -6691,7 +6703,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 8536,
-      "even_spacing_people": 890
+      "even_spacing_people": 916,
+      "even_spacing_low": 0,
+      "even_spacing_high": 4175,
+      "even_spacing_starts": 400
     },
     {
       "k": 5,
@@ -6701,7 +6716,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 9802,
-      "even_spacing_people": 2122
+      "even_spacing_people": 1140,
+      "even_spacing_low": 0,
+      "even_spacing_high": 5603,
+      "even_spacing_starts": 400
     },
     {
       "k": 6,
@@ -6711,7 +6729,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 10905,
-      "even_spacing_people": 0
+      "even_spacing_people": 1369,
+      "even_spacing_low": 0,
+      "even_spacing_high": 5037,
+      "even_spacing_starts": 400
     },
     {
       "k": 7,
@@ -6721,7 +6742,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 11959,
-      "even_spacing_people": 2101
+      "even_spacing_people": 1608,
+      "even_spacing_low": 0,
+      "even_spacing_high": 6713,
+      "even_spacing_starts": 400
     },
     {
       "k": 8,
@@ -6731,7 +6755,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 13806,
-      "even_spacing_people": 1439
+      "even_spacing_people": 1825,
+      "even_spacing_low": 0,
+      "even_spacing_high": 7354,
+      "even_spacing_starts": 400
     },
     {
       "k": 9,
@@ -6741,7 +6768,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 13806,
-      "even_spacing_people": 2764
+      "even_spacing_people": 2047,
+      "even_spacing_low": 0,
+      "even_spacing_high": 5229,
+      "even_spacing_starts": 400
     },
     {
       "k": 10,
@@ -6751,7 +6781,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 14703,
-      "even_spacing_people": 0
+      "even_spacing_people": 2287,
+      "even_spacing_low": 0,
+      "even_spacing_high": 8721,
+      "even_spacing_starts": 400
     },
     {
       "k": 11,
@@ -6761,7 +6794,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 15542,
-      "even_spacing_people": 3017
+      "even_spacing_people": 2504,
+      "even_spacing_low": 0,
+      "even_spacing_high": 7645,
+      "even_spacing_starts": 400
     },
     {
       "k": 12,
@@ -6771,7 +6807,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 16380,
-      "even_spacing_people": 1277
+      "even_spacing_people": 2731,
+      "even_spacing_low": 189,
+      "even_spacing_high": 6338,
+      "even_spacing_starts": 400
     },
     {
       "k": 13,
@@ -6781,7 +6820,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 17403,
-      "even_spacing_people": 5860
+      "even_spacing_people": 2958,
+      "even_spacing_low": 264,
+      "even_spacing_high": 7699,
+      "even_spacing_starts": 400
     },
     {
       "k": 14,
@@ -6791,7 +6833,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 17881,
-      "even_spacing_people": 1404
+      "even_spacing_people": 3199,
+      "even_spacing_low": 416,
+      "even_spacing_high": 7665,
+      "even_spacing_starts": 400
     },
     {
       "k": 15,
@@ -6801,7 +6846,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18318,
-      "even_spacing_people": 3344
+      "even_spacing_people": 3414,
+      "even_spacing_low": 301,
+      "even_spacing_high": 9598,
+      "even_spacing_starts": 400
     },
     {
       "k": 16,
@@ -6811,7 +6859,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18318,
-      "even_spacing_people": 3374
+      "even_spacing_people": 3640,
+      "even_spacing_low": 793,
+      "even_spacing_high": 8706,
+      "even_spacing_starts": 400
     },
     {
       "k": 17,
@@ -6821,7 +6872,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18734,
-      "even_spacing_people": 3561
+      "even_spacing_people": 3874,
+      "even_spacing_low": 701,
+      "even_spacing_high": 6698,
+      "even_spacing_starts": 400
     },
     {
       "k": 18,
@@ -6831,7 +6885,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18998,
-      "even_spacing_people": 4900
+      "even_spacing_people": 4096,
+      "even_spacing_low": 742,
+      "even_spacing_high": 9212,
+      "even_spacing_starts": 400
     },
     {
       "k": 19,
@@ -6841,7 +6898,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 18998,
-      "even_spacing_people": 5736
+      "even_spacing_people": 4320,
+      "even_spacing_low": 240,
+      "even_spacing_high": 11320,
+      "even_spacing_starts": 400
     },
     {
       "k": 20,
@@ -6851,7 +6911,10 @@
       "dp_pulp_match": true,
       "pulp_status": "Optimal",
       "biggest_village_people": 19248,
-      "even_spacing_people": 315
+      "even_spacing_people": 4555,
+      "even_spacing_low": 693,
+      "even_spacing_high": 9505,
+      "even_spacing_starts": 400
     }
   ],
   "plans": {

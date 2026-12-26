@@ -1,4 +1,4 @@
-from pipeline.planner import coverage, plan_dp, plan_pulp
+from pipeline.planner import coverage, even_slide, plan_dp, plan_pulp
 
 
 def test_tiny_hand_case():
@@ -40,3 +40,15 @@ def test_dp_and_pulp_agree():
         pu_people, _, status = plan_pulp(villages, candidates, k)
         assert status == "Optimal"
         assert dp_people == pu_people
+
+
+def test_even_slide_reports_average_and_range():
+    villages = [
+        {"population": 10, "lo": 0, "hi": 40},
+        {"population": 20, "lo": 200, "hi": 260},
+        {"population": 5, "lo": 500, "hi": 540},
+    ]
+    result = even_slide(villages, 600, 2, starts=400)
+    assert result["starts"] == 400
+    assert result["low"] <= result["mean"] <= result["high"]
+    assert result["high"] >= result["low"]

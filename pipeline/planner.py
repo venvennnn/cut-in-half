@@ -108,6 +108,32 @@ def even_rule(line_length: float, k: int) -> list[float]:
     return [line_length * (i + 1) / (k + 1) for i in range(k)]
 
 
+def even_pattern(line_length: float, k: int, start: float) -> list[float]:
+    """k crossings spaced one road-length apart, starting at start and wrapping."""
+    if k <= 0 or line_length <= 0:
+        return []
+    gap = line_length / k
+    return [((start + j * gap) % line_length) for j in range(k)]
+
+
+def even_slide(villages: list[dict], line_length: float, k: int, starts: int = 400) -> dict:
+    """Average people reached by an even pattern slid through `starts` starting points."""
+    if k <= 0:
+        return {"mean": 0, "low": 0, "high": 0, "starts": starts}
+    gap = line_length / k
+    reached = []
+    for i in range(starts):
+        people, _ = coverage(villages, even_pattern(line_length, k, (i / starts) * gap))
+        reached.append(people)
+    return {
+        "mean": int(round(sum(reached) / len(reached))),
+        "low": int(min(reached)),
+        "high": int(max(reached)),
+        "starts": starts,
+        "mean_exact": sum(reached) / len(reached),
+    }
+
+
 def load_headline_villages(pairs: pd.DataFrame, facilities: gpd.GeoDataFrame, line) -> list[dict]:
     hs = pairs[
         (pairs["kind"] == "high school")
@@ -199,9 +225,8 @@ def main() -> None:
         use_sites = pu_sites if any_gaps else dp_sites
         use_people = pu_people if any_gaps else dp_people
         big = biggest_rule(villages, k)
-        even = even_rule(line.length, k)
         big_people, _ = coverage(villages, big)
-        even_people, _ = coverage(villages, even)
+        even = even_slide(villages, line.length, k)
         compare_rows.append(
             {
                 "k": k,
@@ -211,7 +236,10 @@ def main() -> None:
                 "dp_pulp_match": dp_people == pu_people,
                 "pulp_status": status,
                 "biggest_village_people": big_people,
-                "even_spacing_people": even_people,
+                "even_spacing_people": even["mean"],
+                "even_spacing_low": even["low"],
+                "even_spacing_high": even["high"],
+                "even_spacing_starts": even["starts"],
                 "our_sites_m": use_sites,
             }
         )
@@ -253,6 +281,9 @@ def main() -> None:
             "our_people": int(cmp.loc[cmp.k == 10, "our_people"].iloc[0]) if (cmp.k == 10).any() else None,
             "biggest_village_people": int(cmp.loc[cmp.k == 10, "biggest_village_people"].iloc[0]) if (cmp.k == 10).any() else None,
             "even_spacing_people": int(cmp.loc[cmp.k == 10, "even_spacing_people"].iloc[0]) if (cmp.k == 10).any() else None,
+            "even_spacing_low": int(cmp.loc[cmp.k == 10, "even_spacing_low"].iloc[0]) if (cmp.k == 10).any() else None,
+            "even_spacing_high": int(cmp.loc[cmp.k == 10, "even_spacing_high"].iloc[0]) if (cmp.k == 10).any() else None,
+            "even_spacing_starts": 400,
         },
         "assume_no_safe_crossing_today": True,
         "short_means_m": SHORT_M,

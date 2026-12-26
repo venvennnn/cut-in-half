@@ -55,7 +55,7 @@ On the NH-16 reference stretch, our line is 107.565 km between the ForeSight end
 
 Chandeswar: 3,278 people, nearest high school Pari Orada High School, 895 m away. On the same side, the nearest high school is 6,261 m away.
 
-With 10 new crossings, and assuming no safe crossing exists today, 18,959 of the 19,437 people get a short way to high school. One crossing at each of the biggest cut-off villages reaches 14,703. Even spacing reaches 0. Eleven crossings reach all 19,437. Km on the site is counted along our map line, not from the highway km stones.
+With 10 new crossings, and assuming no safe crossing exists today, 18,959 of the 19,437 people get a short way to high school. One crossing at each of the biggest cut-off villages reaches 14,703. Even spacing, averaged over 400 starting points, reaches 2,287 people, from 0 to 8,721. Eleven crossings reach all 19,437. Km on the site is counted along our map line, not from the highway km stones.
 
 On all of NH-16 in Odisha, the line is 474.999 km. 607 settlements within 1 km, 554,027 people. 138 of 571 villages with a high school within 3 km have that nearest high school across the road, after leaving out side-uncertain cases: 98,835 people.
 

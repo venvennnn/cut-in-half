@@ -21,7 +21,7 @@ type SiteData = {
   credits: string;
   cut: Array<{ name: string; people: number; nearest_m: number; same_side_m: number | null; school: string; uncertain: boolean; lon: number; lat: number }>;
   uncertain: Array<{ name: string; people: number }>;
-  compare: Array<{ k: number; our_people: number; biggest_village_people: number; even_spacing_people: number }>;
+  compare: Array<{ k: number; our_people: number; biggest_village_people: number; even_spacing_people: number; even_spacing_low?: number; even_spacing_high?: number }>;
   chandeswar: { name: string; nearest_m: number; same_side_m: number | null; school: string; people: number } | null;
   crash: null | {
     reading: string;
@@ -363,7 +363,7 @@ function Decide({ data }: { data: SiteData }) {
           {[
             ["Our plan", total, "#FFD02E"],
             ["One at each of the biggest cut-off villages", row.biggest_village_people, "#B4C3B8"],
-            ["Evenly spaced", row.even_spacing_people, "#B4C3B8"],
+            ["Evenly spaced, average of 400 starts", row.even_spacing_people, "#B4C3B8"],
           ].map((r) => (
             <div key={String(r[0])} style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 92, padding: "12px 24px", background: "#E6EAE6", marginBottom: 14 }}>
               <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${(Number(r[1]) / data.headline_people) * 100}%`, background: String(r[2]) }} />
@@ -372,6 +372,9 @@ function Decide({ data }: { data: SiteData }) {
             </div>
           ))}
           <p>People with a short way across, out of the {api.num(data.headline_people)} living in the {data.headline_villages} villages. Short means at most {data.short_m} m longer than walking straight there.</p>
+          {row.even_spacing_low != null && row.even_spacing_high != null && (
+            <p>Even spacing is the average of 400 starting points. The lowest start reaches {api.num(row.even_spacing_low)} people and the highest reaches {api.num(row.even_spacing_high)}.</p>
+          )}
         </section>
       )}
       <section style={{ padding: "70px clamp(18px, 3.6vw, 52px) 84px" }}>
