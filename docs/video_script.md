@@ -1,12 +1,19 @@
 # Video script
 
-At most 1 minute 50 seconds. Every figure must come from the running site.
+The voiceover of the final video, 1 minute 48 seconds: [cut-in-half-demo-video.mp4](../submission/cut-in-half-demo-video.mp4).
 
-| Time | On screen | Say |
-|---|---|---|
-| 0:00 | See, on Chandeswar, traffic moving | “895 metres to school. One highway in the way.” On its own side, the nearest high school is 6.3 km. |
-| 0:18 | Scroll through the village tiles | Twenty-two villages on this stretch have their nearest high school across the highway. 19,437 people live there. |
-| 0:32 | Decide, slider from 0 to 10 | Ten crossings give 18,959 people a short way across. The biggest-village rule reaches 14,703. Even spacing, averaged over 400 starting points, reaches 2,287, from 0 to 8,721. |
-| 0:55 | Check, Chandeswar, save Underpass, then Decide | If someone confirms an underpass, those villages leave the plan and the freed crossing reaches Bagheiput, 478 people. The answer stays in the browser. |
-| 1:20 | How sure, one line | We could not show that this layout, or crossing demand, predicts crashes. |
-| 1:32 | Limits | Not yet checked against satellite images. We know who lives there, not who walks. An engineer still has to visit. |
+| Starts at | Voice |
+|---|---|
+| 0:01 | This is Jankia, a village in Odisha. Its high school is just 293 metres away. |
+| 0:10 | But there's a highway in the way. On their own side, the next school is 3.6 kilometres away. |
+| 0:20 | This is Cut in Half. We find villages split from their school by a highway. |
+| 0:27 | We mapped over a hundred kilometres of National Highway 16, and linked every village to its nearest high school. |
+| 0:36 | For 22 villages, the nearest high school is across the highway. |
+| 0:41 | So where should a crossing go? Too far away, and the walk gets too long. But here, one good spot helps three villages at once. |
+| 0:53 | Then we checked photos of the real road. Our map data showed one underpass. The photos showed four. So we fixed our plan. |
+| 1:05 | Nine villages already have a way under the road. Thirteen are still cut off. |
+| 1:12 | Now we place six crossings where they help the most people. Together, they give 9,839 people a short way to high school. |
+| 1:25 | Put six at the biggest villages instead, and almost two thousand fewer people are helped. |
+| 1:32 | We can't promise fewer crashes yet. And every site needs a visit first. |
+| 1:38 | A safe way across, right where it helps. |
+| 1:44 | Cut in Half. Build where it helps most. |

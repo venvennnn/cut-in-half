@@ -9,6 +9,8 @@
 - NHAI project pages for Gobindpur km 406+100 to 411+150 and Nirsa km 426+230 to 430+500.
 - Gazette notification S.O. 719(E), 7 March 2014, for toll plazas at km 438.500 and km 507.000 and the Panagarh bypass marks.
 
+- Google Street View, looked at by eye for underpasses, photos from October 2023 and April 2026 for the four found. Links are in `review/underpasses_seen.csv`. No images are copied.
+
 ## Research named in the brief
 
 These are cited as published context. The crash test did not support a link on NH-2, so the safety case rests on the published studies, not on our own crash result.
@@ -24,4 +26,4 @@ These are cited as published context. The crash test did not support a link on N
 ## Tools
 
 Python libraries listed in `requirements.txt`. Website: Vite, React, MapLibre. Typeface: Bricolage Grotesque.
-AI tool: Cursor / Grok, used to write code from the project brief.
+AI tools: Cursor with Grok to write code. Claude for the design, the Street View check, reviews, the decks and the video. ElevenLabs for the voice in the video.
