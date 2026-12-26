@@ -45,17 +45,7 @@ Contents: [1. Theme and problem](#1-theme-and-problem) · [2. Solution overview]
 
 ## 3. How it works
 
-```mermaid
-flowchart LR
-  A[OpenStreetMap roads<br>and places] --> C[1. Clean data and<br>build one road line]
-  B[PMGSY GeoSadak villages<br>and schools] --> C
-  C --> D[2. Which side is<br>each place on?]
-  D --> E[3. Where would a crossing<br>keep the walk short?]
-  F[Street View check:<br>4 underpasses] --> G[4. Remove villages<br>already served]
-  E --> G
-  G --> H[5. Choose the<br>best sites]
-  H --> I[Website]
-```
+![Five steps on a road: clean the data, find the side, test where a crossing helps, check what is already there, pick the best sites](docs/how_it_works.png)
 
 1. **Clean the data.** Join the road into one centre line, remove duplicate villages, and leave out parts of the road that are not divided. `pipeline/clean_places.py`, `pipeline/road_model.py`
 2. **Find the side.** Draw a straight line from each village to its nearest high school. If it crosses the highway an odd number of times, the school is on the other side. `pipeline/across.py`
