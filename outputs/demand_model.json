@@ -1,0 +1,239 @@
+{
+  "done_after_seeing_an_earlier_result": true,
+  "earlier_crash_test": "not supported",
+  "n_segments": 239,
+  "n_pedestrian_crashes": 250,
+  "main": {
+    "label": "pedestrian_500m",
+    "scores": {
+      "M0": {
+        "logpd_sum": -356.4759326785139,
+        "top20_crash_share": 0.208,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M1": {
+        "logpd_sum": -363.4891918837772,
+        "top20_crash_share": 0.208,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M2": {
+        "logpd_sum": -371.4963644414093,
+        "top20_crash_share": 0.22,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M3": {
+        "logpd_sum": -381.8995075407191,
+        "top20_crash_share": 0.18,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M4": {
+        "logpd_sum": -369.48036539930325,
+        "top20_crash_share": 0.18,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      }
+    },
+    "m4_minus_m2": {
+      "mean_diff": 0.16799992017550025,
+      "p05": -0.14318298517935435,
+      "p95": 0.4794615685471156,
+      "n_blocks": 12,
+      "m4_beats_m2": true
+    }
+  },
+  "without_490_500": {
+    "label": "without_490_500",
+    "scores": {
+      "M2": {
+        "logpd_sum": -271.19651667920016,
+        "top20_crash_share": 0.13194444444444445,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M4": {
+        "logpd_sum": -268.91846874493217,
+        "top20_crash_share": 0.1875,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      }
+    },
+    "m4_minus_m2": {
+      "mean_diff": 0.18983732785567087,
+      "p05": -0.9925840474097736,
+      "p95": 1.1244488019340382,
+      "n_blocks": 12,
+      "m4_beats_m2": true
+    }
+  },
+  "rural": {
+    "label": "rural",
+    "scores": {
+      "M2": {
+        "logpd_sum": -328.7802044028025,
+        "top20_crash_share": 0.2445414847161572,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M4": {
+        "logpd_sum": -328.42069042820344,
+        "top20_crash_share": 0.2183406113537118,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      }
+    },
+    "m4_minus_m2": {
+      "mean_diff": 0.02995949788325151,
+      "p05": -0.15237602994725294,
+      "p95": 0.22586703796123195,
+      "n_blocks": 12,
+      "m4_beats_m2": true
+    }
+  },
+  "one_km": {
+    "label": "pedestrian_1km",
+    "scores": {
+      "M2": {
+        "logpd_sum": -258.6133607130464,
+        "top20_crash_share": 0.2,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M4": {
+        "logpd_sum": -257.2245869066452,
+        "top20_crash_share": 0.204,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      }
+    },
+    "m4_minus_m2": {
+      "mean_diff": 0.11573115053343219,
+      "p05": -0.1430105120349867,
+      "p95": 0.38019769025839845,
+      "n_blocks": 12,
+      "m4_beats_m2": true
+    }
+  },
+  "contrast_no_pedestrian": {
+    "label": "no_pedestrian",
+    "scores": {
+      "M2": {
+        "logpd_sum": -728.3939799510067,
+        "top20_crash_share": 0.18397997496871088,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M4": {
+        "logpd_sum": -725.3041431195716,
+        "top20_crash_share": 0.17897371714643304,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      }
+    },
+    "m4_minus_m2": {
+      "mean_diff": 0.25748640261959527,
+      "p05": -0.22862367347080834,
+      "p95": 0.7537585984329604,
+      "n_blocks": 12,
+      "m4_beats_m2": true
+    }
+  },
+  "two_wheeler_exploratory": {
+    "label": "two_wheeler_exploratory",
+    "scores": {
+      "M2": {
+        "logpd_sum": -563.1135309415777,
+        "top20_crash_share": 0.1875,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      },
+      "M4": {
+        "logpd_sum": -557.8769595485413,
+        "top20_crash_share": 0.20777027027027026,
+        "health_ok_blocks": 12,
+        "n_blocks": 12
+      }
+    },
+    "m4_minus_m2": {
+      "mean_diff": 0.4363809494196878,
+      "p05": -0.21625577575263732,
+      "p95": 1.1685668691534936,
+      "n_blocks": 12,
+      "m4_beats_m2": true
+    }
+  },
+  "m2_without_junctions": {
+    "logpd_sum": -372.2544373314335,
+    "top20_crash_share": 0.204,
+    "health_ok_blocks": 12,
+    "n_blocks": 12
+  },
+  "effect_m4": {
+    "mean": 0.33801896389474606,
+    "p05": 0.10959747996831883,
+    "p95": 0.5730472715178866,
+    "p_above_zero": 0.9921875,
+    "L_posterior": {
+      "0.3": 0.08125,
+      "0.5": 0.27,
+      "0.75": 0.2928125,
+      "1.0": 0.2278125,
+      "1.5": 0.086875,
+      "2.0": 0.035625,
+      "3.0": 0.005,
+      "5.0": 0.000625
+    },
+    "L_mode": 0.75
+  },
+  "effect_m5": {
+    "not_reported": {
+      "ok": false,
+      "skipped": "M5 latent Gaussian process was too slow on this machine"
+    }
+  },
+  "m5_skipped": true,
+  "health_m4": {
+    "rhat_max": 1.0018743520623108,
+    "ess_min": 1519.2497691181318,
+    "divergences": 0,
+    "ok": true
+  },
+  "health_m5": {
+    "ok": false,
+    "skipped": "M5 latent Gaussian process was too slow on this machine"
+  },
+  "circular_shift": {
+    "p": 0.27615062761506276,
+    "observed_coef": 0.3593405518816456,
+    "shifts_valid": 239,
+    "note": "Circular shift uses a maximum-likelihood negative binomial with the same predictors. The main effects use PyMC."
+  },
+  "posterior_predictive": {
+    "actual_zero_share": 0.5815899581589958,
+    "simulated_zero_share_mean": 0.5878661087866108,
+    "actual_max": 16,
+    "simulated_max_mean": 16.67,
+    "simulated_max_p95": 29.34999999999988
+  },
+  "decision": {
+    "passed": false,
+    "direction_holds_without_490_500": true,
+    "sentence": "Crossing demand did not predict crashes better than population and activity alone.",
+    "rule": "Demand adds something only if M4 beats M2 on hidden blocks, the 90% interval is above zero, and the direction holds without km 490 to 500."
+  },
+  "L_prior": {
+    "0.3": 0.04855627441222238,
+    "0.5": 0.20236900695364457,
+    "0.75": 0.2988709180882056,
+    "1.0": 0.2645027492185026,
+    "1.5": 0.12692325714604846,
+    "2.0": 0.05059225173841114,
+    "3.0": 0.007887990673798561,
+    "5.0": 0.00029755176916669687
+  },
+  "same_side_L_km": 1.0,
+  "note": "Same-side activity uses L = 1 km. Crossing demand in M4 and M5 estimates L on the Part A grid. Today's crossings are not used. No NH-16 crash prediction is made."
+}
