@@ -3,6 +3,7 @@ import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { loadScene, sceneApi } from "./scene.js";
 import { reviewCsv } from "./reviewCsv";
+import { STORE, freedVillages, readChecks, safeSkip, villagesForSite, type SavedCheck } from "./checks";
 
 type SiteData = {
   label_not_checked: string;
@@ -44,8 +45,6 @@ type SiteData = {
 };
 
 type Page = "see" | "decide" | "check" | "sure" | "sheet" | "map";
-
-const STORE = "cut-in-half-checks";
 
 function pageFromHash(): Page {
   const h = location.hash.replace("#", "");
@@ -282,7 +281,8 @@ function Decide({ data }: { data: SiteData }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(1100);
-  const skip = found.flatMap((f) => f.m);
+  const checked = safeSkip(api.CUT, readChecks());
+  const skip = [...new Set([...found.flatMap((f) => f.m), ...checked])];
   const sites = api.plan(k, skip);
   const ok = sites.flatMap((s: { m: number[] }) => s.m);
   const total = api.sum(ok);
@@ -300,7 +300,7 @@ function Decide({ data }: { data: SiteData }) {
   useEffect(() => {
     if (!canvas.current) return;
     return api.strip(canvas.current, W, 470, sites, skip);
-  }, [k, W, found, data]);
+  }, [k, W, found, data, skip.join(",")]);
 
   const list = (m: number[]) => {
     const n = [...m].sort((a, b) => api.CUT[b][1] - api.CUT[a][1]).map((i) => api.CUT[i][0]);
@@ -377,6 +377,9 @@ function Decide({ data }: { data: SiteData }) {
       <section style={{ padding: "70px clamp(18px, 3.6vw, 52px) 84px" }}>
         <h2 style={{ margin: "0 0 12px", fontWeight: 800, fontSize: "clamp(46px, 6.4vw, 92px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>Where they go.</h2>
         <p style={{ maxWidth: 680 }}>Found a safe crossing already there? Say so, and the plan moves on to other villages. {data.km_note}</p>
+        {checked.length > 0 && (
+          <p style={{ fontWeight: 600 }}>Checked safe: {checked.map((i) => api.CUT[i][0]).join(", ")}. Those villages leave the plan.</p>
+        )}
         {found.length > 0 && (
           <div style={{ display: "flex", justifyContent: "space-between", padding: "14px 20px", background: "#FFD02E", fontWeight: 600 }}>
             <span>Already there: km {found.map((f) => f.km.toFixed(1)).join(", km ")}. Plan updated.</span>
@@ -416,10 +419,22 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
   const [sceneSize, setSceneSize] = useState({ w: 390, h: 336 });
   const [step, setStep] = useState<"ask" | "kind" | "done">("ask");
   const [answer, setAnswer] = useState("");
+  const [kind, setKind] = useState("");
   const c = api.CUT[sel];
-  const saved = useMemo(() => {
-    try { return JSON.parse(localStorage.getItem(STORE) || "{}"); } catch { return {}; }
-  }, [answer, step]);
+  const saved = useMemo(() => readChecks(), [answer, step, sel]);
+
+  useEffect(() => {
+    const row = readChecks()[c[0]] as SavedCheck | undefined;
+    if (row) {
+      setAnswer(row.answer);
+      setKind(row.kind || row.answer);
+      setStep("done");
+    } else {
+      setAnswer("");
+      setKind("");
+      setStep("ask");
+    }
+  }, [sel, c]);
 
   useEffect(() => {
     const el = sceneBox.current;
@@ -440,10 +455,11 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
     return api.scene(canvas.current, V, { f, crossing: V.k });
   }, [sel, sceneSize]);
 
-  const finish = (value: string) => {
-    const next = { ...saved, [c[0]]: { village: c[0], answer: value, saved_at: new Date().toISOString() } };
+  const finish = (value: string, label = value) => {
+    const next = { ...readChecks(), [c[0]]: { village: c[0], answer: value, kind: label, saved_at: new Date().toISOString() } };
     localStorage.setItem(STORE, JSON.stringify(next));
     setAnswer(value);
+    setKind(label);
     setStep("done");
   };
 
@@ -458,7 +474,20 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
 
   let title = "";
   let body = "";
-  if (answer === "safe") { title = "Good. The plan can move on."; body = "A confirmed safe crossing means those villages can leave the next plan. Nothing is sent anywhere. The answer stays in this browser."; }
+  if (answer === "safe") {
+    const site = villagesForSite(api.CUT, sel);
+    const freed = freedVillages(api.plan, site, 10);
+    const names = site.map((i) => api.CUT[i][0]);
+    const siteText = names.length < 2 ? names[0] : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+    title = "Good. The plan can move on.";
+    if (freed.length) {
+      const freedNames = freed.map((i) => api.CUT[i][0]);
+      const freedText = freedNames.length < 2 ? freedNames[0] : freedNames.slice(0, -1).join(", ") + " and " + freedNames[freedNames.length - 1];
+      body = `${kind || "Safe crossing"} saved. ${siteText} leave the plan. With 10 crossings, the freed crossing now reaches ${freedText}, ${api.num(api.sum(freed))} people.`;
+    } else {
+      body = `${kind || "Safe crossing"} saved. ${siteText} leave the plan. With 10 crossings, no other village is newly reached.`;
+    }
+  }
   if (answer === "gap") { title = "That’s not safe enough."; body = "A gap in the median is not treated as a safe crossing. This site stays on the list."; }
   if (answer === "no") { title = "Then it stays on the list."; body = `${api.num(c[1])} people live in ${c[0]}.`; }
   if (answer === "unsure") { title = "Someone will look again."; body = "The site stays on the list, marked not checked."; }
@@ -493,7 +522,7 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <h1 style={{ margin: 0, fontWeight: 800, fontSize: 45, letterSpacing: "-.035em" }}>What is it?</h1>
             {[["Underpass", "safe"], ["Footbridge", "safe"], ["Crossing with signals", "safe"], ["Just a gap in the median", "gap"]].map(([label, value]) => (
-              <button key={label} onClick={() => finish(value)} style={btn("#fff", "#16201B")}>{label}</button>
+              <button key={label} onClick={() => finish(value, label)} style={btn("#fff", "#16201B")}>{label}</button>
             ))}
             <button onClick={() => setStep("ask")} style={{ alignSelf: "flex-start", background: "none", border: 0, textDecoration: "underline", font: "inherit" }}>Back</button>
           </div>
@@ -502,9 +531,9 @@ function Check({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n:
           <div>
             <h1 style={{ fontWeight: 800, fontSize: 45, lineHeight: 0.9, letterSpacing: "-.035em" }}>{title}</h1>
             <p>{body}</p>
-            <p>Saved in this browser only. Nothing is sent anywhere.</p>
+            <p>Saved answer: {kind || answer}. Saved in this browser only. Nothing is sent anywhere.</p>
             <button onClick={download} style={btn("#16201B", "#fff")}>Download answers as CSV</button>
-            <button onClick={() => { setStep("ask"); setAnswer(""); }} style={{ display: "block", marginTop: 12, background: "none", border: 0, textDecoration: "underline", font: "inherit" }}>Change my answer</button>
+            <button onClick={() => { setStep("ask"); setAnswer(""); setKind(""); }} style={{ display: "block", marginTop: 12, background: "none", border: 0, textDecoration: "underline", font: "inherit" }}>Change my answer</button>
           </div>
         )}
       </main>
