@@ -29,7 +29,8 @@ type SiteData = {
     results: Array<{ label: string; n_crashes: number; with_measure: { rate_ratio?: number; ci_low?: number; ci_high?: number; error?: string }; circular_shift: { p: number | null } }>;
   };
   crossings: null | { mapped_points: number; confirmed: number; bend_factor: number };
-  stress: null | Array<{ test: string; share_runs_same_top10: number; steady: boolean }>;
+  stress: null | Array<{ test: string; share_runs_same_top10: number; steady: boolean; reach_share_median?: number; reach_share_p10?: number; reach_share_p90?: number }>;
+  sites: null | Array<{ km: number; lon: number; lat: number; villages: string; people: number }>;
   odisha: { headline_villages: number; headline_people: number; length_km: number; with_high_school_3km: number; settlements_within_1km: number };
   demand: null | { label: string; note: string; km: number[]; L0p5: number[]; L1: number[]; L2: number[] };
   demand_model: null | {
@@ -41,6 +42,7 @@ type SiteData = {
     contrast: { mean_diff: number; p05: number; p95: number };
     circular_shift_p: number | null;
     m5_skipped: boolean;
+    blocks: null | Array<{ model: string; block: number; logpd_sum: number }>;
   };
 };
 
@@ -241,7 +243,7 @@ function See({ data, sel, setSel }: { data: SiteData; sel: number; setSel: (n: n
             {data.headline_villages_words} villages, cut in half.
           </h2>
           <p style={{ margin: 0, flex: "1 1 320px", maxWidth: 430 }}>
-            On {data.length_km} km of NH-16 in Odisha, {data.with_high_school_3km} villages have a high school within 3 km. For these {data.headline_villages}, home to {api.num(data.headline_people)} people, the nearest one is across the highway. Pick one.
+            On {data.length_km.toFixed(1)} km of NH-16 in Odisha, {data.with_high_school_3km} villages have a high school within 3 km. For these {data.headline_villages}, home to {api.num(data.headline_people)} people, the nearest one is across the highway. Pick one.
           </p>
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(150px, 44%), 1fr))", gap: "34px 22px" }}>
@@ -280,6 +282,7 @@ function Decide({ data }: { data: SiteData }) {
   const [found, setFound] = useState<Array<{ km: number; m: number[] }>>([]);
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
   const [W, setW] = useState(1100);
   const checked = safeSkip(api.CUT, readChecks());
   const skip = [...new Set([...found.flatMap((f) => f.m), ...checked])];
@@ -301,6 +304,14 @@ function Decide({ data }: { data: SiteData }) {
     if (!canvas.current) return;
     return api.strip(canvas.current, W, 470, sites, skip);
   }, [k, W, found, data, skip.join(",")]);
+
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el || sites.length === 0) return;
+    const first = Math.min(...sites.map((s: { km: number }) => s.km));
+    const x = W * 0.025 + (first / data.length_km) * W * 0.95;
+    el.scrollLeft = Math.max(0, x - el.clientWidth / 2);
+  }, [sites.map((s: { km: number }) => s.km).join(","), W, data.length_km]);
 
   const list = (m: number[]) => {
     const n = [...m].sort((a, b) => api.CUT[b][1] - api.CUT[a][1]).map((i) => api.CUT[i][0]);
@@ -329,11 +340,12 @@ function Decide({ data }: { data: SiteData }) {
           </div>
         </div>
       </section>
-      <div style={{ overflowX: "auto", background: "#1F5C3F" }}>
+      <div ref={scroller} style={{ overflowX: "auto", background: "#1F5C3F" }}>
         <div ref={box} style={{ minWidth: 1100, height: 470 }}>
           <canvas ref={canvas} role="img" aria-label={`The highway drawn straight, with ${sites.length} new crossings.`} style={{ display: "block", width: "100%", height: "100%" }} />
         </div>
       </div>
+      <p className="scroll-hint">The straight road scrolls sideways.</p>
       {data.demand && (
         <section style={{ padding: "22px clamp(18px, 3.6vw, 52px)", background: "#F4F1E6" }}>
           <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 800 }}>
@@ -355,7 +367,7 @@ function Decide({ data }: { data: SiteData }) {
         </section>
       )}
       <div style={{ padding: "18px clamp(18px, 3.6vw, 52px)", background: "#FFD02E", fontWeight: 600 }}>
-        All {data.length_km} km, pulled straight. Still cut off: {left}. {data.km_note}
+        All {data.length_km.toFixed(1)} km, pulled straight. Still cut off: {left}. {data.km_note}
       </div>
       {found.length === 0 && k > 0 && row && (
         <section style={{ padding: "88px clamp(18px, 3.6vw, 52px) 30px" }}>
@@ -561,9 +573,64 @@ function DemandBand({ values }: { values: number[] }) {
   );
 }
 
+const STRESS_WORDS: Record<string, string> = {
+  remove_20pct_high_schools: "One in five high schools left out",
+  remove_20pct_possible_crossings: "Mapped crossing points left out",
+  short_300m: "Short means 300 m",
+  short_500m: "Short means 500 m",
+  short_800m: "Short means 800 m",
+  limit_2000m: "High school within 2 km",
+  limit_3000m: "High school within 3 km",
+  limit_5000m: "High school within 5 km",
+  with_side_uncertain: "Villages whose side is uncertain included",
+  move_settlements_100m: "Villages moved 100 m",
+  bend_1_1: "Walk 1.1 times as long",
+  "bend_1.1": "Walk 1.1 times as long",
+  "bend_1.2": "Walk 1.2 times as long",
+  "bend_1.3": "Walk 1.3 times as long",
+  "bend_1.4": "Walk 1.4 times as long",
+  "bend_1.5": "Walk 1.5 times as long",
+  "bend_1.6": "Walk 1.6 times as long",
+};
+
+function BlockScores({ blocks }: { blocks: Array<{ model: string; block: number; logpd_sum: number }> }) {
+  const rows = blocks.filter((row) => row.model === "M2" || row.model === "M4");
+  const ids = [...new Set(rows.map((row) => row.block))].sort((a, b) => a - b);
+  const vals = rows.map((row) => row.logpd_sum);
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const width = (value: number) => `${((value - lo) / (hi - lo || 1)) * 100}%`;
+  return (
+    <div style={{ marginTop: 22 }}>
+      <p>Each pair is one hidden 10 km block. A longer bar means that model predicted that hidden block better.</p>
+      <p style={{ fontWeight: 600 }}>Green: people and activity. Yellow: crossing demand.</p>
+      {ids.map((block) => {
+        const plain = rows.find((row) => row.block === block && row.model === "M2");
+        const demand = rows.find((row) => row.block === block && row.model === "M4");
+        return (
+          <div key={block} style={{ display: "grid", gridTemplateColumns: "72px 1fr", gap: 8, alignItems: "center", marginBottom: 8 }}>
+            <span>Block {block + 1}</span>
+            <div>
+              <div style={{ background: "#E6EAE6", height: 10, marginBottom: 3 }}>
+                <div style={{ width: plain ? width(plain.logpd_sum) : "0%", height: "100%", background: "#1F5C3F" }} />
+              </div>
+              <div style={{ background: "#E6EAE6", height: 10 }}>
+                <div style={{ width: demand ? width(demand.logpd_sum) : "0%", height: "100%", background: "#FFD02E" }} />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 function Sure({ data }: { data: SiteData }) {
   const api = sceneApi();
   const main = data.crash?.results?.find((r) => r.label === "pedestrian_500m");
+  const scores = data.demand_model ? Object.entries(data.demand_model.scores) : [];
+  const worst = Math.min(...scores.map(([, row]) => row.logpd_sum), -1);
+  const best = Math.max(...scores.map(([, row]) => row.logpd_sum), 0);
   return (
     <div>
       <header style={{ display: "flex", justifyContent: "space-between", padding: "18px clamp(18px, 3.6vw, 52px)", background: "#16201B" }}>
@@ -572,56 +639,99 @@ function Sure({ data }: { data: SiteData }) {
       </header>
       <main style={{ padding: "48px clamp(18px, 3.6vw, 52px)", maxWidth: 900 }}>
         <h1 style={{ fontWeight: 800, fontSize: "clamp(46px, 7vw, 84px)", lineHeight: 0.9, letterSpacing: "-.035em" }}>How sure are we?</h1>
-        <p>{data.label_not_checked}. No satellite error rate is available until a person returns the review file.</p>
-        <h2>Crash test</h2>
-        {!data.crash && <p>The crash test is not finished. No claim is made from our own crash data.</p>}
-        {data.crash && main && (
-          <p>
-            Result: {data.crash.reading}.
-            {main.with_measure.rate_ratio != null && ` Rate ratio ${main.with_measure.rate_ratio.toFixed(2)} (${main.with_measure.ci_low?.toFixed(2)} to ${main.with_measure.ci_high?.toFixed(2)}).`}
-            {main.circular_shift.p != null && ` Circular-shift p ${main.circular_shift.p.toFixed(3)}.`}
-            {" "}This is one highway outside Odisha. It does not show that a crossing prevents crashes.
-          </p>
-        )}
-        <h2>Crossing demand on hidden parts of NH-2</h2>
-        {!data.demand_model && <p>The demand model is not finished.</p>}
+        <p>We know that {data.headline_villages} villages, home to {api.num(data.headline_people)} people, have their nearest high school across this highway. We know who lives there, not who walks.</p>
+        <p>We tested the plan by changing the data, and we hid parts of NH-2 to see whether crossing demand predicted crashes better than population and activity.</p>
+        <p>We could not show that crossing demand predicts crashes better. The earlier crash test was not supported, and no satellite check has come back.</p>
         {data.demand_model && (
           <>
-            <p>{data.demand_model.decision}</p>
-            <p>
-              On hidden 10 km blocks, demand minus population and activity scored {data.demand_model.m4_minus_m2.mean_diff.toFixed(2)},
-              with a 90% range from {data.demand_model.m4_minus_m2.p05.toFixed(2)} to {data.demand_model.m4_minus_m2.p95.toFixed(2)}.
-            </p>
-            <ul>
-              {Object.entries(data.demand_model.scores).map(([name, row]) => (
-                <li key={name}>{({ M0: "Average only", M1: "People nearby", M2: "People and activity", M3: "Nearest place across", M4: "Crossing demand" } as Record<string, string>)[name] || name}: hidden score {row.logpd_sum.toFixed(1)}. Share of hidden crashes in the top 20% of road length: {Math.round(row.top20_crash_share * 100)}%.</li>
-              ))}
-            </ul>
-            {data.demand_model.effect_m4.mean != null && (
-              <p>On the whole road, the demand effect was {data.demand_model.effect_m4.mean.toFixed(2)} ({data.demand_model.effect_m4.p05?.toFixed(2)} to {data.demand_model.effect_m4.p95?.toFixed(2)}). That fit is not the hidden-block test.</p>
-            )}
-            <p>
-              Contrast test, crashes with no pedestrian: demand minus population and activity scored {data.demand_model.contrast.mean_diff.toFixed(2)},
-              range {data.demand_model.contrast.p05.toFixed(2)} to {data.demand_model.contrast.p95.toFixed(2)}.
-            </p>
-            {data.demand_model.circular_shift_p != null && <p>Circular-shift p {data.demand_model.circular_shift_p.toFixed(3)}.</p>}
-            {data.demand_model.m5_skipped && <p>The smooth pattern along the road was too slow to fit, so that model is not reported.</p>}
-            <p>This comparison uses NH-2. It is not a crash prediction for NH-16.</p>
+            <h2 style={{ letterSpacing: "-.035em" }}>Hidden-block scores</h2>
+            <p>A less negative score means the model predicted the hidden crashes better. The average-only model scored best.</p>
+            {scores.map(([name, row]) => (
+              <div key={name} style={{ display: "grid", gridTemplateColumns: "minmax(110px, 180px) 1fr 70px", gap: 8, alignItems: "center", marginBottom: 8 }}>
+                <span>{({ M0: "Average only", M1: "People nearby", M2: "People and activity", M3: "Nearest place across", M4: "Crossing demand" } as Record<string, string>)[name] || name}</span>
+                <div style={{ background: "#E6EAE6", height: 18 }}>
+                  <div style={{ width: `${((row.logpd_sum - worst) / (best - worst || 1)) * 100}%`, height: "100%", background: name === "M4" ? "#FFD02E" : "#1F5C3F" }} />
+                </div>
+                <span>{row.logpd_sum.toFixed(0)}</span>
+              </div>
+            ))}
+            {data.demand_model.blocks && <BlockScores blocks={data.demand_model.blocks} />}
           </>
         )}
-        <h2>Stress tests</h2>
-        {!data.stress && <p>Stress tests are not finished.</p>}
         {data.stress && (
-          <ul>
-            {data.stress.map((row) => (
-              <li key={row.test}>{row.test.replaceAll("_", " ")}: the top 10 stayed the same in {Math.round(row.share_runs_same_top10 * 100)}% of checks. {row.steady ? "Steady." : "Not steady."}</li>
+          <>
+            <h2 style={{ letterSpacing: "-.035em" }}>What our 10 sites still reach</h2>
+            <p>The bars keep our 10 sites fixed and change the data. They show the middle share of people those sites still reach, compared with the best 10 for the changed data. The range is the 10% to 90% share.</p>
+            {data.stress.filter((row) => row.reach_share_median != null).map((row) => (
+              <div key={row.test} style={{ marginBottom: 10 }}>
+                <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+                  <span>{STRESS_WORDS[row.test] || row.test}</span>
+                  <span>{Math.round((row.reach_share_median || 0) * 100)}% · {Math.round((row.reach_share_p10 || 0) * 100)}% to {Math.round((row.reach_share_p90 || 0) * 100)}%</span>
+                </div>
+                <div style={{ background: "#E6EAE6", height: 14, position: "relative" }}>
+                  <div style={{ position: "absolute", left: `${Math.round((row.reach_share_p10 || 0) * 100)}%`, width: `${Math.max(1, Math.round(((row.reach_share_p90 || 0) - (row.reach_share_p10 || 0)) * 100))}%`, height: "100%", background: "#B4C3B8" }} />
+                  <div style={{ position: "absolute", left: 0, width: `${Math.round((row.reach_share_median || 0) * 100)}%`, height: 6, top: 4, background: "#1F5C3F" }} />
+                </div>
+              </div>
             ))}
-          </ul>
+          </>
         )}
-        <h2>Limits</h2>
-        <p>We know who lives near the highway, not who walks. Counts are residents, not trips by children.</p>
-        <p>OpenStreetMap crossings are mostly unmapped. The plan assumes no safe crossing until a person checks.</p>
-        <p>On all of NH-16 in Odisha, {data.odisha.headline_villages} of {data.odisha.with_high_school_3km} villages with a high school within 3 km have that nearest high school across the highway, home to {api.num(data.odisha.headline_people)} people.</p>
+        <details>
+          <summary style={{ fontWeight: 800, cursor: "pointer" }}>Details</summary>
+          <p>{data.label_not_checked}. No satellite error rate is available until a person returns the review file.</p>
+          <h2>Crash test</h2>
+          {!data.crash && <p>The crash test is not finished. No claim is made from our own crash data.</p>}
+          {data.crash && main && (
+            <p>
+              Result: {data.crash.reading}.
+              {main.with_measure.rate_ratio != null && ` Rate ratio ${main.with_measure.rate_ratio.toFixed(2)} (${main.with_measure.ci_low?.toFixed(2)} to ${main.with_measure.ci_high?.toFixed(2)}).`}
+              {main.circular_shift.p != null && ` Circular-shift p ${main.circular_shift.p.toFixed(3)}.`}
+              {" "}This is one highway outside Odisha. It does not show that a crossing prevents crashes.
+            </p>
+          )}
+          <h2>Crossing demand on hidden parts of NH-2</h2>
+          {!data.demand_model && <p>The demand model is not finished.</p>}
+          {data.demand_model && (
+            <>
+              <p>{data.demand_model.decision}</p>
+              <p>
+                On hidden 10 km blocks, demand minus population and activity scored {data.demand_model.m4_minus_m2.mean_diff.toFixed(2)},
+                with a 90% range from {data.demand_model.m4_minus_m2.p05.toFixed(2)} to {data.demand_model.m4_minus_m2.p95.toFixed(2)}.
+              </p>
+              <ul>
+                {Object.entries(data.demand_model.scores).map(([name, row]) => (
+                  <li key={name}>{({ M0: "Average only", M1: "People nearby", M2: "People and activity", M3: "Nearest place across", M4: "Crossing demand" } as Record<string, string>)[name] || name}: hidden score {row.logpd_sum.toFixed(1)}. Share of hidden crashes in the top 20% of road length: {Math.round(row.top20_crash_share * 100)}%.</li>
+                ))}
+              </ul>
+              {data.demand_model.effect_m4.mean != null && (
+                <p>On the whole road, the demand effect was {data.demand_model.effect_m4.mean.toFixed(2)} ({data.demand_model.effect_m4.p05?.toFixed(2)} to {data.demand_model.effect_m4.p95?.toFixed(2)}). That fit is not the hidden-block test.</p>
+              )}
+              <p>
+                Contrast test, crashes with no pedestrian: demand minus population and activity scored {data.demand_model.contrast.mean_diff.toFixed(2)},
+                range {data.demand_model.contrast.p05.toFixed(2)} to {data.demand_model.contrast.p95.toFixed(2)}.
+              </p>
+              {data.demand_model.circular_shift_p != null && <p>Circular-shift p {data.demand_model.circular_shift_p.toFixed(3)}.</p>}
+              {data.demand_model.m5_skipped && <p>The smooth pattern along the road was too slow to fit, so that model is not reported.</p>}
+              <p>This comparison uses NH-2. It is not a crash prediction for NH-16.</p>
+            </>
+          )}
+          <h2>Stress tests</h2>
+          {!data.stress && <p>Stress tests are not finished.</p>}
+          {data.stress && (
+            <ul>
+              {data.stress.map((row) => (
+                <li key={row.test}>
+                  {STRESS_WORDS[row.test] || row.test}: the top 10 stayed the same in {Math.round(row.share_runs_same_top10 * 100)}% of checks. {row.steady ? "Steady." : "Not steady."}
+                  {row.reach_share_median != null && ` Our fixed 10 sites still reached a middle share of ${Math.round(row.reach_share_median * 100)}%, with a 10% to 90% range from ${Math.round((row.reach_share_p10 || 0) * 100)}% to ${Math.round((row.reach_share_p90 || 0) * 100)}%.`}
+                </li>
+              ))}
+            </ul>
+          )}
+          <h2>Limits</h2>
+          <p>We know who lives near the highway, not who walks. Counts are residents, not trips by children.</p>
+          <p>OpenStreetMap crossings are mostly unmapped. The plan assumes no safe crossing until a person checks.</p>
+          <p>On all of NH-16 in Odisha, {data.odisha.headline_villages} of {data.odisha.with_high_school_3km} villages with a high school within 3 km have that nearest high school across the highway, home to {api.num(data.odisha.headline_people)} people.</p>
+        </details>
       </main>
       <Footer data={data} />
     </div>
@@ -631,15 +741,52 @@ function Sure({ data }: { data: SiteData }) {
 function Sheet({ data, sel }: { data: SiteData; sel: number }) {
   const api = sceneApi();
   const c = api.CUT[sel];
+  const site = data.sites?.find((row) => row.villages.split("; ").includes(c[0])) || null;
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    const center: [number, number] = site ? [site.lon, site.lat] : [c[14], c[15]];
+    try {
+      const map = new maplibregl.Map({
+        container: ref.current,
+        style: {
+          version: 8,
+          sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } },
+          layers: [{ id: "osm", type: "raster", source: "osm" }],
+        },
+        center,
+        zoom: 14,
+      });
+      new maplibregl.Marker().setLngLat(center).addTo(map);
+      return () => map.remove();
+    } catch {
+      return;
+    }
+  }, [sel, site?.lon, site?.lat]);
+  const checks = [
+    "Is a safe crossing already here?",
+    "Which side is the village on?",
+    "Which side is the high school on?",
+    "Can people wait off the carriageway?",
+    "Is the sight line clear?",
+    "What should be built: underpass, bridge, or a protected crossing?",
+  ];
   return (
     <div style={{ padding: 32, maxWidth: 800 }}>
       <p className="noprint"><a href="#see">Back</a> · <button onClick={() => window.print()}>Print this sheet</button></p>
       <h1>{c[0]}</h1>
       <p>{api.num(c[1])} people. Nearest high school: {c[6]}, {api.far(c[9])}.</p>
       <p>Same side: {c[10] == null ? "not mapped" : api.far(c[10])}.</p>
+      {site && <p>Planned crossing: {site.lat.toFixed(5)}, {site.lon.toFixed(5)}. It serves {site.villages.replaceAll("; ", ", ")}, {api.num(site.people)} people.</p>}
+      <div ref={ref} className="mapbox" style={{ height: 220, margin: "12px 0" }} />
       <p>{data.km_note}</p>
       <p>Not known: whether a safe crossing already exists. {data.label_not_checked}.</p>
       <p>What to build is for the engineer after a visit. See IRC:103.</p>
+      <ul style={{ listStyle: "none", padding: 0 }}>
+        {checks.map((item) => (
+          <li key={item} style={{ margin: "8px 0" }}>☐ {item}</li>
+        ))}
+      </ul>
       <p>Engineer signature ______________________ Date __________</p>
       <p>{data.credits}</p>
     </div>

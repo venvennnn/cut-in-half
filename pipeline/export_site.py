@@ -78,6 +78,8 @@ def main() -> None:
     stress = pd.read_csv(OUTPUTS / "stress.csv") if (OUTPUTS / "stress.csv").exists() else None
     demand = pd.read_csv(OUTPUTS / "demand_nh16_reference.csv") if (OUTPUTS / "demand_nh16_reference.csv").exists() else None
     demand_model = json.loads((OUTPUTS / "demand_model.json").read_text()) if (OUTPUTS / "demand_model.json").exists() else None
+    demand_blocks = pd.read_csv(OUTPUTS / "demand_model_blocks.csv") if (OUTPUTS / "demand_model_blocks.csv").exists() else None
+    sites_k10 = pd.read_csv(OUTPUTS / "planner_sites_k10.csv") if (OUTPUTS / "planner_sites_k10.csv").exists() else None
 
     hs = pairs[
         (pairs.kind == "high school")
@@ -173,7 +175,7 @@ def main() -> None:
         "label_not_checked": "Not yet checked against satellite images",
         "assume_no_safe_crossing": True,
         "km_note": "Km is counted along our map line, not from the highway km stones.",
-        "length_km": round(line.length / 1000, 3),
+        "length_km": round(line.length / 1000, 1),
         "origin_km_along_odisha_line": round(origin_m / 1000, 3),
         "settlements_within_1km": summary["reference"]["settlements_within_1km"],
         "people_within_1km": summary["reference"]["people_within_1km"],
@@ -217,10 +219,32 @@ def main() -> None:
             "contrast": demand_model["contrast_no_pedestrian"]["m4_minus_m2"],
             "circular_shift_p": demand_model["circular_shift"]["p"],
             "m5_skipped": demand_model.get("m5_skipped", False),
+            "blocks": None
+            if demand_blocks is None
+            else [
+                {
+                    "model": rec.model,
+                    "block": int(rec.block),
+                    "logpd_sum": float(rec.logpd_sum),
+                }
+                for rec in demand_blocks[demand_blocks.label == "pedestrian_500m"].itertuples()
+            ],
         },
+        "sites": None
+        if sites_k10 is None
+        else [
+            {
+                "km": float(rec.km_along_stretch),
+                "lon": float(rec.lon),
+                "lat": float(rec.lat),
+                "villages": str(rec.villages),
+                "people": int(rec.people),
+            }
+            for rec in sites_k10.itertuples()
+        ],
         "first_count": summary["first_count_expected"],
         "odisha": {
-            "length_km": summary["odisha"]["length_km"],
+            "length_km": round(float(summary["odisha"]["length_km"]), 1),
             "settlements_within_1km": summary["odisha"]["settlements_within_1km"],
             "people_within_1km": summary["odisha"]["people_within_1km"],
             "headline_villages": summary["odisha"]["high_school_3km"]["nearest_across_excl_uncertain"],

@@ -18,112 +18,160 @@
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.03,
       "steady": false,
-      "note": "200 runs, seed 20261226"
+      "note": "200 runs, seed 20261226",
+      "reach_share_median": 0.8390963128291424,
+      "reach_share_p10": 0.6383966516112156,
+      "reach_share_p90": 0.9715216504478877
     },
     {
       "test": "remove_20pct_possible_crossings",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan assumes no safe crossing today. 250 mapped points were not used to choose sites."
+      "note": "Headline plan assumes no safe crossing today. 250 mapped points were not used to choose sites.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "short_300m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": ""
+      "note": "",
+      "reach_share_median": 0.43740673188525947,
+      "reach_share_p10": 0.43740673188525947,
+      "reach_share_p90": 0.43740673188525947
     },
     {
       "test": "short_500m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": ""
+      "note": "",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "short_800m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": ""
+      "note": "",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "limit_2000m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": ""
+      "note": "",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "limit_3000m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": ""
+      "note": "",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "limit_5000m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": ""
+      "note": "",
+      "reach_share_median": 0.9488222495506574,
+      "reach_share_p10": 0.9488222495506574,
+      "reach_share_p90": 0.9488222495506574
     },
     {
       "test": "with_side_uncertain",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.0,
       "steady": false,
-      "note": "villages 25"
+      "note": "villages 25",
+      "reach_share_median": 0.9352308602999211,
+      "reach_share_p10": 0.9352308602999211,
+      "reach_share_p90": 0.9352308602999211
     },
     {
       "test": "move_settlements_100m",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 0.02,
       "steady": false,
-      "note": "200 runs"
+      "note": "200 runs",
+      "reach_share_median": 0.8603336908881307,
+      "reach_share_p10": 0.6779342230296584,
+      "reach_share_p90": 0.9769502610897199
     },
     {
       "test": "bend_1.1",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.2",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.3",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.4",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.5",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     },
     {
       "test": "bend_1.6",
       "top10_sites": "[44000.0, 50400.0, 54600.0, 62700.0, 70700.0, 74300.0, 84900.0, 90400.0, 95400.0, 107500.0]",
       "share_runs_same_top10": 1.0,
       "steady": true,
-      "note": "Headline plan uses straight-line extra distance, not the bend factor."
+      "note": "Headline plan uses straight-line extra distance, not the bend factor.",
+      "reach_share_median": 1.0,
+      "reach_share_p10": 1.0,
+      "reach_share_p90": 1.0
     }
   ]
 }

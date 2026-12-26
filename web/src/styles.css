@@ -13,6 +13,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 4px solid 
 #k::-moz-range-thumb { width: 36px; height: 48px; background: repeating-linear-gradient(#FFD02E 0 7px, #16201B 7px 11px); border: 4px solid #FFD02E; border-radius: 0; }
 .banner { margin: 0; padding: 12px clamp(18px, 3.6vw, 52px); background: #16201B; color: #FFD02E; font-weight: 600; }
 .mapbox { height: 420px; }
+.scroll-hint { display: none; margin: 0; padding: 8px clamp(18px, 3.6vw, 52px); background: #1F5C3F; color: #FFFFFF; font-weight: 600; }
+@media (max-width: 719px) { .scroll-hint { display: block; } }
 .check-layout { display: flex; flex-wrap: wrap; align-items: stretch; }
 .check-scene { position: relative; flex: 1 1 420px; min-width: min(100%, 320px); height: min(72vh, 640px); background: #1F5C3F; }
 .check-ask { flex: 1 1 360px; padding: 24px 20px 40px; max-width: 560px; }
